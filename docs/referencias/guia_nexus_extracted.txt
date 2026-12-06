@@ -1,0 +1,1530 @@
+=== PAGE 1 ===
+STUDY A THON DASA BRASIL · 1ª EDIÇÃO · SAÚDE CARDIOVASCULAR
+Nexus Cardiometabólico
+A base de dados e a coorte de pacientes
+519.015 adultos com registros repetidos de doenças cardiometabólicas no SUS, 2022–2025
+49,9 mi de registros ambulatoriais e hospitalares · 593.690 internações · 9,2 mi de registros de peso e altura
+Versão 2026.11 do conjunto · estatísticas geradas em 2026-11-24 · Precision Data
+Nexus Cardiometabólico · Study a thon Dasa Brasil 2026 · versão 2026.11 · Precision Data 1
+
+=== PAGE 2 ===
+519.015
+pacientes na coorte
+49,9 mi
+registros de atendimento
+(2022–2025)
+593.690
+internações (AIH)
+9,2 mi
+registros de peso e altura
+(SIA-AM, 2008–2026)
+27
+unidades da federação
+5.474
+municípios de residência
+34.693
+estabelecimentos de saúde
+9.323
+códigos CID-10 distintos
+no histórico
+VISÃO GERAL
+A base em números
+Fonte: Precision Data, coorte Nexus (SIH/SUS e SIA/SUS, DATASUS). Registros de 01/2022 a 12/2025.
+Nexus Cardiometabólico · Study a thon Dasa Brasil 2026 · versão 2026.11 · Precision Data 2
+• Cada paciente tem, em mediana, 58 registros no período; 44,2% dos pacientes tiveram ao menos uma internação e 56,7% receberam medicamento do
+componente especializado (APAC).
+• A idade mediana no primeiro registro cardiometabólico é de 64 anos (intervalo interquartil 55–71); 54,1% são mulheres.
+• 59,5% dos pacientes têm algum registro de peso e altura no SIA-AM.
+
+=== PAGE 3 ===
+9.372.148
+Pacientes na Nexus (2012–2025)
+1.222.547
+Com algum registro cardiometabólico em 2022–2025
+519.015
+Na coorte: 2 ou mais registros separados por 3 meses ou mais, adultos
+Da Nexus à coorte
+Dois registros a 3 meses ou mais… Coluna Pacientes % da coor…
+de qualquer código dos grupos (a coort… — 519.015 100%
+do mesmo grupo de CID-10 criterio_mesmo_grupo 446.180 86,0%
+da mesma categoria (ex.: I10) criterio_mesma_categoria 412.294 79,4%
+do mesmo código (ex.: E11.9) criterio_mesmo_codigo 390.184 75,2%
+DEFINIÇÃO
+Como a coorte foi montada
+Fonte: Precision Data. A Nexus é o linkage determinístico entre SIH/SUS e SIA/SUS (Oliveira et al., Pharmacoepidemiol Drug Saf 2026;35(6):e70391).
+Nexus Cardiometabólico · Study a thon Dasa Brasil 2026 · versão 2026.11 · Precision Data 3
+Quem entra
+• Paciente da Nexus com dois ou mais registros com CID-10 principal de um
+dos 14 grupos cardiometabólicos entre 01/01/2022 e 31/12/2025.
+• O primeiro e o último desses registros separados por 3 meses ou mais
+(qualquer combinação de códigos dos grupos).
+• 18 anos ou mais no primeiro registro.
+• Para quem entra, vem todo o histórico de 2022 a 2025 — não só os registros
+cardiometabólicos.
+Definições mais estritas, já marcadas na tabela de pacientes
+
+=== PAGE 4 ===
+CID-10 Grupo Coluna na tabela de pacientes Pacientes % da coorte % mulheres Idade mediana
+E10–E14 Diabetes mellitus teve_e10_e14 208.338 40,1% 56,2% 64
+E65–E68 Obesidade e outras formas de hiperalimentação teve_e65_e68 6.309 1,2% 80,9% 51
+K76.0 Esteatose hepática não classificada em outra parte teve_k760 1.968 0,4% 69,8% 61
+K75.8 Esteato-hepatite não alcoólica (NASH) teve_k758 45 <0,1% 55,6% 61
+E28.2 Síndrome dos ovários policísticos teve_e282 99 <0,1% 99,0% 33
+I00–I02 Febre reumática aguda teve_i00_i02 971 0,2% 54,6% 62
+I05–I09 Doenças reumáticas crônicas do coração teve_i05_i09 7.434 1,4% 58,0% 59
+I10–I15 Doenças hipertensivas teve_i10_i15 98.219 18,9% 59,8% 65
+I20–I25 Doenças isquêmicas do coração teve_i20_i25 166.680 32,1% 44,4% 63
+I30–I52 Outras formas de doença do coração teve_i30_i52 150.613 29,0% 47,5% 65
+I60–I69 Doenças cerebrovasculares teve_i60_i69 57.102 11,0% 49,0% 66
+I70–I79 Doenças das artérias, das arteríolas e dos capilares teve_i70_i79 27.990 5,4% 45,8% 65
+I80–I89 Doenças das veias, dos vasos linfáticos e dos gânglios linf… teve_i80_i89 63.963 12,3% 72,0% 62
+I95–I99 Outros transtornos do aparelho circulatório teve_i95_i99 6.345 1,2% 59,5% 61
+DEFINIÇÃO
+Os 14 grupos de CID-10 do recorte
+Pacientes = pessoas com ao menos um registro com CID-10 principal do grupo entre 2022 e 2025. Um paciente pode estar em mais de um grupo. Fonte: Precision Data, coorte Nexus (SIH/SUS e SIA/SUS, DATASUS).
+Registros de 01/2022 a 12/2025.
+Nexus Cardiometabólico · Study a thon Dasa Brasil 2026 · versão 2026.11 · Precision Data 4
+
+=== PAGE 5 ===
+pacientes
+519.015 linhas · 35 colunas · 7 MB
+Uma linha por paciente
+• Sexo, ano de nascimento, idade no primeiro
+registro
+• UF e município de residência, raça/cor
+• Datas do primeiro e do último registro
+cardiometabólico
+• Um marcador por grupo de CID-10 (teve_…)
+• Histórico antes de 2022: nº de CID-10,
+categorias e grupos distintos
+patient_id ← chave para as outras tabelas
+eventos_2022 … eventos_2025
+49.942.292 linhas · 60 colunas · 680 MB
+Uma linha por registro da origem (um arquivo por ano)
+• Sistema de origem (base): SIH e as bases do
+SIA
+• Data, procedimento (SIGTAP) e diagnóstico
+(CID-10)
+• Internação: procedimento principal, diárias,
+UTI, valor, óbito
+• Estabelecimento (CNES), município e UF
+• grupo_cardiometabolico e atendimento_id
+(opaco)
+patient_id ← chave para as outras tabelas
+peso_altura
+9.227.471 linhas · 6 colunas · 21 MB
+Uma linha por registro do SIA-AM (APAC de medicamentos)
+• Competência (mês do atendimento) e validade da
+APAC
+• Peso e altura como vieram da origem (texto)
+• De 2008 a 05/2026 — inclui anos fora do
+período da coorte
+• IMC não calculado: os campos pedem tratamento
+• 59,5% dos pacientes têm algum registro
+patient_id ← chave para as outras tabelas
+ESTRUTURA DOS DADOS
+As três tabelas do conjunto
+A chave entre as três tabelas é patient_id, um número opaco. Arquivos Parquet (zstd); os tamanhos são os do download.
+Nexus Cardiometabólico · Study a thon Dasa Brasil 2026 · versão 2026.11 · Precision Data 5
+
+=== PAGE 6 ===
+18–19
+20–24
+25–29
+30–34
+35–39
+40–44
+45–49
+50–54
+55–59
+60–64
+65–69
+70–74
+75–79
+80–84
+85–89
+90+
+1.4641.310
+4.1512.874
+4.8562.937
+5.5823.408
+7.4184.817
+11.0178.292
+15.65513.022
+22.28919.649
+30.74430.680
+43.34438.508
+47.73441.217
+38.79033.950
+25.65821.481
+13.68010.762
+6.1884.213
+2.1401.183
+Pacientes por faixa etária e sexo
+Homens
+Mulheres
+54,1%
+mulheres
+45,9%
+homens
+64 anos
+idade mediana
+IIQ 55–71
+63,4%
+com 60 anos ou mais
+Branca
+Parda
+Preta
+Amarela
+Não informada
+Indigena
+274.651  (52,9%)
+186.804  (36,0%)
+34.145  (6,6%)
+16.494  (3,2%)
+6.780  (1,3%)
+141  (<0,1%)
+Raça/cor (mais frequente nos registros)
+PERFIL DA COORTE
+Quem são os pacientes: sexo e idade
+Idade em anos completos no primeiro registro cardiometabólico do período. Fonte: Precision Data, coorte Nexus (SIH/SUS e SIA/SUS, DATASUS). Registros de 01/2022 a 12/2025.
+Nexus Cardiometabólico · Study a thon Dasa Brasil 2026 · versão 2026.11 · Precision Data 6
+
+=== PAGE 7 ===
+SP
+MG
+PR
+RS
+RJ
+BA
+CE
+SC
+GO
+PE
+ES
+PB
+DF
+MT
+MS
+PA
+MA
+AM
+AL
+RN
+SE
+PI
+AP
+TO
+RO
+AC
+RR
+209.516  (40,4%)
+52.083  (10,0%)
+46.342  (8,9%)
+37.997  (7,3%)
+30.599  (5,9%)
+22.504  (4,3%)
+17.009  (3,3%)
+15.750  (3,0%)
+14.353  (2,8%)
+10.574  (2,0%)
+10.450  (2,0%)
+7.454  (1,4%)
+7.259  (1,4%)
+5.522  (1,1%)
+5.065  (1,0%)
+4.958  (1,0%)
+4.129  (0,8%)
+3.898  (0,8%)
+3.211  (0,6%)
+2.694  (0,5%)
+2.290  (0,4%)
+1.554  (0,3%)
+1.471  (0,3%)
+1.106  (0,2%)
+828  (0,2%)
+205  (<0,1%)
+194  (<0,1%)
+15 municípios com mais pacientes
+Município de residência UF Pacientes %
+São Paulo SP 43.708 8,4%
+Rio De Janeiro RJ 17.003 3,3%
+Porto Alegre RS 12.573 2,4%
+Uberlândia MG 11.904 2,3%
+Curitiba PR 11.889 2,3%
+Belo Horizonte MG 11.734 2,3%
+Fortaleza CE 11.556 2,2%
+Salvador BA 9.657 1,9%
+São José Dos Campos SP 9.386 1,8%
+Brasília DF 6.560 1,3%
+Guarulhos SP 6.178 1,2%
+Ribeirão Preto SP 5.984 1,2%
+Recife PE 5.465 1,1%
+São José Do Rio Preto SP 5.171 1,0%
+São Bernardo Do Campo SP 4.593 0,9%
+PERFIL DA COORTE
+Onde moram: todos os estados
+UF e município de residência mais frequentes nos registros do paciente no período. Fonte: Precision Data, coorte Nexus (SIH/SUS e SIA/SUS, DATASUS). Registros de 01/2022 a 12/2025.
+Nexus Cardiometabólico · Study a thon Dasa Brasil 2026 · versão 2026.11 · Precision Data 7
+Pacientes por UF de residência
+■ Sudeste 58% ■ Sul 19% ■ Nordeste 14% ■ Centro-Oeste 6% ■ Norte 2%
+
+=== PAGE 8 ===
+Diabetes mellitus  (E10–E14)
+Isquêmicas do coração  (I20–I25)
+Outras doenças do coração  (I30–I52)
+Doenças hipertensivas  (I10–I15)
+Veias e linfáticos  (I80–I89)
+Cerebrovasculares  (I60–I69)
+Artérias, arteríolas e capilares  (I70–I79)
+Reumáticas crônicas do coração  (I05–I09)
+Outros do aparelho circulatório  (I95–I99)
+Obesidade  (E65–E68)
+Esteatose hepática  (K76.0)
+Febre reumática aguda  (I00–I02)
+Ovários policísticos  (E28.2)
+Esteato-hepatite (NASH)  (K75.8)
+208.338  (40,1%)
+166.680  (32,1%)
+150.613  (29,0%)
+98.219  (18,9%)
+63.963  (12,3%)
+57.102  (11,0%)
+27.990  (5,4%)
+7.434  (1,4%)
+6.345  (1,2%)
+6.309  (1,2%)
+1.968  (0,4%)
+971  (0,2%)
+99  (<0,1%)
+45  (<0,1%)
+Pacientes por grupo de CID-10
+1 2 3 4 5 6+
+58%
+32%
+8%
+1% 0,2% <0,1%
+Nº de grupos por paciente
+DIAGNÓSTICOS
+Grupos de doenças mais recorrentes
+Pacientes com ao menos um registro com CID-10 principal do grupo em 2022–2025; os percentuais somam mais de 100% porque um paciente pode ter mais de um grupo. Fonte: Precision Data, coorte Nexus (SIH/SUS e
+SIA/SUS, DATASUS). Registros de 01/2022 a 12/2025.
+Nexus Cardiometabólico · Study a thon Dasa Brasil 2026 · versão 2026.11 · Precision Data 8
+• 41,8% dos pacientes têm registros em dois ou
+mais grupos.
+• Os três grupos mais frequentes — diabetes
+mellitus, isquêmicas do coração, outras
+doenças do coração — reúnem, cada um, de 29% a
+40% da coorte.
+• Hipertensão e diabetes acompanhadas só na
+atenção básica aparecem pouco: a Nexus cobre a
+alta complexidade ambulatorial e as
+internações.
+
+=== PAGE 9 ===
+E10
+–E14 I20 –I25 I30 –I52 I10 –I15 I80 –I89 I60 –I69 I70 –I79 I05 –I09 I95 –I99 E65 –E68 K76.0
+Diabetes mellitus (E10–E14)
+Isquêmicas do coração (I20–I25)
+Outras doenças do coração (I30–I52)
+Doenças hipertensivas (I10–I15)
+Veias e linfáticos (I80–I89)
+Cerebrovasculares (I60–I69)
+Artérias, arteríolas e capilares (I70–I79)
+Reumáticas crônicas do coração (I05–I09)
+Outros do aparelho circulatório (I95–I99)
+Obesidade (E65–E68)
+Esteatose hepática (K76.0)
+208 mil 13% 12% 10% 5% 4% 4% 0% 0% 1% 0%
+17% 167 mil 36% 19% 7% 8% 6% 3% 1% 1% 0%
+17% 40% 151 mil 15% 6% 7% 5% 3% 1% 0% 0%
+22% 32% 22% 98 mil 14% 10% 5% 1% 2% 2% 1%
+15% 17% 14% 22% 64 mil 7% 9% 1% 2% 2% 1%
+15% 24% 19% 17% 8% 57 mil 7% 1% 1% 0% 0%
+29% 36% 24% 18% 19% 15% 28 mil 2% 2% 1% 0%
+8% 61% 59% 15% 6% 9% 7% 7.434 2% 1% 0%
+15% 23% 22% 33% 21% 11% 8% 2% 6.345 1% 0%
+24% 15% 11% 26% 17% 4% 3% 1% 1% 6.309 2%
+29% 19% 13% 31% 18% 6% 5% 1% 1% 6% 1.968
+DIAGNÓSTICOS
+Quais grupos aparecem juntos
+Leitura por linha: entre os pacientes do grupo da linha, a parcela que também tem registro do grupo da coluna (2022–2025). Grupos com menos de 1.000 pacientes foram omitidos. Fonte: Precision Data, coorte
+Nexus (SIH/SUS e SIA/SUS, DATASUS). Registros de 01/2022 a 12/2025.
+Nexus Cardiometabólico · Study a thon Dasa Brasil 2026 · versão 2026.11 · Precision Data 9
+Pares mais frequentes
+59.982
+Isquêmicas do coração + outras
+doenças do coração
+31.578
+Doenças hipertensivas + isquêmicas
+do coração
+27.604
+Diabetes mellitus + isquêmicas do
+coração
+25.236
+Diabetes mellitus + outras doenças
+do coração
+21.970
+Doenças hipertensivas + outras
+doenças do coração
+21.363
+Diabetes mellitus + doenças
+hipertensivas
+
+=== PAGE 10 ===
+Hipertensão essencial (primária)  ·  I10
+Angina instável  ·  I20.0
+Insuficiência cardíaca congestiva  ·  I50.0
+Diabetes mellitus não-insulino-dependente - com com…  ·  E11.2
+Infarto agudo do miocárdio não especificado  ·  I21.9
+Insuficiência cardíaca não especificada  ·  I50.9
+Diabetes mellitus não-insulino-dependente - sem com…  ·  E11.9
+Acidente vascular cerebral, não especificado como h…  ·  I64
+Insuficiência cardíaca  ·  I50
+Diabetes mellitus não-insulino-dependente - com com…  ·  E11.8
+Varizes dos membros inferiores sem úlcera ou inflam…  ·  I83.9
+Angina pectoris, não especificada  ·  I20.9
+Diabetes mellitus insulino-dependente - sem complic…  ·  E10.9
+Seqüelas de acidente vascular cerebral não especifi…  ·  I69.4
+Diabetes mellitus não-insulino-dependente - com out…  ·  E11.6
+Diabetes mellitus não-insulino-dependente - com com…  ·  E11.7
+Doença cardiovascular aterosclerótica, descrita des…  ·  I25.0
+Doença aterosclerótica do coração  ·  I25.1
+Infarto agudo transmural da parede anterior do mioc…  ·  I21.0
+Diabetes mellitus insulino-dependente - com coma  ·  E10.0
+89.922  (17,3%)
+82.870  (16,0%)
+60.171  (11,6%)
+50.682  (9,8%)
+45.462  (8,8%)
+44.006  (8,5%)
+40.144  (7,7%)
+39.127  (7,5%)
+32.520  (6,3%)
+28.582  (5,5%)
+28.104  (5,4%)
+26.900  (5,2%)
+24.188  (4,7%)
+16.825  (3,2%)
+16.240  (3,1%)
+16.217  (3,1%)
+15.163  (2,9%)
+12.637  (2,4%)
+12.407  (2,4%)
+11.207  (2,2%)
+20 códigos com mais pacientes
+DIAGNÓSTICOS
+CID-10 cardiometabólicos mais recorrentes
+Diagnóstico principal dos registros (ambulatoriais e hospitalares) de 2022 a 2025; a cor indica o grupo. Fonte: Precision Data, coorte Nexus (SIH/SUS e SIA/SUS, DATASUS). Registros de 01/2022 a 12/2025.
+Nexus Cardiometabólico · Study a thon Dasa Brasil 2026 · versão 2026.11 · Precision Data 10
+Grupo
+■ Doenças hipertensivas
+■ Isquêmicas do coração
+■ Outras doenças do coração
+■ Diabetes mellitus
+■ Cerebrovasculares
+■ Veias e linfáticos
+
+=== PAGE 11 ===
+CID-10 Descrição Grupo Pacientes % da coorte Registros Internações
+I10 Hipertensão essencial (primária) I10–I15 89.922 17,3% 400.066 4.394
+I20.0 Angina instável I20–I25 82.870 16,0% 918.211 30.351
+I50.0 Insuficiência cardíaca congestiva I30–I52 60.171 11,6% 1.462.705 33.737
+E11.2 Diabetes mellitus não-insulino-dependente - com complicações renais E10–E14 50.682 9,8% 612.270 48
+I21.9 Infarto agudo do miocárdio não especificado I20–I25 45.462 8,8% 1.202.864 39.883
+I50.9 Insuficiência cardíaca não especificada I30–I52 44.006 8,5% 1.007.806 21.357
+E11.9 Diabetes mellitus não-insulino-dependente - sem complicações E10–E14 40.144 7,7% 383.893 227
+I64 Acidente vascular cerebral, não especificado como hemorrágico ou isqu… I60–I69 39.127 7,5% 786.413 21.943
+I50 Insuficiência cardíaca I30–I52 32.520 6,3% 95.652 1.269
+E11.8 Diabetes mellitus não-insulino-dependente - com complicações não espe… E10–E14 28.582 5,5% 292.278 231
+I83.9 Varizes dos membros inferiores sem úlcera ou inflamação I80–I89 28.104 5,4% 135.034 5.372
+I20.9 Angina pectoris, não especificada I20–I25 26.900 5,2% 247.948 10.461
+E10.9 Diabetes mellitus insulino-dependente - sem complicações E10–E14 24.188 4,7% 478.118 748
+I69.4 Seqüelas de acidente vascular cerebral não especificado como hemorrág… I60–I69 16.825 3,2% 336.069 916
+E11.6 Diabetes mellitus não-insulino-dependente - com outras complicações e… E10–E14 16.240 3,1% 179.421 162
+E11.7 Diabetes mellitus não-insulino-dependente - com complicações múltiplas E10–E14 16.217 3,1% 176.397 54
+I25.0 Doença cardiovascular aterosclerótica, descrita desta maneira I20–I25 15.163 2,9% 101.886 2.678
+I25.1 Doença aterosclerótica do coração I20–I25 12.637 2,4% 140.444 4.170
+I21.0 Infarto agudo transmural da parede anterior do miocárdio I20–I25 12.407 2,4% 212.087 5.819
+E10.0 Diabetes mellitus insulino-dependente - com coma E10–E14 11.207 2,2% 235.298 254
+I25.9 Doença isquêmica crônica do coração não especificada I20–I25 10.251 2,0% 80.576 2.386
+I49.9 Arritmia cardíaca não especificada I30–I52 9.052 1,7% 36.124 376
+I44.2 Bloqueio atrioventricular total I30–I52 8.681 1,7% 142.450 5.000
+E10.8 Diabetes mellitus insulino-dependente - com complicações não especifi… E10–E14 7.892 1,5% 105.334 1.198
+I48 Flutter e fibrilação atrial I30–I52 7.814 1,5% 97.573 4.269
+DIAGNÓSTICOS
+CID-10 cardiometabólicos: os 25 códigos com mais pacientes
+Internações = AIH distintas com o código como diagnóstico principal. Fonte: Precision Data, coorte Nexus (SIH/SUS e SIA/SUS, DATASUS). Registros de 01/2022 a 12/2025.
+Nexus Cardiometabólico · Study a thon Dasa Brasil 2026 · versão 2026.11 · Precision Data 11
+
+=== PAGE 12 ===
+Exame médico geral  ·  Z00.0
+Hipercolesterolemia pura  ·  E78.0
+Exame dos olhos e da visão  ·  Z01.0
+Outros exames gerais  ·  Z00.8
+Dor lombar baixa  ·  M54.5
+Degeneração da mácula e do pólo posterior  ·  H35.3
+Pós-catarata  ·  H26.4
+Retinopatia diabética  ·  H36.0
+Outros exames especiais especificados  ·  Z01.8
+Hiperlipidemia mista  ·  E78.2
+Dor articular  ·  M25.5
+Catarata senil nuclear  ·  H25.1
+Dor torácica, não especificada  ·  R07.4
+Catarata não especificada  ·  H26.9
+Doença renal em estádio final  ·  N18.0
+Catarata senil incipiente  ·  H25.0
+Exame geral e investigação de pessoas sem que…  ·  Z00
+Outras dores abdominais e as não especificadas  ·  R10.4
+87.646  (16,9%)
+58.295  (11,2%)
+47.931  (9,2%)
+31.602  (6,1%)
+25.500  (4,9%)
+22.247  (4,3%)
+22.221  (4,3%)
+21.952  (4,2%)
+21.857  (4,2%)
+21.015  (4,0%)
+19.750  (3,8%)
+18.961  (3,7%)
+17.456  (3,4%)
+17.047  (3,3%)
+16.063  (3,1%)
+15.546  (3,0%)
+14.459  (2,8%)
+13.144  (2,5%)
+CID-10 não cardiometabólicos com mais pacientes
+Doenças do aparelho circulató…
+Doenças endócrinas nutriciona…
+Contatos com serviços de saúde
+Sint sinais e achad anorm ex…
+Doenças do olho e anexos
+Doenças sist osteomuscular e…
+Doenças do aparelho respirató…
+Doenças do aparelho digestivo
+Doenças do aparelho geniturin…
+Algumas doenças infecciosas e…
+Lesões enven e alg out conseq…
+Doenças do sistema nervoso
+74%
+50%
+40%
+26%
+25%
+23%
+15%
+15%
+15%
+13%
+11%
+11%
+Capítulos da CID-10 (% dos pacientes)
+DIAGNÓSTICOS
+O que mais aparece no histórico desses pacientes
+Registros de 2022 a 2025 com diagnóstico principal fora dos 14 grupos. 36% dos registros não trazem diagnóstico (cidpri = 0000): 60% do BPA individualizado e 100% do APAC diálise. Fonte: Precision Data,
+coorte Nexus (SIH/SUS e SIA/SUS, DATASUS). Registros de 01/2022 a 12/2025.
+Nexus Cardiometabólico · Study a thon Dasa Brasil 2026 · versão 2026.11 · Precision Data 12
+
+=== PAGE 13 ===
+0 1 2 3 4-5 6-9 10+
+códigos distintos (coluna n_cid_cardiometabolicos_distintos_antes_2022)
+337 mil
+65%
+98 mil
+19%
+43 mil
+8%
+21 mil
+4% 15 mil 3% 4.117
+<1% 184 <1%
+Nº de CID-10 cardiometabólicos distintos antes de 2022
+Diabetes mellitus
+Obesidade
+Veias e linfáticos
+Outros do aparelho circulatório
+Isquêmicas do coração
+Esteatose hepática
+Reumáticas crônicas do coração
+Cerebrovasculares
+Doenças hipertensivas
+Artérias, arteríolas e capilares
+Outras doenças do coração
+69%
+68%
+66%
+66%
+63%
+63%
+62%
+61%
+60%
+57%
+56%
+Sem registro cardiometabólico antes de 2022, por grupo
+65%
+sem registro
+anterior
+8%
+com 3 ou mais
+códigos antes
+HISTÓRICO PRÉVIO
+O que os pacientes já tinham antes de 2022
+Códigos CID-10 distintos dos 14 grupos (diagnóstico principal ou secundário) em registros de 2012 a 2021. Zero = sem registro anterior nestes sistemas, não necessariamente sem doença. Fonte: Precision
+Data, coorte Nexus (SIH/SUS e SIA/SUS, DATASUS). Registros de 01/2022 a 12/2025.
+Nexus Cardiometabólico · Study a thon Dasa Brasil 2026 · versão 2026.11 · Precision Data 13
+
+=== PAGE 14 ===
+2022 2023 2024 2025
+0
+250 mil
+500 mil
+750 mil
+1,0 mi
+1,2 mi
+Registros por mês
+Todos os registros
+Com CID cardiometabólico
+2022 2023 2024 20250
+50 mil
+100 mil
+150 mil
+200 mil
+250 mil
+Pacientes atendidos por mês
+Pacientes com algum registro no mês
+Com registro cardiometabólico no mês
+De onde vêm os registros
+Sistema de origem base Registros Pacientes % pac. Sem CID
+BPA individualizado sia_bi 25,8 mi 486.225 94% 60%
+Internações (SIH) sih_sp 12,9 mi 229.458 44% 0%
+APAC · medicamentos sia_am 7,5 mi 294.273 57% 0%
+APAC · diálise sia_at 2,4 mi 10.190 2% 100%
+APAC · quimioterapia sia_aq 798 mil 16.192 3% 0%
+APAC · laudos diversos sia_ad 506 mil 202.577 39% 0%
+APAC · radioterapia sia_ar 9.162 8.193 2% 0%
+APAC · fístula sia_ac 6.766 4.433 <1% 100%
+APAC · cirurgia bariátr… sia_ab 3.207 1.293 <1% 0%
+VOLUME E ORIGEM
+Os registros ao longo do tempo
+No SIA a data é sempre o dia 1 do mês de competência. Sem CID = registros com cidpri 0000 (diagnóstico não informado). Cuidado ao ler tendências: o volume cresce ao longo de 2022 e os últimos meses de 2025
+podem estar incompletos na origem. Fonte: Precision Data, coorte Nexus (SIH/SUS e SIA/SUS, DATASUS). Registros de 01/2022 a 12/2025.
+Nexus Cardiometabólico · Study a thon Dasa Brasil 2026 · versão 2026.11 · Precision Data 14
+
+=== PAGE 15 ===
+2022 2023 2024 2025
+8,5 mi
+13,4 mi
+14,2 mi 13,9 mi
+Registros por ano e sistema
+SIA · BPA individualizado
+SIH · internações
+SIA · APAC medicamentos
+SIA · APAC diálise
+SIA · APAC quimioterapia
+SIA · APAC laudos diversos
+2-9 10-24 25-49 50-99 100-199 200-499 500+
+5%
+16%
+22%
+27%
+19%
+9%
+2%
+Registros por paciente (2022–2025)
+0–5 6–11 12–17 18–23 24–29 30–35 36–41 42–47
+19%
+22%
+17%
+12%
+10%
+8%
+6% 6%
+Meses entre o primeiro e o último
+registro cardiometabólico
+VOLUME E ORIGEM
+Quanto cada paciente aparece
+Registro = uma linha da tabela de eventos (no SIH, uma internação ocupa várias linhas, uma por ato). Fonte: Precision Data, coorte Nexus (SIH/SUS e SIA/SUS, DATASUS). Registros de 01/2022 a 12/2025.
+Nexus Cardiometabólico · Study a thon Dasa Brasil 2026 · versão 2026.11 · Precision Data 15
+
+=== PAGE 16 ===
+Dapagliflozina
+Atorvastatina
+Sacubitril valsartana sódica hidratada
+Insulina análoga de ação rápida
+Clopidogrel
+Insulina análoga de ação prolongada
+Formoterol
+Gabapentina
+Alfaepoetina
+Ciprofibrato
+Sacarato de hidroxido ferrico
+Quetiapina
+Sevelamer
+Enoxaparina sódica
+Timolol
+Calcitriol
+Brometo de umeclidínio
+Brimonidina
+Toxina botulinica tipo a
+Dorzolamida
+148.624  (28,6%)
+80.098  (15,4%)
+35.147  (6,8%)
+33.790  (6,5%)
+31.471  (6,1%)
+16.793  (3,2%)
+14.164  (2,7%)
+11.436  (2,2%)
+10.652  (2,1%)
+8.012  (1,5%)
+7.090  (1,4%)
+4.455  (0,9%)
+4.369  (0,8%)
+4.319  (0,8%)
+4.262  (0,8%)
+3.648  (0,7%)
+3.480  (0,7%)
+3.233  (0,6%)
+3.187  (0,6%)
+3.067  (0,6%)
+20 moléculas com mais pacientes
+2022 2023 2024 20250
+25 mil
+50 mil
+75 mil
+100 mil
+125 mil
+150 mil
+175 mil
+Pacientes por ano — 8 moléculas mais frequentes
+Dapagliflozina
+Atorvastatina
+Sacubitril valsartana sódi…
+Insulina análoga de ação r…
+Clopidogrel
+Insulina análoga de ação p…
+Formoterol
+Gabapentina
+57%
+da coorte com APAC
+de medicamento
+294.273
+pacientes
+TRATAMENTOS AMBULATORIAIS
+Tratamentos: medicamentos mais dispensados
+APAC de medicamentos do componente especializado da assistência farmacêutica (base sia_am). Medicamentos da atenção básica não estão na Nexus. Molécula = nome do procedimento até a dosagem. Fonte:
+Precision Data, coorte Nexus (SIH/SUS e SIA/SUS, DATASUS). Registros de 01/2022 a 12/2025.
+Nexus Cardiometabólico · Study a thon Dasa Brasil 2026 · versão 2026.11 · Precision Data 16
+
+=== PAGE 17 ===
+Código SIGTAP Medicamento (apresentação) Pacientes % da coorte Registros Reg./paciente
+0604820011 Dapagliflozina 10 mg (por comprimido) 148.624 28,6% 1.769.583 11,9
+0604360037 Atorvastatina 40 mg (por comprimido) 58.646 11,3% 884.864 15,1
+0604780010 Insulina análoga de ação rápida 100 UI/mL (tubetes com sistemas de aplicação reutilizável) 32.872 6,3% 646.423 19,7
+0604330022 Clopidogrel 75 mg (por comprimido) 31.471 6,1% 315.174 10,0
+0604360029 Atorvastatina 20 mg (por comprimido) 20.591 4,0% 294.067 14,3
+0604780044 Insulina análoga de ação rápida 100 UI/mL (sistema de aplicação descartavél) 20.530 4,0% 161.556 7,9
+0604830025 Sacubitril valsartana sódica hidratada 100 mg (por comprimido) 17.735 3,4% 229.821 13,0
+0604780052 Insulina análoga de ação prolongada de 100 UI/mL 16.793 3,2% 82.742 4,9
+0604360045 Atorvastatina 80 mg (por comprimido) 15.567 3,0% 232.502 14,9
+0604830017 Sacubitril valsartana sódica hidratada 50 mg (por comprimido) 15.349 3,0% 177.881 11,6
+0604830033 Sacubitril valsartana sódica hidratada 200 mg (por comprimido) 12.635 2,4% 218.566 17,3
+0604500017 Gabapentina 300 mg (por capsula) 10.336 2,0% 144.397 14,0
+0604470045 Alfaepoetina 4.000 UI injetavel (por frasco-ampola) 10.174 2,0% 161.929 15,9
+0604270038 Ciprofibrato 100 mg (por comprimido) 8.012 1,5% 125.064 15,6
+0604040059 Formoterol 12 mcg + budesonida 400 mcg po inalante (por frasco de 60 doses) 7.108 1,4% 122.808 17,3
+0604260016 Sacarato de hidroxido ferrico 100 mg injetavel (por frasco de 5 ml) 7.090 1,4% 93.742 13,2
+0604040040 Formoterol 12 mcg + budesonida 400 mcg  (por capsula inalante) 6.026 1,2% 107.786 17,9
+0604400012 Sevelamer 800 mg (por comprimido) 4.369 0,8% 64.991 14,9
+0604780036 Insulina análoga de ação rápida 100 UI/mL (1b) 4.271 0,8% 11.743 2,7
+0604740018 Timolol 5,0 mg/ml solução oftálmica (por frasco de 5 ml) 4.262 0,8% 88.516 20,8
+0604800010 Enoxaparina sódica 40 mg/0,4 ml solução injetável (por seringa preenchida) 3.723 0,7% 24.204 6,5
+0604620039 Calcitriol 0,25 mcg (por capsula) 3.622 0,7% 47.919 13,2
+0604850018 Brometo de umeclidínio 62,5 mcg + trifenatato de vilanterol 25 mcg (pó inalante) 3.480 0,7% 52.929 15,2
+0604670010 Brimonidina 2,0 mg/ml solução oftálmica (por frasco de 5 ml) 3.233 0,6% 64.438 19,9
+0604660022 Dorzolamida 20 mg/ml solução oftálmica (por frasco de 5 ml) 3.067 0,6% 61.811 20,2
+TRATAMENTOS AMBULATORIAIS
+Medicamentos: as 25 apresentações com mais pacientes
+Registros = meses de dispensação registrados (um por competência da APAC). Fonte: Precision Data, coorte Nexus (SIH/SUS e SIA/SUS, DATASUS). Registros de 01/2022 a 12/2025.
+Nexus Cardiometabólico · Study a thon Dasa Brasil 2026 · versão 2026.11 · Precision Data 17
+
+=== PAGE 18 ===
+Procedimentos com finalidade diag…
+Procedimentos clínicos
+Medicamentos
+Procedimentos cirúrgicos
+Ações de promoção e prevenção em…
+Órteses, próteses e materiais esp…
+Ações complementares da atenção à…
+88%
+77%
+57%
+29%
+10%
+9%
+7%
+Grupo do procedimento (% dos pacientes)
+Médico em radiologia e diagnóstic…
+Farmacêutico
+Médico cardiologista
+Médico clínico
+Enfermeiro
+Fisioterapeuta geral
+Médico oftalmologista
+Médico anestesiologista
+Farmacêutico analista clínico
+65%
+59%
+58%
+54%
+50%
+39%
+36%
+29%
+28%
+Ocupação do profissional (% dos pacientes)
+18 procedimentos com mais pacientes (BPA-I)
+Procedimento (SIGTAP) Grupo Pacientes %
+Consulta medica em atenção especializada Clínicos 219.880 42%
+Ecocardiografia transtoracica Diagnóstica 200.164 39%
+Acolhimento com classificação de risco Clínicos 143.567 28%
+Tonometria Diagnóstica 133.970 26%
+Mapeamento de retina Diagnóstica 123.170 24%
+Consulta de profissionais de nivel superior na atenção espe… Clínicos 117.957 23%
+Hemograma completo Diagnóstica 115.276 22%
+Dosagem de creatinina Diagnóstica 112.878 22%
+Ultrassonografia doppler colorido de vasos Diagnóstica 112.826 22%
+Atendimento medico em unidade de pronto atendimento Clínicos 107.785 21%
+Dosagem de troponina Diagnóstica 105.788 20%
+Dosagem de ureia Diagnóstica 102.271 20%
+Dosagem de potassio Diagnóstica 96.741 19%
+Dosagem de glicose Diagnóstica 96.409 19%
+Eletrocardiograma Diagnóstica 93.151 18%
+Atendimento de urgencia c/ observacao ate 24 horas em atenc… Clínicos 90.998 18%
+Dosagem de sodio Diagnóstica 88.800 17%
+Dosagem de colesterol total Diagnóstica 85.767 17%
+TRATAMENTOS AMBULATORIAIS
+Procedimentos ambulatoriais mais realizados
+BPA individualizado (base sia_bi): consultas, exames e terapias com identificação do paciente. Fonte: Precision Data, coorte Nexus (SIH/SUS e SIA/SUS, DATASUS). Registros de 01/2022 a 12/2025.
+Nexus Cardiometabólico · Study a thon Dasa Brasil 2026 · versão 2026.11 · Precision Data 18
+
+=== PAGE 19 ===
+Procedimentos clínicos com mais pacientes
+Procedimento clínico (BPA-I) Pacientes Registros
+Consulta medica em atenção especializada 219.880 2.038.900
+Acolhimento com classificação de risco 143.567 889.700
+Consulta de profissionais de nivel superior na atenção especi… 117.957 1.073.642
+Atendimento medico em unidade de pronto atendimento 107.785 660.563
+Atendimento de urgencia c/ observacao ate 24 horas em atencao… 90.998 344.993
+Administracao de medicamentos na atencao especializada. 70.247 449.509
+Administração de medicamentos por via intramuscular 66.637 251.558
+Aferição de pressão arterial 61.506 415.952
+Atendimento fisioterapêutico nas alterações motoras 56.830 803.977
+Atendimento de urgencia em atencao especializada 54.944 168.754
+Administração de medicamentos por via endovenosa 51.135 216.391
+Curativo simples 36.803 247.424
+Administração de medicamentos por via oral 26.692 89.369
+Avaliação multidimensional da pessoa idosa 21.439 51.661
+Outras APAC
+Procedimento (APAC) Base Pacientes
+Cateterismo cardiaco sia_ad 92.586
+Facoemulsificação com implante de lente intra-ocular dobr… sia_ad 50.387
+Tomografia de coerência óptica sia_ad 30.801
+Capsulotomia a yag laser sia_ad 17.367
+Hemodiálise (máximo 3 sessões por semana) sia_at 9.620
+Dosagem de ureia sia_at 8.707
+Dosagem de potassio sia_at 8.684
+Dosagem de fosforo sia_at 8.645
+Cirurgias ambulatoriais com mais pacientes
+Cirurgia ambulatorial Pacientes Registros
+Facoemulsificação com implante de lente intra-ocular dobrav… 50.387 81.404
+Curativo grau ii c/ ou s/ debridamento 40.099 350.729
+Sedacao 23.524 35.327
+Capsulotomia a yag laser 17.367 21.090
+Excisao de lesao e/ou sutura de ferimento da pele anexos e… 12.257 18.428
+Anestesia regional 11.705 17.693
+Fotocoagulação a laser 7.676 23.552
+TRATAMENTOS AMBULATORIAIS
+Terapias e outros procedimentos de alta complexidade
+À esquerda, procedimentos clínicos do BPA-I; à direita, APAC de diálise, quimioterapia, radioterapia e laudos diversos, e cirurgias ambulatoriais. Fonte: Precision Data, coorte Nexus (SIH/SUS e SIA/SUS,
+DATASUS). Registros de 01/2022 a 12/2025.
+Nexus Cardiometabólico · Study a thon Dasa Brasil 2026 · versão 2026.11 · Precision Data 19
+
+=== PAGE 20 ===
+593.690
+internações
+44%
+dos pacientes internaram
+ao menos uma vez
+4 dias
+permanência mediana
+23%
+das internações
+com diária de UTI
+4,2%
+das internações
+terminam em óbito
+R$ 1.086
+valor mediano
+da internação
+2022 2023 2024 2025
+73 mil
+49 mil
+89 mil
+59 mil
+99 mil
+66 mil
+96 mil
+62 mil
+Internações por ano
+Clínicas e outras Cirúrgicas
+0-1 2-3 4-7 8-14 15-30 31+
+23%
+22%
+25%
+17%
+10%
+2%
+Dias de permanência
+1 2 3 4-5 6-10 11+
+41%
+24%
+13% 12%
+7%
+2%
+Internações por paciente internado
+INTERNAÇÕES (SIH)
+Internações: visão geral
+Internação = AIH distinta (atendimento_id com base = 'sih_sp'). Valor = valor total da AIH pago pelo SUS. Fonte: Precision Data, coorte Nexus (SIH/SUS e SIA/SUS, DATASUS). Registros de 01/2022 a 12/2025.
+Nexus Cardiometabólico · Study a thon Dasa Brasil 2026 · versão 2026.11 · Precision Data 20
+
+=== PAGE 21 ===
+Angioplastia coronariana com implante de stent
+Tratamento c/ cirurgias multiplas
+Angioplastia coronariana c/ implante de dois stents
+Debridamento de ulcera / de tecidos desvitalizados
+Outros procedimentos com cirurgias sequenciais
+Revascularização miocárdica c/ uso de extracórporea (c/ 2 ou…
+Angioplastia coronariana primária
+Facoemulsificação com implante de lente intra-ocular dobravel
+Amputação / desarticulação de dedo
+Amputacao / desarticulacao de membros inferiores
+Implante de marcapasso de câmara dupla transvenoso
+Procedimentos sequenciais em oncologia
+Implante de prótese valvar
+Colecistectomia videolaparoscópica
+Tratamento cirúrgico de varizes (unilateral)
+Tratamento cirurgico de varizes (bilateral)
+Angioplastia intraluminal de vasos das extremidades (sem sten…
+Vitrectomia posterior com infusão de perfluocarbono/óleo de s…
+25.772
+17.353
+16.403
+9.470
+8.960
+8.378
+8.087
+5.099
+5.051
+4.967
+4.488
+4.132
+3.903
+3.404
+3.011
+2.997
+2.758
+2.277
+18 procedimentos cirúrgicos com mais internações
+Aparelho circulatório
+Outras cirurgias
+Sistema osteomuscular
+Aparelho digestivo, orgão…
+Aparelho da visão
+Aparelho geniturinário
+Oncologia
+Sistema nervoso central e…
+Torácica
+44%
+18%
+10%
+7%
+5%
+4%
+4%
+2%
+2%
+Subgrupo (% das cirurgias)
+236.073
+internações
+cirúrgicas
+28%
+dos pacientes com
+cirurgia hospitalar
+INTERNAÇÕES (SIH)
+Cirurgias mais realizadas
+Procedimento principal da AIH no grupo 04 do SIGTAP (procedimentos cirúrgicos), 2022–2025. Fonte: Precision Data, coorte Nexus (SIH/SUS e SIA/SUS, DATASUS). Registros de 01/2022 a 12/2025.
+Nexus Cardiometabólico · Study a thon Dasa Brasil 2026 · versão 2026.11 · Precision Data 21
+
+=== PAGE 22 ===
+Procedimento principal da internação Subgrupo Internações Pacientes Permanência Valor mediano Letalidade
+Angioplastia coronariana com implante de stent Aparelho circulatório 25.772 22.304 2 d R$ 5.101 0,3%
+Tratamento c/ cirurgias multiplas Outras cirurgias 17.353 14.352 4 d R$ 4.608 3,5%
+Angioplastia coronariana c/ implante de dois stents Aparelho circulatório 16.403 14.528 2 d R$ 7.822 0,8%
+Debridamento de ulcera / de tecidos desvitalizados Outras cirurgias 9.470 6.080 6 d R$ 827 2,3%
+Outros procedimentos com cirurgias sequenciais Outras cirurgias 8.960 7.985 3 d R$ 8.319 3,4%
+Revascularização miocárdica c/ uso de extracórporea (c/ 2 ou mais… Aparelho circulatório 8.378 8.368 9 d R$ 21.649 3,0%
+Angioplastia coronariana primária Aparelho circulatório 8.087 7.692 4 d R$ 7.102 1,4%
+Facoemulsificação com implante de lente intra-ocular dobravel Aparelho da visão 5.099 3.559 0 d R$ 772 0,0%
+Amputação / desarticulação de dedo Sistema osteomuscular 5.051 4.105 4 d R$ 531 0,5%
+Amputacao / desarticulacao de membros inferiores Sistema osteomuscular 4.967 4.256 6 d R$ 1.419 6,2%
+Implante de marcapasso de câmara dupla transvenoso Aparelho circulatório 4.488 4.454 2 d R$ 8.652 0,6%
+Procedimentos sequenciais em oncologia Outras cirurgias 4.132 3.917 2 d R$ 5.498 0,6%
+Implante de prótese valvar Aparelho circulatório 3.903 3.819 10 d R$ 22.388 6,5%
+Colecistectomia videolaparoscópica Aparelho digestivo, orgão… 3.404 3.395 1 d R$ 1.090 n<10
+Tratamento cirúrgico de varizes (unilateral) Aparelho circulatório 3.011 1.977 1 d R$ 692 0,0%
+Tratamento cirurgico de varizes (bilateral) Aparelho circulatório 2.997 2.649 1 d R$ 841 0,0%
+Angioplastia intraluminal de vasos das extremidades (sem stent) Aparelho circulatório 2.758 2.226 3 d R$ 2.896 0,6%
+Vitrectomia posterior com infusão de perfluocarbono/óleo de silic… Aparelho da visão 2.277 1.762 0 d R$ 4.702 0,0%
+Toracostomia com drenagem pleural fechada Torácica 2.174 1.899 7 d R$ 2.582 14,4%
+Angioplastia coronariana Aparelho circulatório 2.125 2.017 2 d R$ 3.414 1,5%
+Hernioplastia inguinal / crural (unilateral) Aparelho digestivo, orgão… 1.938 1.872 1 d R$ 748 n<10
+Hemorroidectomia Aparelho digestivo, orgão… 1.860 1.592 1 d R$ 357 n<10
+INTERNAÇÕES (SIH)
+Cirurgias: as 22 mais frequentes em detalhe
+Letalidade = internações que terminaram em óbito ÷ internações. Valor e permanência medianos por internação. Fonte: Precision Data, coorte Nexus (SIH/SUS e SIA/SUS, DATASUS). Registros de 01/2022 a
+12/2025.
+Nexus Cardiometabólico · Study a thon Dasa Brasil 2026 · versão 2026.11 · Precision Data 22
+
+=== PAGE 23 ===
+16 diagnósticos com mais internações
+CID-10 Diagnóstico principal Internações Perm. Letal.
+I21.9 Infarto agudo do miocárdio não especificado 39.883 5 d 2,5%
+I50.0 Insuficiência cardíaca congestiva 33.737 7 d 6,5%
+I20.0 Angina instável 30.351 3 d 1,0%
+I64 Acidente vascular cerebral, não especificado… 21.943 5 d 7,0%
+I50.9 Insuficiência cardíaca não especificada 21.357 6 d 6,1%
+I20.9 Angina pectoris, não especificada 10.461 2 d 0,7%
+N18.9 Insuficiência renal crônica não especificada 9.055 6 d 4,3%
+J18.9 Pneumonia não especificada 8.286 6 d 9,2%
+N39.0 Infecção do trato urinário de localização não… 7.260 5 d 4,0%
+A41.9 Septicemia não especificada 6.548 10 d 34,5%
+I70.2 Aterosclerose das artérias das extremidades 6.480 4 d 1,4%
+I21.0 Infarto agudo transmural da parede anterior d… 5.819 4 d 2,3%
+I83.9 Varizes dos membros inferiores sem úlcera ou… 5.372 1 d n<10
+N18.0 Doença renal em estádio final 5.347 5 d 4,0%
+I44.2 Bloqueio atrioventricular total 5.000 3 d 2,4%
+E10.5 Diabetes mellitus insulino-dependente - com c… 4.851 6 d 1,8%
+16 internações clínicas mais frequentes
+Procedimento clínico principal Internações Perm. Letal.
+Trat. de insuficiencia cardiaca 56.113 7 d 6,3%
+Trat. de acidente vascular cerebral - AVC (isquemico… 25.352 5 d 7,2%
+Trat. de infarto agudo do miocárdio 24.006 7 d 3,7%
+Trat. de sindrome coronariana aguda 18.757 4 d 1,0%
+Trat. de outras doenças bacterianas 18.009 10 d 23,5%
+Trat. de pneumonias ou influenza (gripe) 17.274 6 d 8,6%
+Diagnostico e/ou atendimento de urgencia em clinica medi… 16.513 1 d 2,6%
+Trat. de diabetes mellitus 12.228 4 d 1,8%
+Trat. da doença renal crônica - drc 9.436 7 d 5,5%
+Trat. de arritmias 7.942 5 d 2,5%
+Trat. de outras doencas do aparelho urinario 7.762 5 d 3,7%
+Trat. clínico de paciente oncológico 6.711 7 d 16,5%
+Trat. de intercorrências clínicas de paciente oncoló… 6.140 3 d 7,0%
+Trat. de outras doencas do aparelho digestivo 6.048 4 d 3,4%
+Trat. de intercorrência em paciente renal crônico so… 5.920 3 d 3,2%
+Trat. das doencas cronicas das vias aereas inferiores 5.399 5 d 4,3%
+INTERNAÇÕES (SIH)
+Por que internam: diagnósticos e procedimentos clínicos
+Diagnóstico principal e procedimento principal da AIH. Letalidade = óbitos ÷ internações. Fonte: Precision Data, coorte Nexus (SIH/SUS e SIA/SUS, DATASUS). Registros de 01/2022 a 12/2025.
+Nexus Cardiometabólico · Study a thon Dasa Brasil 2026 · versão 2026.11 · Precision Data 23
+
+=== PAGE 24 ===
+Isquêmicas do coração
+Outras doenças do coração
+Cerebrovasculares
+Artérias, arteríolas e capilares
+Diabetes mellitus
+Veias e linfáticos
+Doenças hipertensivas
+Reumáticas crônicas do coração
+Obesidade
+117.375
+86.829
+32.828
+26.730
+24.143
+17.125
+6.720
+4.232
+2.258
+Internações
+I60–I69
+I05–I09
+I30–I52
+I70–I79
+I20–I25
+E10–E14
+I10–I15
+I80–I89
+E65–E68
+6,8%
+6,4%
+5,7%
+2,7%
+1,8%
+1,8%
+1,4%
+0,7%
+0,2%
+Letalidade hospitalar Permanência, UTI e valor por grupo
+Grupo Intern. Perm. UTI Valor med.
+Outro diagnóstico 274.945 4 d 15% R$ 801
+I20–I25 117.375 4 d 41% R$ 5.054
+I30–I52 86.829 6 d 28% R$ 1.237
+I60–I69 32.828 5 d 22% R$ 999
+I70–I79 26.730 5 d 22% R$ 1.704
+E10–E14 24.143 5 d 14% R$ 512
+I80–I89 17.125 1 d 3% R$ 640
+I10–I15 6.720 3 d 10% R$ 214
+I05–I09 4.232 9 d 76% R$ 22.395
+E65–E68 2.258 2 d 16% R$ 6.189
+I00–I02 237 7 d 16% R$ 573
+I95–I99 199 2 d 25% R$ 677
+K75.8 36 6 d 6% R$ 653
+K76.0 33 4 d 3% R$ 518
+INTERNAÇÕES (SIH)
+Internações por grupo cardiometabólico
+Grupo do diagnóstico principal da AIH; 'outro diagnóstico' reúne as internações desses pacientes por causas fora dos 14 grupos. Fonte: Precision Data, coorte Nexus (SIH/SUS e SIA/SUS, DATASUS). Registros
+de 01/2022 a 12/2025.
+Nexus Cardiometabólico · Study a thon Dasa Brasil 2026 · versão 2026.11 · Precision Data 24
+
+=== PAGE 25 ===
+15 materiais presentes em mais internações
+Material (OPM) Internações Pacientes
+Fio guia dirigivel para angioplastia 62.722 46.126
+Introdutor valvulado 60.056 44.824
+Cateter guia p/ angioplastia transluminal percutanea 56.732 42.355
+Stent farmacológico para arteria coronaria 49.470 37.633
+Cateter balao p/ angioplastia transluminal percutanea 48.251 37.092
+Conjunto p/ circulacao extracorporea (adulto) 20.316 20.010
+Cateter venoso central duplo lumen 17.174 16.604
+Bomba centrifuga descartavel para uso em circulacao extracorpor… 16.853 16.599
+Cateter venoso central mono lumen 11.820 9.762
+Eletrodo p/ marcapasso temporario epicardico 7.771 7.653
+Cateter balao p/ angioplastia periferica 7.286 5.441
+Introdutor de puncao p/ implantacao de eletrodo endocardico 7.230 6.515
+Eletrodo endocardico definitivo 6.612 6.451
+Marcapasso cardiaco multiprogramavel de camara dupla 5.955 5.893
+Stent para artéria coronaria 5.303 4.549
+15 hospitais com mais internações da coorte
+Hospital Município Internações
+Hc Da Fmusp Instituto Do Coracao Incor Sao… São Paulo 7.880
+Instituto Dante Pazzanese De Cardiologia Id… São Paulo 7.510
+Hospital Das Clinicas Faepa Ribeirao Preto Ribeirão Preto 6.680
+Santa Casa De Belo Horizonte Belo Horizonte 6.306
+Hc Da Fmusp Hospital Das Clinicas Sao Paulo São Paulo 5.935
+Hospital Santa Casa De Curitiba Curitiba 5.624
+Instituto De Cardiologia Porto Alegre 5.623
+Hospital De Clinicas Porto Alegre 5.239
+Hospital Nossa Senhora Da Conceicao Sa Porto Alegre 5.193
+Hospital Santa Marcelina Sao Paulo São Paulo 5.057
+Hospital Do Rocio Campo Largo 4.772
+Complexo Do Hospital De Clinicas Da Ufpr Hc… Curitiba 4.423
+Hospital De Base De Sao Jose Do Rio Preto São José Do Rio Pre… 3.981
+Hospital Municipal Dr Jose De Carvalho Flor… São José Dos Campos 3.967
+Santa Casa De Misericordia De Sao Jose Do R… São José Do Rio Pre… 3.785
+INTERNAÇÕES (SIH)
+Materiais de alto custo e onde os pacientes internam
+OPM = órteses, próteses e materiais especiais registrados entre os atos da internação (grupo 07 do SIGTAP). Fonte: Precision Data, coorte Nexus (SIH/SUS e SIA/SUS, DATASUS). Registros de 01/2022 a 12/2025.
+Nexus Cardiometabólico · Study a thon Dasa Brasil 2026 · versão 2026.11 · Precision Data 25
+
+=== PAGE 26 ===
+59%
+dos pacientes têm
+algum registro
+9,2 mi
+registros
+(2008 a 05/2026)
+71%
+dos registros são
+de 2022–2025
+95%
+com peso e altura
+em faixa plausível
+08 09 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 260
+500 mil
+1,0 mi
+1,5 mi
+2,0 mi
+Registros por ano de competência (em destaque, o período da coorte)
+20 40 60 80 100 120 140 160 180 200
+Peso informado (kg) — valores entre 20 e 300; mediana 74 kg
+120 130 140 150 160 170 180 190 200 210
+Altura informada (cm) — valores entre 100 e 230; mediana 164 cm
+PESO E ALTURA (SIA-AM)
+Peso e altura: o que há e como vem
+Campos am_peso e am_altura da APAC de medicamentos, entregues como texto, do jeito que vieram da origem. O IMC não é calculado: os valores pedem tratamento antes de qualquer análise. Fonte: Precision Data,
+coorte Nexus (SIH/SUS e SIA/SUS, DATASUS). Registros de 2008 a 05/2026.
+Nexus Cardiometabólico · Study a thon Dasa Brasil 2026 · versão 2026.11 · Precision Data 26
+
+=== PAGE 27 ===
+Peso: como os valores chegam
+Situação do campo am_peso Registros %
+Plausível (20 a 300 kg) 8.959.073 97,09%
+Acima de 300 kg 127.779 1,38%
+Zero 105.192 1,14%
+Abaixo de 20 kg 35.421 0,38%
+Não numérico <10 —
+Altura: como os valores chegam
+Situação do campo am_altura Registros %
+Plausível (100 a 230 cm) 8.949.070 96,98%
+Zero 189.170 2,05%
+Abaixo de 100 cm 87.832 0,95%
+Acima de 230 cm 1.399 0,02%
+Diabetes mellitus
+Esteatose hepática
+Outras doenças do coração
+Cerebrovasculares
+Artérias, arteríolas e capilares
+Isquêmicas do coração
+Obesidade
+Veias e linfáticos
+Outros do aparelho circulatório
+Doenças hipertensivas
+Reumáticas crônicas do coração
+86%
+51%
+50%
+45%
+42%
+41%
+40%
+39%
+39%
+35%
+24%
+Cobertura por grupo
+1 2-5 6-11 12-23 24-47 48-95 96+
+<1%
+8%
+24%
+27%
+22%
+14%
+5%
+Registros por paciente
+PESO E ALTURA (SIA-AM)
+Peso e altura: qualidade e cobertura
+Plausível = peso de 20 a 300 kg e altura de 100 a 230 cm, só como régua descritiva. Cobertura = pacientes do grupo com ao menos um registro com os dois valores plausíveis.
+Nexus Cardiometabólico · Study a thon Dasa Brasil 2026 · versão 2026.11 · Precision Data 27
+• Em 92% dos registros o peso é igual ao
+do registro anterior do mesmo paciente:
+a APAC repete o valor a cada mês. Só 39%
+dos pacientes têm mais de um peso
+distinto.
+• 77.175 alturas parecem estar em metros,
+127.779 pesos passam de 300 e 3.772
+registros parecem ter peso e altura
+trocados.
+• Defina a regra de limpeza antes de
+calcular IMC.
+
+=== PAGE 28 ===
+Coluna Tipo Preench. Distintos
+patient_id inteiro 100% 526 mil
+sexo texto 100% 2
+ano_nascimento inteiro 100% 100
+idade_indice inteiro 100% 86
+raca_cor texto 100% 6
+uf_residencia texto 100% 28
+municipio_residencia_codigo texto 100% 5.015
+municipio_residencia_nome texto 100% 5.427
+dt_primeiro_evento_cardiometabolico data 100% 1.395
+dt_ultimo_evento_cardiometabolico data 100% 1.644
+n_datas_evento_cardiometabolico inteiro 100% 56
+n_registros_evento_cardiometabolico inteiro 100% 981
+criterio_mesmo_grupo lógico 100% 2
+criterio_mesma_categoria lógico 100% 2
+criterio_mesmo_codigo lógico 100% 2
+teve_e10_e14 lógico 100% 2
+teve_e65_e68 lógico 100% 2
+teve_k760 lógico 100% 2
+Coluna Tipo Preench. Distintos
+teve_k758 lógico 100% 2
+teve_e282 lógico 100% 2
+teve_i00_i02 lógico 100% 2
+teve_i05_i09 lógico 100% 2
+teve_i10_i15 lógico 100% 2
+teve_i20_i25 lógico 100% 2
+teve_i30_i52 lógico 100% 2
+teve_i60_i69 lógico 100% 2
+teve_i70_i79 lógico 100% 2
+teve_i80_i89 lógico 100% 2
+teve_i95_i99 lógico 100% 2
+n_cid_cardiometabolicos_distintos_antes_2… inteiro 100% 23
+n_categorias_cardiometabolicas_distintas_… inteiro 100% 17
+n_grupos_cardiometabolicos_distintos_ante… inteiro 100% 9
+n_datas_evento_cardiometabolico_antes_2022 inteiro 100% 107
+ano_primeiro_evento_cardiometabolico_ante… inteiro 35% 11
+ano_primeiro_registro_nexus inteiro 100% 16
+COMO OS DADOS APARECEM
+Tabela pacientes: colunas, preenchimento e cardinalidade
+519.015 linhas. Preench. = linhas com valor. Distintos = valores distintos (aproximado).
+Nexus Cardiometabólico · Study a thon Dasa Brasil 2026 · versão 2026.11 · Precision Data 28
+
+=== PAGE 29 ===
+Coluna Tipo 1 2 3 4 5 6 7 8 9 10
+patient_id int 180092 513526 321303 250608 59724 451939 156272 271596 78425 140298
+sexo txt FEMININO FEMININO FEMININO FEMININO FEMININO FEMININO MASCULINO MASCULINO MASCULINO FEMININO
+ano_nascimento int 1946 1944 1930 1954 1966 1958 1962 1954 1954 1951
+idade_indice int 75 79 92 70 57 63 61 68 69 71
+raca_cor txt BRANCA BRANCA BRANCA PARDA PARDA PARDA BRANCA BRANCA PARDA BRANCA
+uf_residencia txt PR SP SP CE SP BA MG RJ SP RS
+municipio_residencia_codigo txt 410690 355030 355030 230440 354990 292740 310620 330455 350600 431490
+municipio_residencia_nome txt Curitiba São Paulo São Paulo Fortaleza São José do… Salvador Belo Horizo… Rio de Jane… Bauru Porto Alegre
+dt_primeiro_evento_cardiometabolico data 2022-03-01 2024-01-01 2022-10-01 2024-12-01 2023-10-01 2022-01-01 2023-08-24 2022-10-01 2023-10-01 2023-05-01
+dt_ultimo_evento_cardiometabolico data 2025-07-01 2025-04-01 2023-10-01 2025-05-01 2024-01-01 2022-05-01 2025-12-01 2025-05-01 2025-04-01 2024-09-01
+n_datas_evento_cardiometabolico int 8 10 2 6 2 4 5 2 15 5
+n_registros_evento_cardiometabolico int 9 15 3 6 4 4 16 5 15 30
+criterio_mesmo_grupo lóg true true true true true true true false true true
+criterio_mesma_categoria lóg true true true true true true true false true true
+criterio_mesmo_codigo lóg true true true true true true false false true true
+teve_e10_e14 lóg false true false true false false true true true false
+teve_e65_e68 lóg false false false false false false false false false false
+teve_k760 lóg false false false false false false false false false false
+teve_k758 lóg false false false false false false false false false false
+teve_e282 lóg false false false false false false false false false false
+teve_i00_i02 lóg false false false false false false false false false false
+teve_i05_i09 lóg false false false false false false false false false false
+teve_i10_i15 lóg false true false false true false false false false false
+teve_i20_i25 lóg false false false false false false false true false true
+teve_i30_i52 lóg true false true false false false false false false true
+teve_i60_i69 lóg false false false false false false false false false false
+teve_i70_i79 lóg false false false false false false true false false false
+teve_i80_i89 lóg false false false false false false false false false false
+teve_i95_i99 lóg false false false false false true false false false false
+n_cid_cardiometabolicos_distintos_an… int 1 0 2 0 0 1 2 1 1 0
+n_categorias_cardiometabolicas_disti… int 1 0 2 0 0 1 2 1 1 0
+n_grupos_cardiometabolicos_distintos… int 1 0 1 0 0 1 2 1 1 0
+n_datas_evento_cardiometabolico_ante… int 5 0 16 0 0 8 3 3 1 0
+ano_primeiro_evento_cardiometabolico… int 2019 ∅ 2012 ∅ ∅ 2021 2015 2017 2021 ∅
+ano_primeiro_registro_nexus int 2016 2013 2012 2015 2012 2016 2015 2017 2014 2020
+COMO OS DADOS APARECEM
+Tabela pacientes: 10 linhas de exemplo
+Leitura: cada coluna numerada (1 a 10) é uma linha da tabela; cada linha desta página é uma coluna da tabela. ∅ = vazio. Linhas reais e desidentificadas, de pacientes de municípios grandes.
+Nexus Cardiometabólico · Study a thon Dasa Brasil 2026 · versão 2026.11 · Precision Data 29
+LINHAS REAIS, DESIDENTIFICADAS
+
+=== PAGE 30 ===
+Coluna Tipo Preench. Distintos
+patient_id inteiro 100% 526 mil
+atendimento_id texto 100% 13,1 mi
+grupo_cardiometabolico texto 29% 13
+uf_residencia texto 100% 28
+dt_atend data 100% 1.644
+dt_saida_inter data 26% 1.673
+proc_id texto 100% 3.866
+nm_proc_id texto 100% 3.445
+nm_subgrupo_proc_id texto 100% 60
+nm_grupo_proc_id texto 100% 9
+sp_procrea texto 26% 1.357
+nm_sp_procrea texto 26% 1.344
+nm_subgrupo_sp_procrea texto 26% 31
+nm_grupo_sp_procrea texto 26% 4
+espec_leito texto 26% 11
+qt_diarias_uti inteiro 26% 96
+qt_diarias inteiro 26% 180
+val_tot_internacao decimal 26% 261 mil
+nm_cboprof texto 100% 207
+cidpri texto 100% 12 mil
+Coluna Tipo Preench. Distintos
+nm_cidpri texto 64% 8.707
+nm_grupo_cidpri texto 64% 294
+nm_cap_cidpri texto 64% 21
+cidsec texto 26% 1
+nm_cidsec texto 0% 0
+nm_grupo_cidsec texto 0% 0
+nm_cap_cidsec texto 0% 0
+morte texto 26% 2
+nu_idade inteiro 100% 129
+nm_sexo texto 100% 2
+nm_racacor texto 100% 6
+nm_munpac texto 100% 5.427
+qt_apres texto 100% 502
+vl_apres texto 100% 63 mil
+ano_proc texto 100% 5
+base texto 100% 10
+nm_razao_social_instituicao texto 99% 23 mil
+nm_fantasia_instituicao texto 99% 37 mil
+nm_municipio_instituicao texto 99% 5.137
+nm_estado_instituicao texto 99% 25
+Coluna Tipo Preench. Distintos
+nm_regiao_instituicao texto 99% 5
+coduni texto 100% 40 mil
+cnpj_fornecedor texto <1% 1.995
+razao_social_fornecedor texto <1% 1.721
+nome_fantasia_fornecedor texto <1% 1.337
+nat_juridica_forncecedor texto <1% 18
+cnae_fiscal_fornecedor texto <1% 84
+municipio_fornecedor texto <1% 365
+uf_fornecedor texto <1% 27
+AQ_MED01 texto <1% 76
+AQ_MED02 texto <1% 57
+AQ_MED03 texto <1% 44
+AQ_MED04 texto <1% 33
+AQ_MED05 texto <1% 26
+AQ_MED06 texto <1% 17
+AQ_MED07 texto <1% 7
+AQ_MED08 texto <1% 4
+AQ_MED09 texto <1% 2
+AQ_MED10 texto <1% 1
+munpac texto 100% 5.078
+COMO OS DADOS APARECEM
+Tabela eventos: colunas, preenchimento e cardinalidade
+49.942.292 linhas nos quatro arquivos (eventos_2022 a eventos_2025). Colunas só do SIH (internação) ficam vazias nos registros do SIA, e vice-versa.
+Nexus Cardiometabólico · Study a thon Dasa Brasil 2026 · versão 2026.11 · Precision Data 30
+
+=== PAGE 31 ===
+Coluna Tipo 1 2 3 4 5 6 7 8 9 10
+patient_id int 139857 295445 489518 65608 142818 148505 142616 434462 93601 367993
+atendimento_id txt 2710ce397a5… fa5b9d663f9… 92078c0c577… 8e8f92b8c56… caab99c7a0e… 397d5ba31bb… b251127d20a… c3fc81497c8… d67927eaa51… 4a3dee29fe8…
+grupo_cardiometabolico txt I60-I69 E10-E14 ∅ ∅ ∅ ∅ ∅ ∅ ∅ E10-E14
+uf_residencia txt SP SP SP MG RJ SP SP RS RJ PR
+dt_atend data 2024-03-13 2024-03-11 2024-03-18 2024-03-01 2024-03-01 2024-03-01 2024-03-01 2024-03-01 2024-03-01 2024-03-01
+dt_saida_inter data 2024-04-16 2024-03-13 2024-04-05 ∅ ∅ ∅ ∅ ∅ ∅ ∅
+proc_id txt 0202010180 0202020380 0205020046 0211060011 0202010295 0211060178 0202020371 0304020028 0604280068 0604780010
+nm_proc_id txt DOSAGEM DE… HEMOGRAMA C… ULTRASSONOG… BIOMETRIA U… DOSAGEM DE… RETINOGRAFI… HEMATOCRITO QUIMIOTERAP… BUDESONIDA… INSULINA AN…
+nm_subgrupo_proc_id txt Diagnóstico… Diagnóstico… Diagnóstico… Métodos dia… Diagnóstico… Métodos dia… Diagnóstico… Tratamento… Componente… Componente…
+nm_grupo_proc_id txt Procediment… Procediment… Procediment… Procediment… Procediment… Procediment… Procediment… Procediment… Medicamentos Medicamentos
+sp_procrea txt 0303040149 0303030038 0308040015 ∅ ∅ ∅ ∅ ∅ ∅ ∅
+nm_sp_procrea txt TRATAMENTO… TRATAMENTO… TRATAMENTO… ∅ ∅ ∅ ∅ ∅ ∅ ∅
+nm_subgrupo_sp_procrea txt Tratamentos… Tratamentos… Tratamento… ∅ ∅ ∅ ∅ ∅ ∅ ∅
+nm_grupo_sp_procrea txt Procediment… Procediment… Procediment… ∅ ∅ ∅ ∅ ∅ ∅ ∅
+espec_leito txt Clínico Clínico Clínico ∅ ∅ ∅ ∅ ∅ ∅ ∅
+qt_diarias_uti int 0 0 0 ∅ ∅ ∅ ∅ ∅ ∅ ∅
+qt_diarias int 34 2 18 ∅ ∅ ∅ ∅ ∅ ∅ ∅
+val_tot_internacao dec 3.239,47 541,19 1.861,54 ∅ ∅ ∅ ∅ ∅ ∅ ∅
+nm_cboprof txt N/A N/A N/A Médico ofta… Biomédico Médico ofta… Biólogo Médico onco… Farmacêutico Farmacêutico
+cidpri txt I64 E149 T889 Z010 0000 0000 0000 C189 J441 E109
+nm_cidpri txt Acidente va… Diabetes me… Complicação… Exame dos o… ∅ ∅ ∅ Neoplasia m… Doença pulm… Diabetes me…
+nm_grupo_cidpri txt Doenças cer… Diabetes me… Complicaçõe… Pessoas con… ∅ ∅ ∅ Neoplasias… Doenças crô… Diabetes me…
+nm_cap_cidpri txt IX.  Doença… IV.  Doença… XIX. Lesões… XXI. Contat… ∅ ∅ ∅ II.  Neopla… X.   Doença… IV.  Doença…
+cidsec txt 0000 0000 0000 ∅ ∅ ∅ ∅ ∅ ∅ ∅
+nm_cidsec txt ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅
+nm_grupo_cidsec txt ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅
+nm_cap_cidsec txt ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅
+morte txt Sem óbito Sem óbito Sem óbito ∅ ∅ ∅ ∅ ∅ ∅ ∅
+nu_idade int 66 20 61 71 62 66 67 67 63 36
+nm_sexo txt FEMININO MASCULINO FEMININO MASCULINO MASCULINO FEMININO MASCULINO MASCULINO MASCULINO FEMININO
+COMO OS DADOS APARECEM
+Tabela eventos: 10 linhas de exemplo (1/2)
+Leitura: cada coluna numerada (1 a 10) é uma linha da tabela; cada linha desta página é uma coluna da tabela. ∅ = vazio. Linhas reais e desidentificadas, de pacientes de municípios grandes.
+Nexus Cardiometabólico · Study a thon Dasa Brasil 2026 · versão 2026.11 · Precision Data 31
+LINHAS REAIS, DESIDENTIFICADAS
+
+=== PAGE 32 ===
+Coluna Tipo 1 2 3 4 5 6 7 8 9 10
+nm_racacor txt PRETA PRETA BRANCA BRANCA PARDA PARDA BRANCA BRANCA PARDA BRANCA
+nm_munpac txt São Paulo Franca São Bernard… Uberlândia Rio de Jane… São Paulo São Paulo Porto Alegre Rio de Jane… Curitiba
+qt_apres txt 1 1 1 1 1 1 1 1 30 6
+vl_apres txt 0.0 0.0 37.95 24.24 1.85 24.68 1.529999971… 2224.0 0.0 0.0
+ano_proc txt 2024 2024 2024 2024 2024 2024 2024 2024 2024 2024
+base txt sih_sp sih_sp sih_sp sia_bi sia_bi sia_bi sia_at sia_aq sia_am sia_am
+nm_razao_social_instituicao txt FUNDACAO FA… FUNDACAO SA… PREFEITURA… ISO OLHOS I… SMS RIO CMS… INST CEMA D… CLINICA E N… HOSPITAL NO… SECRETARIA… SECRETARIA…
+nm_fantasia_instituicao txt HC DA FMUSP… SANTA CASA… HOSPITAL DE… ISOOLHOS SMS CMS NEW… INST CEMA D… CLINICA LES… HOSPITAL NO… SES RJ RIO… 02 REGIONAL…
+nm_municipio_instituicao txt São Paulo Franca São Bernard… Uberlândia Rio de Jane… São Paulo São Paulo Porto Alegre Rio de Jane… Curitiba
+nm_estado_instituicao txt São Paulo São Paulo São Paulo Minas Gerais Rio de Jane… São Paulo São Paulo Rio Grande… Rio de Jane… Paraná
+nm_regiao_instituicao txt Sudeste Sudeste Sudeste Sudeste Sudeste Sudeste Sudeste Sul Sudeste Sul
+coduni txt 2078015 2705982 7373465 2697254 7856954 2091550 2073471 2237571 4046374 2784432
+cnpj_fornecedor txt ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅
+razao_social_fornecedor txt ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅
+nome_fantasia_fornecedor txt ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅
+nat_juridica_forncecedor txt ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅
+cnae_fiscal_fornecedor txt ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅
+municipio_fornecedor txt ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅
+uf_fornecedor txt ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅
+AQ_MED01 txt ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅
+AQ_MED02 txt ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅
+AQ_MED03 txt ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅
+AQ_MED04 txt ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅
+AQ_MED05 txt ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅
+AQ_MED06 txt ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅
+AQ_MED07 txt ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅
+AQ_MED08 txt ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅
+AQ_MED09 txt ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅
+AQ_MED10 txt ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅ ∅
+munpac txt 355030 351620 354870 317020 330455 355030 355030 431490 330455 410690
+COMO OS DADOS APARECEM
+Tabela eventos: 10 linhas de exemplo (2/2)
+Leitura: cada coluna numerada (1 a 10) é uma linha da tabela; cada linha desta página é uma coluna da tabela. ∅ = vazio. Linhas reais e desidentificadas, de pacientes de municípios grandes.
+Nexus Cardiometabólico · Study a thon Dasa Brasil 2026 · versão 2026.11 · Precision Data 32
+LINHAS REAIS, DESIDENTIFICADAS
+
+=== PAGE 33 ===
+Esquema — 9.227.471 linhas
+Coluna Tipo Preench. Distintos
+patient_id inteiro 100% 342 mil
+competencia data 100% 229
+dt_inicio_validade data 100% 5.813
+dt_fim_validade data 100% 1.067
+am_peso texto 100% 1.041
+am_altura texto 100% 423
+10 linhas
+patient_id competencia dt_inicio_validade dt_fim_validade am_peso am_altura
+166727 2019-07-01 2019-07-11 2019-09-30 074 162
+44060 2025-06-01 2025-05-01 2025-06-30 068 162
+420926 2024-10-01 2024-10-01 2024-12-31 100 156
+420926 2024-10-01 2024-10-01 2024-12-31 100 156
+373233 2024-08-01 2024-06-26 2024-08-31 060 160
+239523 2025-08-01 2025-06-01 2025-08-31 054 153
+159282 2018-01-01 2017-11-29 2018-01-31 098 165
+235569 2023-01-01 2022-11-07 2023-01-31 135 180
+238030 2019-03-01 2019-02-19 2019-04-30 097 183
+340204 2014-05-01 2014-03-24 2014-05-31 077 169
+COMO OS DADOS APARECEM
+Tabela peso_altura: colunas e 10 linhas de exemplo
+Linhas reais e desidentificadas, de pacientes de municípios grandes. am_peso e am_altura são texto, como na origem.
+Nexus Cardiometabólico · Study a thon Dasa Brasil 2026 · versão 2026.11 · Precision Data 33
+• competencia é o mês do atendimento (sempre dia 1).
+• Um paciente tem um registro por mês de APAC vigente; os
+valores costumam se repetir.
+• Use patient_id para ligar à tabela de pacientes e aos eventos.
+
+=== PAGE 34 ===
+patient_… base dt_atend cidpri nm_cidpri grupo_cardiometabolico proc_id nm_proc_id nm_estado_instituicao nu_ida… nm_sexo
+139857 sih_sp 2024-03-13 I64 Acidente vascular cerebral… I60-I69 0202010180 DOSAGEM DE AMILASE São Paulo 66 FEMININO
+295445 sih_sp 2024-03-11 E149 Diabetes mellitus não espe… E10-E14 0202020380 HEMOGRAMA COMPLETO São Paulo 20 MASCULINO
+489518 sih_sp 2024-03-18 T889 Complicação não especifica… ∅ 0205020046 ULTRASSONOGRAFIA DE ABDOMEN TOT… São Paulo 61 FEMININO
+65608 sia_bi 2024-03-01 Z010 Exame dos olhos e da visão ∅ 0211060011 BIOMETRIA ULTRASSÔNICA (MONOCUL… Minas Gerais 71 MASCULINO
+142818 sia_bi 2024-03-01 0000 ∅ ∅ 0202010295 DOSAGEM DE COLESTEROL TOTAL Rio de Janeiro 62 MASCULINO
+148505 sia_bi 2024-03-01 0000 ∅ ∅ 0211060178 RETINOGRAFIA COLORIDA BINOCULAR São Paulo 66 FEMININO
+142616 sia_at 2024-03-01 0000 ∅ ∅ 0202020371 HEMATOCRITO São Paulo 67 MASCULINO
+434462 sia_aq 2024-03-01 C189 Neoplasia maligna do cólon… ∅ 0304020028 QUIMIOTERAPIA DO ADENOCARCINOMA… Rio Grande do Sul 67 MASCULINO
+93601 sia_am 2024-03-01 J441 Doença pulmonar obstrutiva… ∅ 0604280068 BUDESONIDA 200 MCG (POR CAPSULA… Rio de Janeiro 63 MASCULINO
+367993 sia_am 2024-03-01 E109 Diabetes mellitus insulino… E10-E14 0604780010 INSULINA ANÁLOGA DE AÇÃO RÁPIDA… Paraná 36 FEMININO
+COMO OS DADOS APARECEM
+Tabela eventos: as colunas mais usadas, linha a linha
+As mesmas 10 linhas de exemplo, só com 11 das 60 colunas, na orientação natural da tabela. ∅ = vazio.
+Nexus Cardiometabólico · Study a thon Dasa Brasil 2026 · versão 2026.11 · Precision Data 34
+• base diz de onde veio o registro: sih_sp (internações) ou uma das bases do SIA (sia_bi, sia_am, sia_at, sia_aq…).
+• No SIH, uma internação ocupa várias linhas (uma por ato): conte atendimento_id distintos para contar internações.
+• grupo_cardiometabolico só vem preenchido quando o diagnóstico principal é de um dos 14 grupos.
+
+=== PAGE 35 ===
+LIMITAÇÕES E CUIDADOS
+O que lembrar ao usar a base
+Download para inscritos no evento: precisiondata.ai/dados/studyathon-dasa-2026.html · Dúvidas sobre os dados: support@precisiondata.com.br · Termos de Uso de Dados v1.0 do conjunto.
+Nexus Cardiometabólico · Study a thon Dasa Brasil 2026 · versão 2026.11 · Precision Data 35
+• A Nexus reúne quem tem registro identificável no SIA de alta complexidade (APAC, BPA individualizado) e no SIH. Não é a população brasileira nem todos
+os usuários do SUS: a atenção básica não está aqui.
+• O diagnóstico é o que foi registrado para faturar o atendimento. Ausência de CID não é ausência de doença, e parte dos registros ambulatoriais não
+traz CID.
+• No SIA a data é mensal (dia 1 da competência): meça intervalos ambulatoriais em meses, não em dias.
+• No SIH uma internação ocupa várias linhas. Conte atendimento_id distintos; não some val_tot_internacao linha a linha.
+• "Sem registro antes de 2022" quer dizer sem registro nestes sistemas — a pessoa pode ter sido diagnosticada e acompanhada na atenção básica ou fora do
+SUS.
+• Peso e altura vêm como texto, com repetições, zeros e valores fora de faixa. O IMC não foi calculado de propósito.
+• Há valores inválidos herdados da origem (idade 999, nascimento em 1899). O diagnóstico secundário não traz informação de 2022 em diante.
+• Divulgue só resultados agregados, suprima células com menos de 10 pessoas e cite a fonte (Oliveira et al., 2026, doi:10.1002/pds.70391).
+

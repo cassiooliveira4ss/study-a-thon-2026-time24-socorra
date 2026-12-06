@@ -1,0 +1,5 @@
+window,label,n_aihs,stent_pct,cost_brl_m,cv_cid_pct,death_pct,is_acute_transfer
+0-7d,Transferência Aguda / Sobreposição (Dias 0–7),12912,51.31,93.81,86.81,1.86,True
+8-30d,Reinternação Precoce (Dias 8–30),4376,24.25,24.28,67.69,3.11,False
+31-90d,Reinternação Subaguda (Dias 31–90),5704,20.79,29.11,62.04,3.96,False
+91-365d,Reinternação Tardia — Landmark (Dias 91–365),12688,15.73,59.08,54.78,7.22,False

@@ -1,0 +1,22 @@
+# Dados brutos e processados pesados
+data/raw/*.parquet
+data/raw/*.csv
+data/raw/*.zip
+data/processed/*.parquet
+data/processed/*.duckdb*
+
+# Ambientes e caches Python/Node
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+dashboard/dist/
+
+# Mídias pesadas
+video/*.mp4
+
+# Dados brutos baixados e bibliotecas PDF pesadas
+Nexus DADOS/
+Livros Estatísticas/
+outputs/.mplconfig/

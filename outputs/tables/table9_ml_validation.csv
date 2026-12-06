@@ -1,0 +1,8 @@
+validation,model,scope,n_test,auroc,pr_auc,brier,top10_lift,top10_capture_pct
+Temporal (2022–2023 -> 2024),LogisticRegression (L2),Brasil,6749,0.622,0.2383,0.1356,1.69,16.86
+Temporal (2022–2023 -> 2024),HistGradientBoosting,Brasil,6749,0.619,0.2337,0.136,1.65,16.5
+Geográfica (Leave-One-Region-Out),LogisticRegression (Clínico),Sudeste,16809,0.5965,0.2325,0.1424,,
+Geográfica (Leave-One-Region-Out),LogisticRegression (Clínico),Sul,5792,0.5739,0.2282,0.1467,,
+Geográfica (Leave-One-Region-Out),LogisticRegression (Clínico),Nordeste,1998,0.5708,0.1918,0.1294,,
+Geográfica (Leave-One-Region-Out),LogisticRegression (Clínico),Centro-Oeste,1585,0.62,0.2505,0.1489,,
+Geográfica (Leave-One-Region-Out),LogisticRegression (Clínico),Norte,534,0.6174,0.1946,0.1266,,

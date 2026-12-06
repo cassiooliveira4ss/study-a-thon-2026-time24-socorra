@@ -1,0 +1,33 @@
+scope_type,code,name,regiao,n_90d,pct_icp_clopi,pct_so_icp,pct_so_clopi,pct_nenhum,pct_urg_same_month,pct_transfer_0_7d,custo_ep_icp_brl,custo_ep_clinico_brl,custo_pos_alta_so_icp_brl,custo_pos_alta_icp_clopi_brl,suppressed
+Regiao,Sudeste,Sudeste,Sudeste,21145.0,17.0,32.57,9.45,40.98,16.07,31.43,7657.0,2227.0,1104.0,580.0,False
+Regiao,Sul,Sul,Sul,7277.0,14.25,55.3,2.76,27.69,39.0,28.72,7811.0,2107.0,1427.0,657.0,False
+Regiao,Nordeste,Nordeste,Nordeste,2614.0,3.48,42.77,0.88,52.87,10.25,30.87,7934.0,1710.0,1010.0,112.0,False
+Regiao,Centro-Oeste,Centro-Oeste,Centro-Oeste,2029.0,2.81,52.59,1.18,43.42,25.73,25.63,7766.0,1484.0,1733.0,706.0,False
+Regiao,Norte,Norte,Norte,709.0,0.0,39.35,,60.37,15.94,45.98,7144.0,2472.0,551.0,,True
+UF,AC,Acre,Norte,,,,,,,,,,,,True
+UF,AL,Alagoas,Nordeste,55.0,0.0,36.36,,61.82,,20.0,7954.0,1603.0,,,True
+UF,AM,Amazonas,Norte,404.0,0.0,33.42,0.0,66.58,16.83,48.51,8499.0,3810.0,,,False
+UF,AP,Amapá,Norte,49.0,0.0,69.39,0.0,30.61,,63.27,5573.0,794.0,,,False
+UF,BA,Bahia,Nordeste,928.0,7.76,35.56,2.05,54.63,8.84,34.81,9337.0,1389.0,,,False
+UF,CE,Ceará,Nordeste,452.0,0.0,59.96,0.0,40.04,10.62,30.97,6607.0,1981.0,,,False
+UF,DF,Distrito Federal,Centro-Oeste,568.0,0.0,53.87,0.0,46.13,25.7,36.44,6810.0,2016.0,,,False
+UF,ES,Espírito Santo,Sudeste,902.0,36.03,35.59,7.65,20.73,19.62,33.37,8346.0,2303.0,,,False
+UF,GO,Goiás,Centro-Oeste,833.0,4.92,54.98,1.92,38.18,7.92,15.61,6735.0,1077.0,,,False
+UF,MA,Maranhão,Nordeste,127.0,0.0,31.5,0.0,68.5,25.98,32.28,8465.0,1430.0,,,False
+UF,MG,Minas Gerais,Sudeste,2305.0,,48.85,0.0,51.02,29.33,37.96,9254.0,3265.0,,,True
+UF,MS,Mato Grosso do Sul,Centro-Oeste,417.0,3.36,54.2,,41.49,58.03,28.78,12046.0,2296.0,,,True
+UF,MT,Mato Grosso,Centro-Oeste,211.0,,36.49,,60.66,32.23,29.86,7419.0,1429.0,,,True
+UF,PA,Pará,Norte,168.0,0.0,43.45,0.0,56.55,19.64,44.64,7311.0,2046.0,,,False
+UF,PB,Paraíba,Nordeste,207.0,,28.99,,67.63,30.43,20.77,7747.0,1431.0,,,True
+UF,PE,Pernambuco,Nordeste,446.0,0.0,51.12,0.0,48.88,,28.03,7245.0,1763.0,,,False
+UF,PI,Piauí,Nordeste,85.0,0.0,17.65,0.0,82.35,0.0,30.59,7785.0,1991.0,,,False
+UF,PR,Paraná,Sul,3008.0,27.89,46.24,5.22,20.64,37.33,22.54,8177.0,2524.0,,,False
+UF,RJ,Rio de Janeiro,Sudeste,2504.0,,53.87,0.0,45.93,26.76,26.32,5692.0,2303.0,,,True
+UF,RN,Rio Grande do Norte,Nordeste,223.0,,49.33,,48.43,10.31,28.25,7382.0,3367.0,,,True
+UF,RO,Rondônia,Norte,24.0,0.0,,,,,,,2820.0,,,True
+UF,RR,Roraima,Norte,,,,,,,,,,,,True
+UF,RS,Rio Grande do Sul,Sul,3282.0,5.79,61.64,1.25,31.32,46.83,35.31,7554.0,1497.0,,,False
+UF,SC,Santa Catarina,Sul,987.0,,61.8,,37.08,18.03,25.63,7598.0,2186.0,,,True
+UF,SE,Sergipe,Nordeste,91.0,,48.35,,40.66,,38.46,9425.0,1896.0,,,True
+UF,SP,São Paulo,Sudeste,15434.0,21.13,26.51,12.5,39.86,12.15,31.17,7733.0,2115.0,,,False
+UF,TO,Tocantins,Norte,56.0,0.0,57.14,0.0,42.86,,28.57,5403.0,813.0,,,False

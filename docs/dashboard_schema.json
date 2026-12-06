@@ -1,0 +1,433 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DashboardDataScenarioA",
+  "description": "Shared strict JSON contract between Agent 2 (Statistical Analyst) and Agent 3 (Dashboard Engineer) for Team 24 (24 socorra!) — Study-a-thon Dasa 2026. All counts < 10 MUST be suppressed at source (null + suppressed: true).",
+  "type": "object",
+  "required": [
+    "metadata",
+    "kpis_hero",
+    "data_quality_audit",
+    "age_sex_profile",
+    "race_equity",
+    "geo_region",
+    "geo_uf",
+    "care_cascade",
+    "survival_km",
+    "models_forest",
+    "iptw_balance",
+    "predictive_ml",
+    "simulator_params",
+    "sim_mortality_module"
+  ],
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "project_title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "team_name": { "type": "string" },
+        "authors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "institution": { "type": "string" },
+              "role": { "type": "string" }
+            }
+          }
+        },
+        "cohort_window": { "type": "string" },
+        "administrative_censoring": { "type": "string" },
+        "landmark_days": { "type": "integer" },
+        "suppression_threshold": { "type": "integer" },
+        "citations": { "type": "array", "items": { "type": "string" } },
+        "generated_at": { "type": "string" }
+      }
+    },
+    "kpis_hero": {
+      "type": "object",
+      "properties": {
+        "n_total_iam": { "type": "integer" },
+        "n_premature_lt55": { "type": "integer" },
+        "pct_premature_lt55": { "type": "number" },
+        "n_young_18_44": { "type": "integer" },
+        "pct_young_18_44": { "type": "number" },
+        "index_cost_brl_m": { "type": "number" },
+        "n_post_stent_90d": { "type": "integer" },
+        "post_stent_zero_pillar_pct": { "type": "number" },
+        "post_stent_three_pillar_pct": { "type": "number" },
+        "n_prequal_post_stent": { "type": "integer" },
+        "prequal_dual_aor": { "type": "number" },
+        "prequal_dual_aor_ci": { "type": "array", "items": { "type": "number" } },
+        "prequal_dual_nnt": { "type": "number" },
+        "prequal_dual_evalue": { "type": "number" },
+        "iptw_post_stent_ahr": { "type": "number" },
+        "iptw_post_stent_ahr_ci": { "type": "array", "items": { "type": "number" } },
+        "landmark_readm_cost_total_m": { "type": "number" },
+        "landmark_zero_pillar_cost_share_pct": { "type": "number" },
+        "obesity_18_44_pct": { "type": "number" },
+        "obesity_65plus_pct": { "type": "number" },
+        "severe_obesity_18_44_pct": { "type": "number" },
+        "severe_obesity_65plus_pct": { "type": "number" },
+        "young_female_stent_gap_pp": { "type": "number" },
+        "black_brown_stent_gap_pp": { "type": "number" }
+      }
+    },
+    "data_quality_audit": {
+      "type": "object",
+      "properties": {
+        "monthly_completeness": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ym": { "type": "string" },
+              "sih_iam_aihs": { "type": "integer" },
+              "sia_am_rows": { "type": "integer" },
+              "censored_zone": { "type": "boolean" }
+            }
+          }
+        },
+        "transfer_split": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "window": { "type": "string" },
+              "label": { "type": "string" },
+              "n_aihs": { "type": "integer" },
+              "stent_pct": { "type": "number" },
+              "cost_brl_m": { "type": "number" },
+              "is_acute_transfer": { "type": "boolean" }
+            }
+          }
+        },
+        "key_checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "check": { "type": "string" },
+              "finding": { "type": "string" },
+              "mitigation": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "age_sex_profile": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "faixa": { "type": "string" },
+          "sexo": { "type": "string" },
+          "n": { "type": ["integer", "null"] },
+          "stent_pct": { "type": ["number", "null"] },
+          "des_pct": { "type": ["number", "null"] },
+          "angio_prim_pct": { "type": ["number", "null"] },
+          "uti_pct": { "type": ["number", "null"] },
+          "bmi_cov_pct": { "type": ["number", "null"] },
+          "bmi_median": { "type": ["number", "null"] },
+          "obesity_pct": { "type": ["number", "null"] },
+          "severe_obesity_pct": { "type": ["number", "null"] },
+          "no_prior_record_pct": { "type": ["number", "null"] },
+          "cost_median_brl": { "type": ["number", "null"] },
+          "cost_total_m": { "type": ["number", "null"] },
+          "zero_pillar_post_stent_pct": { "type": ["number", "null"] },
+          "cv_readm_91_365_pct": { "type": ["number", "null"] },
+          "reinfarct_91_365_pct": { "type": ["number", "null"] },
+          "hf_91_365_pct": { "type": ["number", "null"] },
+          "death_91_365_pct": { "type": ["number", "null"] }
+        }
+      }
+    },
+    "race_equity": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "raca_cor": { "type": "string" },
+          "n": { "type": ["integer", "null"] },
+          "pct_lt55": { "type": ["number", "null"] },
+          "pct_18_44": { "type": ["number", "null"] },
+          "stent_pct": { "type": ["number", "null"] },
+          "zero_pillar_post_stent_pct": { "type": ["number", "null"] },
+          "dual_ceaf_post_stent_pct": { "type": ["number", "null"] },
+          "cv_readm_91_365_pct": { "type": ["number", "null"] },
+          "suppressed": { "type": "boolean" }
+        }
+      }
+    },
+    "geo_region": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "regiao": { "type": "string" },
+          "n_iam": { "type": "integer" },
+          "pct_lt55": { "type": "number" },
+          "stent_pct": { "type": "number" },
+          "n_post_stent_90d": { "type": "integer" },
+          "atorva_90d_pct": { "type": "number" },
+          "clopi_90d_pct": { "type": "number" },
+          "cardio_90d_pct": { "type": "number" },
+          "zero_pillar_pct": { "type": "number" },
+          "dual_ceaf_pct": { "type": "number" },
+          "cv_readm_91_365_pct": { "type": "number" },
+          "hf_91_365_pct": { "type": "number" },
+          "death_91_365_pct": { "type": "number" },
+          "readm_cost_m": { "type": "number" }
+        }
+      }
+    },
+    "geo_uf": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "uf": { "type": "string" },
+          "uf_name": { "type": "string" },
+          "regiao": { "type": "string" },
+          "n_iam": { "type": ["integer", "null"] },
+          "pct_lt55": { "type": ["number", "null"] },
+          "stent_pct": { "type": ["number", "null"] },
+          "n_post_stent_90d": { "type": ["integer", "null"] },
+          "zero_pillar_pct": { "type": ["number", "null"] },
+          "dual_ceaf_pct": { "type": ["number", "null"] },
+          "atorva_90d_pct": { "type": ["number", "null"] },
+          "clopi_90d_pct": { "type": ["number", "null"] },
+          "cardio_90d_pct": { "type": ["number", "null"] },
+          "cv_readm_91_365_pct": { "type": ["number", "null"] },
+          "readm_cost_m": { "type": ["number", "null"] },
+          "suppressed": { "type": "boolean" }
+        }
+      }
+    },
+    "care_cascade": {
+      "type": "object",
+      "properties": {
+        "steps_all_iam": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "stage": { "type": "string" },
+              "n": { "type": "integer" },
+              "pct": { "type": "number" },
+              "detail": { "type": "string" }
+            }
+          }
+        },
+        "post_stent_pillars": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "group": { "type": "string" },
+              "n": { "type": "integer" },
+              "pct_cohort": { "type": "number" },
+              "cv_readm_pct": { "type": "number" },
+              "reinfarct_pct": { "type": "number" },
+              "hf_pct": { "type": "number" },
+              "death_pct": { "type": "number" },
+              "mean_cost_brl": { "type": "number" },
+              "total_cost_m": { "type": "number" }
+            }
+          }
+        },
+        "yearly_trend_post_stent": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "year": { "type": "integer" },
+              "n": { "type": "integer" },
+              "zero_pillar_pct": { "type": "number" },
+              "atorva_pct": { "type": "number" },
+              "clopi_pct": { "type": "number" },
+              "cardio_pct": { "type": "number" }
+            }
+          }
+        }
+      }
+    },
+    "survival_km": {
+      "type": "object",
+      "properties": {
+        "all_iam_iptw": { "type": "array", "items": { "type": "object" } },
+        "post_stent_iptw": { "type": "array", "items": { "type": "object" } },
+        "prequal_post_stent_unadj": { "type": "array", "items": { "type": "object" } },
+        "logrank_p": {
+          "type": "object",
+          "properties": {
+            "all_iam": { "type": "string" },
+            "post_stent": { "type": "string" },
+            "prequal_post_stent": { "type": "string" }
+          }
+        }
+      }
+    },
+    "models_forest": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "category": { "type": "string" },
+          "label": { "type": "string" },
+          "exposure": { "type": "string" },
+          "outcome": { "type": "string" },
+          "n": { "type": "integer" },
+          "metric": { "type": "string" },
+          "estimate": { "type": "number" },
+          "ci_low": { "type": "number" },
+          "ci_high": { "type": "number" },
+          "p_value": { "type": "string" },
+          "rar_pp": { "type": ["number", "null"] },
+          "nnt": { "type": ["number", "null"] },
+          "e_value_point": { "type": ["number", "null"] },
+          "e_value_ci": { "type": ["number", "null"] },
+          "is_negative_control": { "type": "boolean" }
+        }
+      }
+    },
+    "iptw_balance": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "covariate": { "type": "string" },
+          "smd_unweighted": { "type": "number" },
+          "smd_weighted": { "type": "number" }
+        }
+      }
+    },
+    "predictive_ml": {
+      "type": "object",
+      "properties": {
+        "temporal_validation": {
+          "type": "object",
+          "properties": {
+            "train_period": { "type": "string" },
+            "test_period": { "type": "string" },
+            "n_train": { "type": "integer" },
+            "n_test": { "type": "integer" },
+            "logistic_auroc": { "type": "number" },
+            "logistic_pr_auc": { "type": "number" },
+            "logistic_brier": { "type": "number" },
+            "hgb_auroc": { "type": "number" },
+            "hgb_pr_auc": { "type": "number" },
+            "hgb_brier": { "type": "number" },
+            "base_rate": { "type": "number" },
+            "top_decile_rate": { "type": "number" },
+            "top_decile_lift": { "type": "number" },
+            "top_decile_event_capture_pct": { "type": "number" }
+          }
+        },
+        "geographic_validation": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "held_out_region": { "type": "string" },
+              "n_test": { "type": "integer" },
+              "auroc": { "type": "number" },
+              "pr_auc": { "type": "number" },
+              "brier": { "type": "number" }
+            }
+          }
+        },
+        "calibration_deciles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "decile": { "type": "integer" },
+              "pred_mean": { "type": "number" },
+              "obs_rate": { "type": "number" },
+              "n": { "type": "integer" }
+            }
+          }
+        },
+        "feature_importance": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "feature": { "type": "string" },
+              "label": { "type": "string" },
+              "importance": { "type": "number" }
+            }
+          }
+        },
+        "discharge_calculator": {
+          "type": "object",
+          "properties": {
+            "intercept": { "type": "number" },
+            "coefficients": { "type": "object" },
+            "risk_thresholds": {
+              "type": "object",
+              "properties": {
+                "low_max": { "type": "number" },
+                "moderate_max": { "type": "number" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "simulator_params": {
+      "type": "object",
+      "properties": {
+        "default_monthly_ceaf_cost_brl": { "type": "number" },
+        "treatment_months": { "type": "integer" },
+        "rr_observed_prequal_dual": { "type": "number" },
+        "rr_conservative_rct_dual": { "type": "number" },
+        "rr_hf_dual": { "type": "number" },
+        "rr_death_dual": { "type": "number" },
+        "regions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "scope": { "type": "string" },
+              "annual_post_stent_survivors": { "type": "integer" },
+              "annual_all_iam_survivors": { "type": "integer" },
+              "current_dual_pct": { "type": "number" },
+              "current_zero_drug_pct": { "type": "number" },
+              "baseline_cv_readm_0drug": { "type": "number" },
+              "baseline_hf_0drug": { "type": "number" },
+              "baseline_death_0drug": { "type": "number" },
+              "mean_readm_cost_brl": { "type": "number" }
+            }
+          }
+        }
+      }
+    },
+    "sim_mortality_module": {
+      "type": "object",
+      "properties": {
+        "available": { "type": "boolean" },
+        "source_note": { "type": "string" },
+        "years": { "type": "string" },
+        "total_i21_deaths": { "type": ["integer", "null"] },
+        "by_age": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "faixa": { "type": "string" },
+              "deaths": { "type": "integer" },
+              "pct_deaths": { "type": "number" },
+              "out_of_hospital_pct": { "type": "number" },
+              "apvp_total": { "type": "number" },
+              "apvp_share_pct": { "type": "number" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

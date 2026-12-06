@@ -1,0 +1,56 @@
+Slide dimensions: 84.10 x 118.90 cm, Slides: 1
+
+--- SLIDE 1 (53 shapes) ---
+[1] Rótulo do time (TEXT_BOX (17)) left=3.0cm top=2.4cm w=45.7cm h=2.0cm | fonts=[Arial/28.0pt/] | text=STUDY-A-THON 2026  ·  TIME XX
+[2] Título (TEXT_BOX (17)) left=3.0cm top=5.1cm w=78.0cm h=9.1cm | fonts=[Arial/80.0pt/] | text=Título do trabalho
+[3] Autores (TEXT_BOX (17)) left=3.0cm top=15.0cm w=48.8cm h=5.3cm | fonts=[Arial/34.0pt/, Arial/26.0pt/] | text=Autores | Instituições
+[4] Cartão mensagem (AUTO_SHAPE (1)) left=3.0cm top=23.9cm w=78.0cm h=8.6cm | fonts=[] | text=
+[5] Marcador mensagem (AUTO_SHAPE (1)) left=5.1cm top=26.2cm w=4.1cm h=4.1cm | fonts=[] | text=
+[6] Ícone mensagem (TEXT_BOX (17)) left=5.1cm top=26.2cm w=4.1cm h=4.1cm | fonts=[Arial/60.0pt/] | text=!
+[7] Mensagem principal (TEXT_BOX (17)) left=10.9cm top=25.0cm w=68.1cm h=6.3cm | fonts=[Arial/30.0pt/, Arial/40.0pt/] | text=Mensagem principal |
+[8] Cartão Contexto (AUTO_SHAPE (1)) left=3.0cm top=34.5cm w=24.6cm h=19.3cm | fonts=[] | text=
+[9] Número Contexto (AUTO_SHAPE (1)) left=4.6cm top=36.1cm w=2.8cm h=2.8cm | fonts=[] | text=
+[10] Número texto Contexto (TEXT_BOX (17)) left=4.6cm top=36.1cm w=2.8cm h=2.8cm | fonts=[Arial/32.0pt/] | text=1
+[11] Título Contexto (TEXT_BOX (17)) left=8.1cm top=36.1cm w=18.0cm h=2.8cm | fonts=[Arial/40.0pt/] | text=Contexto
+[12] Texto Contexto (TEXT_BOX (17)) left=4.6cm top=39.9cm w=21.6cm h=12.4cm | fonts=[Arial/28.0pt/] | text=
+[13] Cartão Pergunta de pesquisa (AUTO_SHAPE (1)) left=3.0cm top=55.9cm w=24.6cm h=19.3cm | fonts=[] | text=
+[14] Número Pergunta de pesquisa (AUTO_SHAPE (1)) left=4.6cm top=57.4cm w=2.8cm h=2.8cm | fonts=[] | text=
+[15] Número texto Pergunta de pesquisa (TEXT_BOX (17)) left=4.6cm top=57.4cm w=2.8cm h=2.8cm | fonts=[Arial/32.0pt/] | text=2
+[16] Título Pergunta de pesquisa (TEXT_BOX (17)) left=8.1cm top=57.4cm w=18.0cm h=2.8cm | fonts=[Arial/40.0pt/] | text=Pergunta de pesquisa
+[17] Texto Pergunta de pesquisa (TEXT_BOX (17)) left=4.6cm top=61.2cm w=21.6cm h=12.4cm | fonts=[Arial/28.0pt/] | text=
+[18] Cartão Dados e métodos (AUTO_SHAPE (1)) left=3.0cm top=77.2cm w=24.6cm h=33.0cm | fonts=[] | text=
+[19] Número Dados e métodos (AUTO_SHAPE (1)) left=4.6cm top=78.7cm w=2.8cm h=2.8cm | fonts=[] | text=
+[20] Número texto Dados e métodos (TEXT_BOX (17)) left=4.6cm top=78.7cm w=2.8cm h=2.8cm | fonts=[Arial/32.0pt/] | text=3
+[21] Título Dados e métodos (TEXT_BOX (17)) left=8.1cm top=78.7cm w=18.0cm h=2.8cm | fonts=[Arial/40.0pt/] | text=Dados e métodos
+[22] Texto Dados e métodos (TEXT_BOX (17)) left=4.6cm top=82.5cm w=21.6cm h=26.2cm | fonts=[Arial/28.0pt/] | text=
+[23] Cartão Resultados (AUTO_SHAPE (1)) left=29.7cm top=34.5cm w=24.6cm h=75.7cm | fonts=[] | text=
+[24] Número Resultados (AUTO_SHAPE (1)) left=31.3cm top=36.1cm w=2.8cm h=2.8cm | fonts=[] | text=
+[25] Número texto Resultados (TEXT_BOX (17)) left=31.3cm top=36.1cm w=2.8cm h=2.8cm | fonts=[Arial/32.0pt/] | text=4
+[26] Título Resultados (TEXT_BOX (17)) left=34.8cm top=36.1cm w=18.0cm h=2.8cm | fonts=[Arial/40.0pt/] | text=Resultados
+[27] Texto Resultados (TEXT_BOX (17)) left=31.3cm top=39.9cm w=21.6cm h=68.9cm | fonts=[Arial/28.0pt/] | text=
+[28] Cartão Retrato da afecção (AUTO_SHAPE (1)) left=56.4cm top=34.5cm w=24.6cm h=29.0cm | fonts=[] | text=
+[29] Número Retrato da afecção (AUTO_SHAPE (1)) left=57.9cm top=36.1cm w=2.8cm h=2.8cm | fonts=[] | text=
+[30] Número texto Retrato da afecção (TEXT_BOX (17)) left=57.9cm top=36.1cm w=2.8cm h=2.8cm | fonts=[Arial/32.0pt/] | text=5
+[31] Título Retrato da afecção (TEXT_BOX (17)) left=61.5cm top=36.1cm w=18.0cm h=2.8cm | fonts=[Arial/40.0pt/] | text=Retrato da afecção
+[32] Texto Retrato da afecção (TEXT_BOX (17)) left=57.9cm top=39.9cm w=21.6cm h=22.1cm | fonts=[Arial/28.0pt/] | text=
+[33] Cartão Discussão e limitações (AUTO_SHAPE (1)) left=56.4cm top=65.5cm w=24.6cm h=17.3cm | fonts=[] | text=
+[34] Número Discussão e limitações (AUTO_SHAPE (1)) left=57.9cm top=67.1cm w=2.8cm h=2.8cm | fonts=[] | text=
+[35] Número texto Discussão e limitações (TEXT_BOX (17)) left=57.9cm top=67.1cm w=2.8cm h=2.8cm | fonts=[Arial/32.0pt/] | text=6
+[36] Título Discussão e limitações (TEXT_BOX (17)) left=61.5cm top=67.1cm w=18.0cm h=2.8cm | fonts=[Arial/40.0pt/] | text=Discussão e limitações
+[37] Texto Discussão e limitações (TEXT_BOX (17)) left=57.9cm top=70.9cm w=21.6cm h=10.4cm | fonts=[Arial/28.0pt/] | text=
+[38] Cartão Conclusão (AUTO_SHAPE (1)) left=56.4cm top=84.8cm w=24.6cm h=12.2cm | fonts=[] | text=
+[39] Número Conclusão (AUTO_SHAPE (1)) left=57.9cm top=86.4cm w=2.8cm h=2.8cm | fonts=[] | text=
+[40] Número texto Conclusão (TEXT_BOX (17)) left=57.9cm top=86.4cm w=2.8cm h=2.8cm | fonts=[Arial/32.0pt/] | text=7
+[41] Título Conclusão (TEXT_BOX (17)) left=61.5cm top=86.4cm w=18.0cm h=2.8cm | fonts=[Arial/40.0pt/] | text=Conclusão
+[42] Texto Conclusão (TEXT_BOX (17)) left=57.9cm top=90.2cm w=21.6cm h=5.3cm | fonts=[Arial/28.0pt/] | text=
+[43] Cartão Referências (AUTO_SHAPE (1)) left=56.4cm top=99.1cm w=24.6cm h=11.2cm | fonts=[] | text=
+[44] Número Referências (AUTO_SHAPE (1)) left=57.9cm top=100.6cm w=2.8cm h=2.8cm | fonts=[] | text=
+[45] Número texto Referências (TEXT_BOX (17)) left=57.9cm top=100.6cm w=2.8cm h=2.8cm | fonts=[Arial/32.0pt/] | text=8
+[46] Título Referências (TEXT_BOX (17)) left=61.5cm top=100.6cm w=18.0cm h=2.8cm | fonts=[Arial/40.0pt/] | text=Referências
+[47] Texto Referências (TEXT_BOX (17)) left=57.9cm top=104.4cm w=21.6cm h=4.3cm | fonts=[Arial/28.0pt/] | text=
+[48] Faixa de logos (AUTO_SHAPE (1)) left=34.5cm top=113.1cm w=46.5cm h=5.1cm | fonts=[] | text=
+[49] Logo_dasa (PICTURE (13)) left=36.1cm top=114.3cm w=6.1cm h=2.7cm | fonts=[] | text=
+[50] Logo_dasaeduca (PICTURE (13)) left=43.6cm top=113.8cm w=6.1cm h=3.6cm | fonts=[] | text=
+[51] Logo_abss (PICTURE (13)) left=51.2cm top=113.7cm w=9.9cm h=3.8cm | fonts=[] | text=
+[52] Logo_precision (PICTURE (13)) left=62.5cm top=113.6cm w=7.3cm h=4.1cm | fonts=[] | text=
+[53] Logo_myralis (PICTURE (13)) left=71.2cm top=114.1cm w=8.3cm h=3.0cm | fonts=[] | text=

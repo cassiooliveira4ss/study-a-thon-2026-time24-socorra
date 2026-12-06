@@ -1,0 +1,13 @@
+section,scope,n,total_cost_brl_m,mean_cost_brl,median_iqr_brl
+Fases Clínicas,Fase 1: AIH Índice de IAM (todos pacientes),37198,210.45,5657.54,"4,773 [1,188–7,779]"
+Fases Clínicas,Fase 2: Transferências Agudas 0–7d (entre transferidos),11390,93.81,8236.18,"5,821 [3,320–9,944]"
+Fases Clínicas,Fase 3: Reinternações 8–90d (entre reinternados 8–90d),6242,42.56,6818.9,"3,726 [882–7,957]"
+Fases Clínicas,Fase 4a: Reinternações CV Landmark 91–365d (entre eventos CV),4683,35.26,7530.03,"4,554 [1,228–9,059]"
+Fases Clínicas,Fase 4b: Reinternações CV Landmark 91–365d — Pós-Stent 0 pilares,8322,10.26,1233.27,0 [0–0]
+Fases Clínicas,Fase 4c: Reinternações CV Landmark 91–365d — Pós-Stent 3 pilares,180,0.16,866.08,0 [0–0]
+Simulador Regional (Anualizado),Brasil,5101,35.26,7530.03,"4,554 [1,228–9,059]"
+Simulador Regional (Anualizado),Sudeste,2956,22.94,7757.42,"4,554 [1,228–9,376]"
+Simulador Regional (Anualizado),Sul,1409,7.61,7287.61,"4,923 [1,441–8,803]"
+Simulador Regional (Anualizado),Nordeste,339,1.94,6360.85,"3,054 [866–7,827]"
+Simulador Regional (Anualizado),Centro-Oeste,320,2.36,7962.04,"4,925 [1,171–10,351]"
+Simulador Regional (Anualizado),Norte,78,0.41,5142.63,"3,245 [872–6,171]"

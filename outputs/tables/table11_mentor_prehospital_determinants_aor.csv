@@ -1,0 +1,63 @@
+model_id,model_label,n,events,predictor,predictor_label,aor,ci_low,ci_high,p_value,p_raw,significant
+det_angioplastia,"Determinantes Pré-Hospitalares de Angioplastia Coronariana (ICP, N=37.198)",37198,19609,idade_10y,Idade (+10 anos),0.959,0.94,0.977,<0.001,1.539023227801533e-05,True
+det_angioplastia,"Determinantes Pré-Hospitalares de Angioplastia Coronariana (ICP, N=37.198)",37198,19609,is_female,Sexo Feminino,0.904,0.866,0.945,<0.001,6.782028260825836e-06,True
+det_angioplastia,"Determinantes Pré-Hospitalares de Angioplastia Coronariana (ICP, N=37.198)",37198,19609,raca_negra,Raça/Cor Preta ou Parda,0.846,0.807,0.886,<0.001,2.2532127328353018e-12,True
+det_angioplastia,"Determinantes Pré-Hospitalares de Angioplastia Coronariana (ICP, N=37.198)",37198,19609,reg_norte,Região Norte (vs. Sudeste),0.624,0.536,0.726,<0.001,1.0433215435562032e-09,True
+det_angioplastia,"Determinantes Pré-Hospitalares de Angioplastia Coronariana (ICP, N=37.198)",37198,19609,reg_nordeste,Região Nordeste (vs. Sudeste),0.959,0.883,1.041,0.314,0.31363597429628454,False
+det_angioplastia,"Determinantes Pré-Hospitalares de Angioplastia Coronariana (ICP, N=37.198)",37198,19609,reg_co,Região Centro-Oeste (vs. Sudeste),1.393,1.271,1.527,<0.001,1.579942771884466e-12,True
+det_angioplastia,"Determinantes Pré-Hospitalares de Angioplastia Coronariana (ICP, N=37.198)",37198,19609,reg_sul,Região Sul (vs. Sudeste),2.272,2.142,2.409,<0.001,9.921218054422191e-166,True
+det_angioplastia,"Determinantes Pré-Hospitalares de Angioplastia Coronariana (ICP, N=37.198)",37198,19609,had_transfer_0_7d,Transferência Aguda Inter-Hospitalar (0–7d),2.059,1.964,2.159,<0.001,4.158636054646974e-197,True
+det_angioplastia,"Determinantes Pré-Hospitalares de Angioplastia Coronariana (ICP, N=37.198)",37198,19609,urg_same_month,Atendimento UPA / Urgência no Mês do IAM,1.258,1.184,1.336,<0.001,7.65566804006127e-14,True
+det_angioplastia,"Determinantes Pré-Hospitalares de Angioplastia Coronariana (ICP, N=37.198)",37198,19609,tropo_ecg_same_month,Troponina ou ECG no Mês do IAM,0.965,0.92,1.012,0.142,0.14226957771918822,False
+det_angioplastia,"Determinantes Pré-Hospitalares de Angioplastia Coronariana (ICP, N=37.198)",37198,19609,pre12m_urg_any,Passagem Prévia em UPA/Urgência (12m),0.914,0.858,0.973,0.005,0.005178811156085475,True
+det_angioplastia,"Determinantes Pré-Hospitalares de Angioplastia Coronariana (ICP, N=37.198)",37198,19609,pre12m_cate,Cateterismo Cardíaco Prévio (12m),1.18,1.066,1.306,0.001,0.0013466059582208166,True
+det_angioplastia,"Determinantes Pré-Hospitalares de Angioplastia Coronariana (ICP, N=37.198)",37198,19609,pre_cardio,Consulta Prévia com Cardiologista,1.145,1.042,1.258,0.005,0.004912518637010275,True
+det_angioplastia,"Determinantes Pré-Hospitalares de Angioplastia Coronariana (ICP, N=37.198)",37198,19609,pre_dm,Diabetes Mellitus Pré-IAM,1.016,0.912,1.131,0.776,0.7759607312746437,False
+det_angioplastia,"Determinantes Pré-Hospitalares de Angioplastia Coronariana (ICP, N=37.198)",37198,19609,pre_has,Hipertensão Pré-IAM,0.986,0.896,1.085,0.772,0.7715790221179113,False
+det_angioplastia,"Determinantes Pré-Hospitalares de Angioplastia Coronariana (ICP, N=37.198)",37198,19609,pre_dic,Doença Isquêmica Prévia,1.005,0.936,1.078,0.901,0.9011830657636913,False
+det_angioplastia,"Determinantes Pré-Hospitalares de Angioplastia Coronariana (ICP, N=37.198)",37198,19609,pre_ic,Insuficiência Cardíaca Prévia,0.526,0.48,0.576,<0.001,3.0871245264371155e-43,True
+det_angioplastia,"Determinantes Pré-Hospitalares de Angioplastia Coronariana (ICP, N=37.198)",37198,19609,pre_avc,AVC Prévio,0.777,0.686,0.88,<0.001,6.919616167957329e-05,True
+det_angioplastia,"Determinantes Pré-Hospitalares de Angioplastia Coronariana (ICP, N=37.198)",37198,19609,pre_drc,Doença Renal Crônica Prévia,0.729,0.619,0.858,<0.001,0.00014319239495832122,True
+det_angioplastia,"Determinantes Pré-Hospitalares de Angioplastia Coronariana (ICP, N=37.198)",37198,19609,pre_2022_any,Histórico Cardiometabólico Pré-2022,0.799,0.761,0.839,<0.001,2.1440528846830379e-19,True
+det_clopidogrel,Determinantes Pré-Hospitalares/Clínicos de Clopidogrel CEAF em 90d (N=33.774),33774,7028,idade_10y,Idade (+10 anos),0.904,0.881,0.927,<0.001,3.75403567482465e-15,True
+det_clopidogrel,Determinantes Pré-Hospitalares/Clínicos de Clopidogrel CEAF em 90d (N=33.774),33774,7028,is_female,Sexo Feminino,0.827,0.779,0.877,<0.001,3.2949604260531767e-10,True
+det_clopidogrel,Determinantes Pré-Hospitalares/Clínicos de Clopidogrel CEAF em 90d (N=33.774),33774,7028,raca_negra,Raça/Cor Preta ou Parda,0.804,0.756,0.855,<0.001,3.9015320953513304e-12,True
+det_clopidogrel,Determinantes Pré-Hospitalares/Clínicos de Clopidogrel CEAF em 90d (N=33.774),33774,7028,reg_norte,Região Norte (vs. Sudeste),0.01,0.002,0.038,<0.001,5.84599500898643e-11,True
+det_clopidogrel,Determinantes Pré-Hospitalares/Clínicos de Clopidogrel CEAF em 90d (N=33.774),33774,7028,reg_nordeste,Região Nordeste (vs. Sudeste),0.139,0.114,0.168,<0.001,5.531658730493159e-90,True
+det_clopidogrel,Determinantes Pré-Hospitalares/Clínicos de Clopidogrel CEAF em 90d (N=33.774),33774,7028,reg_co,Região Centro-Oeste (vs. Sudeste),0.132,0.105,0.166,<0.001,1.536563493825073e-67,True
+det_clopidogrel,Determinantes Pré-Hospitalares/Clínicos de Clopidogrel CEAF em 90d (N=33.774),33774,7028,reg_sul,Região Sul (vs. Sudeste),0.465,0.43,0.502,<0.001,6.080351454875488e-86,True
+det_clopidogrel,Determinantes Pré-Hospitalares/Clínicos de Clopidogrel CEAF em 90d (N=33.774),33774,7028,had_transfer_0_7d,Transferência Aguda Inter-Hospitalar (0–7d),0.948,0.892,1.008,0.088,0.08835612407355507,False
+det_clopidogrel,Determinantes Pré-Hospitalares/Clínicos de Clopidogrel CEAF em 90d (N=33.774),33774,7028,urg_same_month,Atendimento UPA / Urgência no Mês do IAM,0.738,0.681,0.799,<0.001,8.539804329896127e-14,True
+det_clopidogrel,Determinantes Pré-Hospitalares/Clínicos de Clopidogrel CEAF em 90d (N=33.774),33774,7028,tropo_ecg_same_month,Troponina ou ECG no Mês do IAM,1.258,1.183,1.337,<0.001,1.8528116920905718e-13,True
+det_clopidogrel,Determinantes Pré-Hospitalares/Clínicos de Clopidogrel CEAF em 90d (N=33.774),33774,7028,pre12m_urg_any,Passagem Prévia em UPA/Urgência (12m),0.901,0.823,0.987,0.025,0.024834683197217645,True
+det_clopidogrel,Determinantes Pré-Hospitalares/Clínicos de Clopidogrel CEAF em 90d (N=33.774),33774,7028,pre12m_cate,Cateterismo Cardíaco Prévio (12m),0.384,0.32,0.461,<0.001,1.1887862261889025e-24,True
+det_clopidogrel,Determinantes Pré-Hospitalares/Clínicos de Clopidogrel CEAF em 90d (N=33.774),33774,7028,pre_cardio,Consulta Prévia com Cardiologista,0.564,0.472,0.674,<0.001,2.876628922448736e-10,True
+det_clopidogrel,Determinantes Pré-Hospitalares/Clínicos de Clopidogrel CEAF em 90d (N=33.774),33774,7028,pre_dm,Diabetes Mellitus Pré-IAM,0.743,0.615,0.899,0.002,0.002188871459046281,True
+det_clopidogrel,Determinantes Pré-Hospitalares/Clínicos de Clopidogrel CEAF em 90d (N=33.774),33774,7028,pre_has,Hipertensão Pré-IAM,0.585,0.491,0.697,<0.001,1.870092473829275e-09,True
+det_clopidogrel,Determinantes Pré-Hospitalares/Clínicos de Clopidogrel CEAF em 90d (N=33.774),33774,7028,pre_dic,Doença Isquêmica Prévia,0.941,0.846,1.046,0.259,0.2588310930159564,False
+det_clopidogrel,Determinantes Pré-Hospitalares/Clínicos de Clopidogrel CEAF em 90d (N=33.774),33774,7028,pre_ic,Insuficiência Cardíaca Prévia,0.517,0.428,0.624,<0.001,5.506781533467058e-12,True
+det_clopidogrel,Determinantes Pré-Hospitalares/Clínicos de Clopidogrel CEAF em 90d (N=33.774),33774,7028,pre_avc,AVC Prévio,0.432,0.335,0.558,<0.001,1.052054570688503e-10,True
+det_clopidogrel,Determinantes Pré-Hospitalares/Clínicos de Clopidogrel CEAF em 90d (N=33.774),33774,7028,pre_drc,Doença Renal Crônica Prévia,0.686,0.501,0.94,0.019,0.018911623819422387,True
+det_clopidogrel,Determinantes Pré-Hospitalares/Clínicos de Clopidogrel CEAF em 90d (N=33.774),33774,7028,pre_2022_any,Histórico Cardiometabólico Pré-2022,0.66,0.615,0.708,<0.001,3.5013041719248772e-31,True
+det_clopidogrel,Determinantes Pré-Hospitalares/Clínicos de Clopidogrel CEAF em 90d (N=33.774),33774,7028,has_any_pci,Realizou Angioplastia (ICP) no Episódio,2.234,2.104,2.372,<0.001,3.7790671960692766e-152,True
+det_clopidogrel,Determinantes Pré-Hospitalares/Clínicos de Clopidogrel CEAF em 90d (N=33.774),33774,7028,has_uti,Internação em UTI no Episódio,1.394,1.316,1.475,<0.001,4.1596235208163214e-30,True
+h2h_icp_vs_clopi,Perfil Comparativo Direto: Só Angioplastia (1) vs. Só Clopidogrel Clínico (0),15624,13375,idade_10y,Idade (+10 anos),1.085,1.038,1.134,<0.001,0.0003066781847658541,True
+h2h_icp_vs_clopi,Perfil Comparativo Direto: Só Angioplastia (1) vs. Só Clopidogrel Clínico (0),15624,13375,is_female,Sexo Feminino,1.206,1.089,1.335,<0.001,0.0003044322529275195,True
+h2h_icp_vs_clopi,Perfil Comparativo Direto: Só Angioplastia (1) vs. Só Clopidogrel Clínico (0),15624,13375,raca_negra,Raça/Cor Preta ou Parda,1.078,0.974,1.193,0.146,0.14647305897525495,False
+h2h_icp_vs_clopi,Perfil Comparativo Direto: Só Angioplastia (1) vs. Só Clopidogrel Clínico (0),15624,13375,reg_norte,Região Norte (vs. Sudeste),37.038,9.21,148.945,<0.001,3.636581027105949e-07,True
+h2h_icp_vs_clopi,Perfil Comparativo Direto: Só Angioplastia (1) vs. Só Clopidogrel Clínico (0),15624,13375,reg_nordeste,Região Nordeste (vs. Sudeste),15.017,9.864,22.863,<0.001,1.3761979450489777e-36,True
+h2h_icp_vs_clopi,Perfil Comparativo Direto: Só Angioplastia (1) vs. Só Clopidogrel Clínico (0),15624,13375,reg_co,Região Centro-Oeste (vs. Sudeste),11.369,7.551,17.118,<0.001,2.5026717402650176e-31,True
+h2h_icp_vs_clopi,Perfil Comparativo Direto: Só Angioplastia (1) vs. Só Clopidogrel Clínico (0),15624,13375,reg_sul,Região Sul (vs. Sudeste),5.825,4.976,6.818,<0.001,1.3339244048012336e-106,True
+h2h_icp_vs_clopi,Perfil Comparativo Direto: Só Angioplastia (1) vs. Só Clopidogrel Clínico (0),15624,13375,had_transfer_0_7d,Transferência Aguda Inter-Hospitalar (0–7d),1.839,1.656,2.042,<0.001,5.127823075702326e-30,True
+h2h_icp_vs_clopi,Perfil Comparativo Direto: Só Angioplastia (1) vs. Só Clopidogrel Clínico (0),15624,13375,urg_same_month,Atendimento UPA / Urgência no Mês do IAM,1.967,1.699,2.276,<0.001,1.3573634493367082e-19,True
+h2h_icp_vs_clopi,Perfil Comparativo Direto: Só Angioplastia (1) vs. Só Clopidogrel Clínico (0),15624,13375,tropo_ecg_same_month,Troponina ou ECG no Mês do IAM,0.807,0.727,0.896,<0.001,5.8321916506204215e-05,True
+h2h_icp_vs_clopi,Perfil Comparativo Direto: Só Angioplastia (1) vs. Só Clopidogrel Clínico (0),15624,13375,pre12m_urg_any,Passagem Prévia em UPA/Urgência (12m),1.15,0.982,1.346,0.084,0.08350976073215452,False
+h2h_icp_vs_clopi,Perfil Comparativo Direto: Só Angioplastia (1) vs. Só Clopidogrel Clínico (0),15624,13375,pre12m_cate,Cateterismo Cardíaco Prévio (12m),2.777,2.09,3.69,<0.001,1.895712248031035e-12,True
+h2h_icp_vs_clopi,Perfil Comparativo Direto: Só Angioplastia (1) vs. Só Clopidogrel Clínico (0),15624,13375,pre_cardio,Consulta Prévia com Cardiologista,2.63,1.871,3.696,<0.001,2.618366654001746e-08,True
+h2h_icp_vs_clopi,Perfil Comparativo Direto: Só Angioplastia (1) vs. Só Clopidogrel Clínico (0),15624,13375,pre_dm,Diabetes Mellitus Pré-IAM,1.605,1.144,2.251,0.006,0.006111907880759192,True
+h2h_icp_vs_clopi,Perfil Comparativo Direto: Só Angioplastia (1) vs. Só Clopidogrel Clínico (0),15624,13375,pre_has,Hipertensão Pré-IAM,1.887,1.387,2.566,<0.001,5.2799236107774635e-05,True
+h2h_icp_vs_clopi,Perfil Comparativo Direto: Só Angioplastia (1) vs. Só Clopidogrel Clínico (0),15624,13375,pre_dic,Doença Isquêmica Prévia,1.051,0.881,1.253,0.583,0.5832686205915503,False
+h2h_icp_vs_clopi,Perfil Comparativo Direto: Só Angioplastia (1) vs. Só Clopidogrel Clínico (0),15624,13375,pre_ic,Insuficiência Cardíaca Prévia,1.156,0.857,1.559,0.343,0.3431793995528949,False
+h2h_icp_vs_clopi,Perfil Comparativo Direto: Só Angioplastia (1) vs. Só Clopidogrel Clínico (0),15624,13375,pre_avc,AVC Prévio,1.615,1.087,2.401,0.018,0.01771294335580663,True
+h2h_icp_vs_clopi,Perfil Comparativo Direto: Só Angioplastia (1) vs. Só Clopidogrel Clínico (0),15624,13375,pre_drc,Doença Renal Crônica Prévia,1.178,0.711,1.951,0.524,0.5241888062469717,False
+h2h_icp_vs_clopi,Perfil Comparativo Direto: Só Angioplastia (1) vs. Só Clopidogrel Clínico (0),15624,13375,pre_2022_any,Histórico Cardiometabólico Pré-2022,1.346,1.196,1.515,<0.001,8.38881203535522e-07,True

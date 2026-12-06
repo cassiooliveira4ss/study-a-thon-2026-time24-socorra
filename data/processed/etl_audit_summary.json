@@ -1,0 +1,50 @@
+{
+  "monthly_completeness_audit": {
+    "sia_am_peak_2025_08": 258506,
+    "sia_am_2025_12": 156922,
+    "sia_am_drop_pct": 39.3,
+    "sih_iam_2025_08": 921,
+    "sih_iam_2025_12": 634,
+    "sih_iam_drop_pct": 31.2
+  },
+  "primary_cohort_2025_08_31": {
+    "censor_date": "2025-08-31",
+    "audit_sih_i21_aihs": 53987,
+    "audit_sih_i21_raw_lines": 1466992,
+    "audit_sih_div_val": 0,
+    "audit_sih_real_cidsec": 0,
+    "n_total": 37198.0,
+    "n_lt55": 8621.0,
+    "n_18_44": 2173.0,
+    "n_stent_ep": 18777.0,
+    "n_stent_idx": 15072.0,
+    "n_obito_ep": 1015.0,
+    "n_elig_90d": 33774.0,
+    "n_post_stent_90d": 17429.0,
+    "n_elig_lm": 26718.0,
+    "n_post_stent_lm": 13584.0,
+    "n_prequal_post_stent_lm": 1391.0,
+    "idx_cost_m": 210.45,
+    "lm_cv_cost_m": 35.26
+  },
+  "sensitivity_cohort_2025_12_31": {
+    "censor_date": "2025-12-31",
+    "audit_sih_i21_aihs": 53987,
+    "audit_sih_i21_raw_lines": 1466992,
+    "audit_sih_div_val": 0,
+    "audit_sih_real_cidsec": 0,
+    "n_total": 38892.0,
+    "n_lt55": 8874.0,
+    "n_18_44": 2217.0,
+    "n_stent_ep": 19584.0,
+    "n_stent_idx": 15742.0,
+    "n_obito_ep": 1182.0,
+    "n_elig_90d": 36103.0,
+    "n_post_stent_90d": 18606.0,
+    "n_elig_lm": 29940.0,
+    "n_post_stent_lm": 15354.0,
+    "n_prequal_post_stent_lm": 1734.0,
+    "idx_cost_m": 221.22,
+    "lm_cv_cost_m": 39.97
+  }
+}

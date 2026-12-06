@@ -1,0 +1,7 @@
+raca_cor,n,pct_lt55,pct_18_44,stent_pct,zero_pillar_post_stent_pct,dual_ceaf_post_stent_pct,cv_readm_91_365_pct,suppressed
+BRANCA,20002.0,21.28,5.22,54.54,55.16,17.76,17.71,False
+PARDA,13865.0,25.62,6.45,45.97,67.2,10.2,17.82,False
+PRETA,2303.0,24.97,7.64,45.25,62.53,13.77,16.56,False
+AMARELA,481.0,19.13,4.37,48.23,55.35,17.21,12.5,False
+INDIGENA,,,,,,,,True
+N/A,541.0,26.43,6.84,40.11,76.53,8.45,13.39,False
