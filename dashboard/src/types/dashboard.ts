@@ -454,9 +454,11 @@ export interface DashboardData {
 }
 
 export type DashboardTabId =
+  | 'study'
   | 'overview'
   | 'geography'
   | 'urgency'
   | 'evidence'
   | 'simulator'
+  | 'conclusions'
   | 'audit';

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+﻿import { useMemo, useState } from 'react';
 import brazilMapRaw from '@svg-maps/brazil';
 import {
   Bar,
@@ -54,8 +54,8 @@ const INDICATORS: IndicatorConfig[] = [
     description:
       'Percentual de sobreviventes pós-stent sem nenhum registro de atorvastatina, clopidogrel ou consulta cardiológica nos primeiros 90 dias.',
     higherIsWorse: true,
-    palette: ['#FEE2E2', '#FCA5A5', '#EF4444', '#B91C1C', '#7F1D1D'],
-    barColor: '#B91C1C',
+    palette: ['#281426', '#52193d', '#8f1d58', '#e11d48', '#fb7185'],
+    barColor: '#fb7185',
   },
   {
     key: 'stent_pct',
@@ -64,8 +64,8 @@ const INDICATORS: IndicatorConfig[] = [
     description:
       'Percentual de internações índice por IAM (CID I21) com implante de stent coronariano no SUS.',
     higherIsWorse: false,
-    palette: ['#DBEAFE', '#93C5FD', '#3B82F6', '#1D4ED8', '#0B2545'],
-    barColor: '#1D4ED8',
+    palette: ['#161b36', '#23306b', '#3247b5', '#405bff', '#7084ff'],
+    barColor: '#7084ff',
   },
   {
     key: 'dual_ceaf_pct',
@@ -74,8 +74,8 @@ const INDICATORS: IndicatorConfig[] = [
     description:
       'Percentual de pacientes pós-stent com dispensação combinada de atorvastatina + clopidogrel via CEAF em 90 dias.',
     higherIsWorse: false,
-    palette: ['#CCFBF1', '#5EEAD4', '#14B8A6', '#0F766E', '#115E59'],
-    barColor: '#0F766E',
+    palette: ['#10232b', '#153d4d', '#1b6780', '#23a6c7', '#3dd6f5'],
+    barColor: '#3dd6f5',
   },
   {
     key: 'cv_readm_91_365_pct',
@@ -84,8 +84,8 @@ const INDICATORS: IndicatorConfig[] = [
     description:
       'Taxa de reinternação cardiovascular entre os dias 91 e 365 após o landmark de 90 dias.',
     higherIsWorse: true,
-    palette: ['#FEF3C7', '#FCD34D', '#F59E0B', '#D97706', '#9A3412'],
-    barColor: '#B45309',
+    palette: ['#291c14', '#543018', '#8f4c1c', '#d97706', '#fbbf24'],
+    barColor: '#fbbf24',
   },
   {
     key: 'pct_lt55',
@@ -94,8 +94,8 @@ const INDICATORS: IndicatorConfig[] = [
     description:
       'Participação percentual de adultos com menos de 55 anos no total estadual de internações por IAM.',
     higherIsWorse: true,
-    palette: ['#E0E7FF', '#A5B4FC', '#6366F1', '#4338CA', '#312E81'],
-    barColor: '#4338CA',
+    palette: ['#1b1736', '#31266e', '#4e3ab8', '#7084ff', '#a5b4fc'],
+    barColor: '#8ea0ff',
   },
 ];
 
@@ -204,7 +204,7 @@ export function GeographyTab({
   const getUfFill = (ufCodeLower: string): string => {
     const row = ufLookup.get(ufCodeLower);
     if (!row || isSuppressedValue(row[indicatorKey])) {
-      return '#E2E8F0';
+      return '#22222a';
     }
     const val = row[indicatorKey] as number;
     const span = maxVal - minVal;
@@ -246,7 +246,7 @@ export function GeographyTab({
   return (
     <div className="space-y-6">
       <StoryBanner
-        actLabel="Ato 2 & 3 · Mapa da Desigualdade"
+        actLabel="Ato 3 · Mapa da Desigualdade Territorial"
         headline="A desigualdade territorial é dupla: o acesso a stent quase dobra do Norte para o Sul, e mais de 96% dos pacientes pós-stent no Norte saem sem prevenção secundária em 90 dias."
         highlights={[
           { label: 'Stent Sul vs Norte', value: '64,8% vs 36,4%' },
@@ -274,10 +274,10 @@ export function GeographyTab({
                   type="button"
                   onClick={() => setIndicatorKey(ind.key)}
                   className={cn(
-                    'rounded-lg border px-3 py-1.5 text-xs font-semibold transition-all',
+                    'rounded-[30px] border px-3.5 py-1.5 text-xs font-medium transition-all',
                     active
-                      ? 'border-[#0B2545] bg-[#0B2545] text-white shadow-sm'
-                      : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'
+                      ? 'border-[#7084ff] bg-[#405bff] text-white shadow-[0_0_16px_rgba(64,91,255,0.38)]'
+                      : 'border-white/10 bg-[#141418] text-[#d1d3d4] hover:border-[#7084ff]/45 hover:text-white'
                   )}
                 >
                   {ind.label}
@@ -292,7 +292,7 @@ export function GeographyTab({
               <button
                 type="button"
                 onClick={() => setPinnedUf(worstUf.uf.toLowerCase())}
-                className="inline-flex items-center gap-1 rounded-md border border-red-200 bg-red-50 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#B91C1C] hover:bg-red-100"
+                className="inline-flex items-center gap-1 rounded-[30px] border border-rose-400/35 bg-rose-500/15 px-3 py-1 font-mono text-[11px] font-medium text-rose-300 transition hover:bg-rose-500/25"
               >
                 <ArrowUpRight className="h-3.5 w-3.5" />
                 Pior: {worstUf.uf.toUpperCase()} ({formatPercent(worstUf[indicatorKey])})
@@ -300,7 +300,7 @@ export function GeographyTab({
               <button
                 type="button"
                 onClick={() => setPinnedUf(bestUf.uf.toLowerCase())}
-                className="inline-flex items-center gap-1 rounded-md border border-teal-200 bg-teal-50 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#0F766E] hover:bg-teal-100"
+                className="inline-flex items-center gap-1 rounded-[30px] border border-[#3dd6f5]/35 bg-[#3dd6f5]/15 px-3 py-1 font-mono text-[11px] font-medium text-[#3dd6f5] transition hover:bg-[#3dd6f5]/25"
               >
                 <ArrowDownRight className="h-3.5 w-3.5" />
                 Melhor: {bestUf.uf.toUpperCase()} ({formatPercent(bestUf[indicatorKey])})
@@ -312,16 +312,16 @@ export function GeographyTab({
         {/* Main 12-col Map + State Card Layout */}
         <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Interactive Brazil SVG Choropleth */}
-          <div className="flex flex-col justify-between rounded-xl border border-slate-200/80 bg-slate-50/70 p-4 lg:col-span-7">
+          <div className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#131316] p-4 lg:col-span-7">
             <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-              <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-slate-500">
+              <span className="font-mono text-[11.5px] uppercase tracking-[0.12em] text-[#c4c7ce]">
                 {validUfCount}/27 UFs exibidas neste indicador · clique em qualquer UF
               </span>
               <select
                 aria-label="Selecionar UF"
                 value={pinnedUf}
                 onChange={(e) => setPinnedUf(e.target.value)}
-                className="rounded-md border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-800 focus:border-[#0B2545] focus:outline-none"
+                className="rounded-xl border border-white/15 bg-[#191919] px-3 py-1.5 text-xs font-medium text-white focus:border-[#7084ff] focus:outline-none"
               >
                 {geo_uf
                   .slice()
@@ -337,7 +337,7 @@ export function GeographyTab({
             <div className="relative mx-auto flex w-full max-w-[520px] items-center justify-center py-2">
               <svg
                 viewBox={BRAZIL_MAP.viewBox}
-                className="h-auto max-h-[460px] w-full select-none drop-shadow-[0_2px_6px_rgba(15,23,42,0.06)]"
+                className="h-auto max-h-[460px] w-full select-none drop-shadow-[0_0_24px_rgba(64,91,255,0.16)]"
                 role="img"
                 aria-label={`Mapa coroplético do Brasil por UF: ${activeConfig.label}`}
               >
@@ -349,8 +349,8 @@ export function GeographyTab({
                     patternTransform="rotate(45 0 0)"
                     patternUnits="userSpaceOnUse"
                   >
-                    <rect width="6" height="6" fill="#E2E8F0" />
-                    <line x1="0" y1="0" x2="0" y2="6" stroke="#94A3B8" strokeWidth="1.5" />
+                    <rect width="6" height="6" fill="#1d1d24" />
+                    <line x1="0" y1="0" x2="0" y2="6" stroke="#4a4a57" strokeWidth="1.5" />
                   </pattern>
                 </defs>
                 {BRAZIL_MAP.locations.map((loc) => {
@@ -366,13 +366,13 @@ export function GeographyTab({
                       key={id}
                       d={loc.path}
                       fill={fill}
-                      stroke={isPinned || isHovered ? '#0B2545' : '#FFFFFF'}
+                      stroke={isPinned || isHovered ? '#3dd6f5' : '#0e0e0e'}
                       strokeWidth={isPinned ? 2.4 : isHovered ? 2.0 : 1.0}
                       className="cursor-pointer transition-all duration-150"
                       style={{
                         filter:
                           isHovered || isPinned
-                            ? 'brightness(0.95) drop-shadow(0 1px 2px rgba(11,37,69,0.25))'
+                            ? 'brightness(1.15) drop-shadow(0 0 10px rgba(112,132,255,0.65))'
                             : undefined,
                       }}
                       onMouseEnter={() => setHoveredUf(id)}
@@ -392,14 +392,14 @@ export function GeographyTab({
 
               {/* Floating Hover Pill inside Map Frame */}
               {hoveredUf && activeUfRow && (
-                <div className="pointer-events-none absolute right-2 top-2 rounded-lg border border-slate-300 bg-white/95 px-3 py-2 shadow-md backdrop-blur">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <div className="pointer-events-none absolute right-2 top-2 rounded-2xl border border-white/15 bg-[#141418]/95 px-3.5 py-2.5 shadow-[0_8px_28px_rgba(0,0,0,0.75)] backdrop-blur">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#7084ff]">
                     {activeUfRow.regiao}
                   </p>
-                  <p className="text-sm font-bold text-slate-900">
+                  <p className="text-sm font-semibold text-white">
                     {activeUfRow.uf_name} ({activeUfRow.uf.toUpperCase()})
                   </p>
-                  <p className="mt-0.5 font-mono text-sm font-bold text-[#0B2545]">
+                  <p className="mt-0.5 font-mono text-sm font-bold text-[#3dd6f5]">
                     {activeConfig.shortLabel}:{' '}
                     {formatPercent(activeUfRow[indicatorKey], 1)}
                   </p>
@@ -408,26 +408,26 @@ export function GeographyTab({
             </div>
 
             {/* Colorbar Legend */}
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/80 pt-3">
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-3">
               <div className="flex flex-1 flex-col gap-1">
                 <div
-                  className="h-2.5 w-full max-w-[300px] rounded-full border border-slate-300/80"
+                  className="h-2.5 w-full max-w-[300px] rounded-full border border-white/15"
                   style={{
                     background: `linear-gradient(to right, ${activeConfig.palette.join(', ')})`,
                   }}
                 />
-                <div className="flex w-full max-w-[300px] justify-between font-mono text-[10.5px] font-semibold text-slate-600">
+                <div className="flex w-full max-w-[300px] justify-between font-mono text-[11.5px] font-medium text-[#c4c7ce]">
                   <span>{formatPercent(minVal)}</span>
                   <span>{formatPercent((minVal + maxVal) / 2)}</span>
                   <span>{formatPercent(maxVal)}</span>
                 </div>
               </div>
-              <div className="flex items-center gap-2 text-[11px] text-slate-600">
+              <div className="flex items-center gap-2 text-[11px] text-[#c4c7ce]">
                 <span
-                  className="inline-block h-3.5 w-5 rounded border border-slate-300"
+                  className="inline-block h-3.5 w-5 rounded border border-white/15"
                   style={{
                     background:
-                      'repeating-linear-gradient(45deg, #E2E8F0, #E2E8F0 2px, #94A3B8 2px, #94A3B8 3.5px)',
+                      'repeating-linear-gradient(45deg, #1d1d24, #1d1d24 2px, #4a4a57 2px, #4a4a57 3.5px)',
                   }}
                 />
                 <span>{SUPPRESSED_LABEL}</span>
@@ -437,32 +437,32 @@ export function GeographyTab({
 
           {/* Right Panel: Detailed State Card */}
           <div className="flex flex-col gap-4 lg:col-span-5">
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div className="rounded-3xl border border-white/10 bg-[#131316] p-5">
               {activeUfRow ? (
                 <>
-                  <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3.5">
+                  <div className="flex items-start justify-between gap-3 border-b border-white/[0.08] pb-3.5">
                     <div>
-                      <div className="flex items-center gap-2">
-                        <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#0B2545] font-mono text-xs font-bold text-white">
+                      <div className="flex items-center gap-2.5">
+                        <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#405bff] font-mono text-xs font-bold text-white shadow-[0_0_16px_rgba(64,91,255,0.45)]">
                           {activeUfRow.uf.toUpperCase()}
                         </span>
                         <div>
-                          <h3 className="text-base font-bold text-slate-900">
+                          <h3 className="text-base font-medium text-white">
                             {activeUfRow.uf_name}
                           </h3>
-                          <p className="text-xs font-medium text-slate-500">
+                          <p className="text-xs text-[#c4c7ce]">
                             Região {activeUfRow.regiao} ·{' '}
                             {hoveredUf ? 'Visualizando ao passar o mouse' : 'UF selecionada'}
                           </p>
                         </div>
                       </div>
                     </div>
-                    <MapPin className="h-4 w-4 text-slate-400" />
+                    <MapPin className="h-4 w-4 text-[#7084ff]" />
                   </div>
 
                   {activeUfRow.suppressed && (
-                    <div className="mt-3 flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[11.5px] font-medium text-amber-900">
-                      <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                    <div className="mt-3 flex items-start gap-2 rounded-2xl border border-amber-400/30 bg-amber-500/10 px-3 py-2 text-[12.5px] font-medium text-amber-200">
+                      <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#fbbf24]" />
                       <span>
                         Células individuais com &lt;{data.metadata.suppression_threshold || 10}{' '}
                         indivíduos nesta UF foram suprimidas na fonte ({SUPPRESSED_LABEL}).
@@ -471,11 +471,11 @@ export function GeographyTab({
                   )}
 
                   {/* Highlighted Active Metric */}
-                  <div className="mt-4 rounded-lg border border-slate-200/80 bg-slate-50/80 p-3.5">
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                  <div className="mt-4 rounded-2xl border border-[#7084ff]/30 bg-[#405bff]/10 p-3.5">
+                    <p className="font-mono text-[11.5px] uppercase tracking-wider text-[#9aa8ff]">
                       Indicador em Destaque · {activeConfig.label}
                     </p>
-                    <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-[#0B2545]">
+                    <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-white">
                       {formatPercent(activeUfRow[indicatorKey], 1)}
                     </p>
                   </div>
@@ -520,29 +520,29 @@ export function GeographyTab({
                   </div>
 
                   {/* 3-Pillar Mini Bars */}
-                  <div className="mt-4 space-y-2 border-t border-slate-100 pt-3.5">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                  <div className="mt-4 space-y-2.5 border-t border-white/[0.08] pt-3.5">
+                    <p className="font-mono text-[11.5px] uppercase tracking-wider text-[#c4c7ce]">
                       Desagregação dos 3 Pilares Pós-Stent (90d)
                     </p>
                     <PillarBar
                       label="Atorvastatina CEAF"
                       value={activeUfRow.atorva_90d_pct}
-                      color="bg-[#0F766E]"
+                      color="bg-[#3dd6f5]"
                     />
                     <PillarBar
                       label="Clopidogrel CEAF"
                       value={activeUfRow.clopi_90d_pct}
-                      color="bg-[#1D4ED8]"
+                      color="bg-[#405bff]"
                     />
                     <PillarBar
                       label="Consulta Cardiologia"
                       value={activeUfRow.cardio_90d_pct}
-                      color="bg-[#0B2545]"
+                      color="bg-[#7084ff]"
                     />
                   </div>
                 </>
               ) : (
-                <p className="text-sm text-slate-500">
+                <p className="text-sm text-[#c4c7ce]">
                   Selecione uma Unidade Federativa no mapa para visualizar o detalhamento.
                 </p>
               )}
@@ -567,19 +567,19 @@ export function GeographyTab({
                   layout="vertical"
                   margin={{ top: 8, right: 24, left: 10, bottom: 8 }}
                 >
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" horizontal={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#2c2c2c" horizontal={false} />
                   <XAxis
                     type="number"
                     domain={[0, 'auto']}
                     tickFormatter={(v: number) => `${v}%`}
-                    tick={{ fill: '#64748B', fontSize: 11 }}
-                    axisLine={{ stroke: '#CBD5E1' }}
+                    tick={{ fill: '#c4c7ce', fontSize: 12 }}
+                    axisLine={{ stroke: '#414042' }}
                   />
                   <YAxis
                     type="category"
                     dataKey="regiao"
                     width={95}
-                    tick={{ fill: '#0F172A', fontSize: 12, fontWeight: 600 }}
+                    tick={{ fill: '#ffffff', fontSize: 12, fontWeight: 600 }}
                     axisLine={false}
                     tickLine={false}
                   />
@@ -589,25 +589,29 @@ export function GeographyTab({
                       activeConfig.shortLabel,
                     ]}
                     contentStyle={{
-                      backgroundColor: '#FFFFFF',
-                      borderColor: '#CBD5E1',
-                      borderRadius: '10px',
+                      backgroundColor: '#141418',
+                      borderColor: '#414042',
+                      borderRadius: '16px',
+                      color: '#ffffff',
+                      boxShadow: '0 8px 30px rgba(0,0,0,0.7), 0 0 20px rgba(64,91,255,0.22)',
                       fontSize: '12px',
                     }}
+                    itemStyle={{ color: '#e4e4e7' }}
+                    labelStyle={{ color: '#ffffff', fontWeight: 600 }}
                   />
-                  <Bar dataKey="plotValue" radius={[0, 5, 5, 0]} maxBarSize={28}>
+                  <Bar dataKey="plotValue" radius={[0, 6, 6, 0]} maxBarSize={28}>
                     {regionChartData.map((entry, idx) => (
                       <Cell
                         key={entry.regiao}
                         fill={
                           entry.isComplementarySuppressed
-                            ? '#991B1B'
+                            ? '#e11d48'
                             : idx === 0
                               ? activeConfig.barColor
                               : `${activeConfig.barColor}BF`
                         }
-                        fillOpacity={entry.isComplementarySuppressed ? 0.55 : 1}
-                        stroke={entry.isComplementarySuppressed ? '#991B1B' : undefined}
+                        fillOpacity={entry.isComplementarySuppressed ? 0.45 : 1}
+                        stroke={entry.isComplementarySuppressed ? '#fb7185' : undefined}
                         strokeDasharray={entry.isComplementarySuppressed ? '4 2' : undefined}
                       />
                     ))}
@@ -616,8 +620,8 @@ export function GeographyTab({
               </ResponsiveContainer>
             </div>
             {hasRegionalSuppression && (
-              <div className="mt-2 flex items-start gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] text-slate-600">
-                <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0B2545]" />
+              <div className="mt-2 flex items-start gap-2 rounded-2xl border border-white/10 bg-[#0e0e0e]/60 px-3 py-2 text-[11px] text-[#c4c7ce]">
+                <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#7084ff]" />
                 <span>
                   {indicatorKey === 'zero_pillar_pct'
                     ? 'Norte: barra tracejada representa limite inferior (>96%), pois <10 pacientes pós-stent tiveram algum pilar (supressão complementar LGPD).'
@@ -630,7 +634,7 @@ export function GeographyTab({
           <div className="overflow-x-auto xl:col-span-7">
             <table className="w-full border-collapse text-left text-xs">
               <thead>
-                <tr className="border-b border-slate-200 text-[10.5px] font-semibold uppercase tracking-wider text-slate-500">
+                <tr className="border-b border-white/10 font-mono text-[11.5px] uppercase tracking-wider text-[#c4c7ce]">
                   <th className="py-2 pr-2">Região</th>
                   <th className="py-2 px-2 text-right">IAM (N)</th>
                   <th className="py-2 px-2 text-right">Stent</th>
@@ -641,31 +645,31 @@ export function GeographyTab({
                   <th className="py-2 pl-2 text-right">Custo Reint.</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 font-mono tabular-nums">
+              <tbody className="divide-y divide-[#2c2c2c] font-mono tabular-nums">
                 {regionChartData.map(({ rawRow: reg }) => (
-                  <tr key={reg.regiao} className="hover:bg-slate-50">
-                    <td className="py-2.5 pr-2 font-sans font-semibold text-slate-900">
+                  <tr key={reg.regiao} className="hover:bg-white/[0.04]">
+                    <td className="py-2.5 pr-2 font-sans font-semibold text-white">
                       {reg.regiao}
                     </td>
-                    <td className="py-2.5 px-2 text-right text-slate-700">
+                    <td className="py-2.5 px-2 text-right text-[#d1d3d4]">
                       {formatInteger(reg.n_iam)}
                     </td>
-                    <td className="py-2.5 px-2 text-right text-[#1D4ED8]">
+                    <td className="py-2.5 px-2 text-right text-[#8ea0ff]">
                       {formatPercent(reg.stent_pct)}
                     </td>
-                    <td className="py-2.5 px-2 text-right font-semibold text-[#B91C1C]">
+                    <td className="py-2.5 px-2 text-right font-semibold text-[#fb7185]">
                       {formatRegionMetric(reg, 'zero_pillar_pct')}
                     </td>
-                    <td className="py-2.5 px-2 text-right font-semibold text-[#0F766E]">
+                    <td className="py-2.5 px-2 text-right font-semibold text-[#3dd6f5]">
                       {formatRegionMetric(reg, 'dual_ceaf_pct')}
                     </td>
-                    <td className="py-2.5 px-2 text-right text-slate-700">
+                    <td className="py-2.5 px-2 text-right text-[#d1d3d4]">
                       {formatPercent(reg.cardio_90d_pct)}
                     </td>
-                    <td className="py-2.5 px-2 text-right text-slate-800">
+                    <td className="py-2.5 px-2 text-right text-white">
                       {formatPercent(reg.cv_readm_91_365_pct)}
                     </td>
-                    <td className="py-2.5 pl-2 text-right text-slate-800">
+                    <td className="py-2.5 pl-2 text-right text-white">
                       {formatBrlMillions(reg.readm_cost_m, 2)}
                     </td>
                   </tr>
@@ -690,17 +694,17 @@ function StateMetricTile({
 }) {
   const isSuppressedText = value === SUPPRESSED_LABEL;
   const toneClass = isSuppressedText
-    ? 'text-slate-400 text-[11px] font-medium'
+    ? 'text-[#9ca0a8] text-[11px] font-medium'
     : {
-        default: 'text-slate-900',
-        crimson: 'text-[#B91C1C]',
-        teal: 'text-[#0F766E]',
-        cobalt: 'text-[#1D4ED8]',
+        default: 'text-white',
+        crimson: 'text-[#fb7185]',
+        teal: 'text-[#3dd6f5]',
+        cobalt: 'text-[#8ea0ff]',
       }[tone];
 
   return (
-    <div className="rounded-lg border border-slate-100 bg-slate-50/70 px-3 py-2">
-      <p className="text-[10.5px] font-medium text-slate-500">{label}</p>
+    <div className="rounded-2xl border border-white/[0.08] bg-[#191919] px-3 py-2.5">
+      <p className="text-[11.5px] font-medium text-[#c4c7ce]">{label}</p>
       <p className={cn('mt-0.5 font-mono text-[13px] font-bold tabular-nums', toneClass)}>
         {value}
       </p>
@@ -722,18 +726,18 @@ function PillarBar({
 
   return (
     <div>
-      <div className="mb-1 flex items-center justify-between text-[11.5px]">
-        <span className="font-medium text-slate-700">{label}</span>
+      <div className="mb-1 flex items-center justify-between text-[12.5px]">
+        <span className="font-medium text-[#d1d3d4]">{label}</span>
         <span
           className={cn(
             'font-mono tabular-nums',
-            isSupp ? 'text-[10.5px] text-slate-400' : 'font-semibold text-slate-800'
+            isSupp ? 'text-[11.5px] text-[#9ca0a8]' : 'font-semibold text-white'
           )}
         >
           {formatPercent(value, 1)}
         </span>
       </div>
-      <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
+      <div className="h-2 w-full overflow-hidden rounded-full bg-[#2c2c2c]">
         {!isSupp && (
           <div
             className={cn('h-full rounded-full transition-all duration-300', color)}

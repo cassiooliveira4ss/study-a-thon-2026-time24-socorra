@@ -31,6 +31,7 @@ import {
 } from '../../utils/formatters';
 import { EditorialCard } from '../ui/EditorialCard';
 import { StoryBanner } from '../ui/StoryBanner';
+import { TermTooltip } from '../ui/TermTooltip';
 
 interface EvidenceTabProps {
   data: DashboardData;
@@ -60,7 +61,7 @@ const KM_ARMS: KmArmConfig[] = [
     riskKey: 'at_risk_2drugs',
     label: '2 Drogas CEAF (Atorvastatina + Clopidogrel)',
     shortLabel: '2 Drogas CEAF',
-    color: '#0F766E',
+    color: '#3dd6f5',
   },
   {
     survKey: 'surv_1drug',
@@ -69,7 +70,7 @@ const KM_ARMS: KmArmConfig[] = [
     riskKey: 'at_risk_1drug',
     label: '1 Droga CEAF (Monoterapia)',
     shortLabel: '1 Droga CEAF',
-    color: '#B45309',
+    color: '#fbbf24',
     dashed: true,
   },
   {
@@ -79,7 +80,7 @@ const KM_ARMS: KmArmConfig[] = [
     riskKey: 'at_risk_0drug',
     label: '0 Drogas CEAF (Abismo Terapêutico)',
     shortLabel: '0 Drogas CEAF',
-    color: '#B91C1C',
+    color: '#fb7185',
   },
 ];
 
@@ -110,11 +111,11 @@ function CustomKmTooltip({ active, label, payload }: KmTooltipProps) {
   if (!pt) return null;
 
   return (
-    <div className="min-w-[260px] rounded-xl border border-slate-300 bg-white/95 p-3 shadow-lg backdrop-blur">
-      <p className="border-b border-slate-100 pb-1.5 text-xs font-bold text-[#0B2545]">
+    <div className="min-w-[260px] rounded-2xl border border-[#414042] bg-[#141418]/95 p-3.5 text-white shadow-[0_8px_30px_rgba(0,0,0,0.75)] backdrop-blur">
+      <p className="border-b border-white/10 pb-1.5 text-xs font-semibold text-[#7084ff]">
         Dia {label} pós-IAM (Landmark 90d)
       </p>
-      <div className="mt-2 space-y-2 text-[11.5px]">
+      <div className="mt-2 space-y-2 text-[12.5px]">
         {KM_ARMS.map((arm) => {
           const surv = pt[arm.survKey];
           const lo = pt[arm.lowKey];
@@ -124,7 +125,7 @@ function CustomKmTooltip({ active, label, payload }: KmTooltipProps) {
           return (
             <div key={arm.survKey} className="space-y-0.5">
               <div className="flex items-center justify-between gap-3">
-                <span className="flex items-center gap-1.5 font-semibold text-slate-800">
+                <span className="flex items-center gap-1.5 font-medium text-[#d1d3d4]">
                   <span
                     className="inline-block h-2.5 w-2.5 rounded-full"
                     style={{ backgroundColor: arm.color }}
@@ -135,7 +136,7 @@ function CustomKmTooltip({ active, label, payload }: KmTooltipProps) {
                   {formatPercent(surv, 2)}
                 </span>
               </div>
-              <div className="flex items-center justify-between pl-4 font-mono text-[10.5px] text-slate-500 tabular-nums">
+              <div className="flex items-center justify-between pl-4 font-mono text-[11.5px] text-[#c4c7ce] tabular-nums">
                 <span>
                   IC 95%: {typeof lo === 'number' && typeof hi === 'number' ? `${formatDecimal(lo, 2)}–${formatDecimal(hi, 2)}%` : '—'}
                 </span>
@@ -299,8 +300,8 @@ export function EvidenceTab({
   return (
     <div className="space-y-6">
       <StoryBanner
-        actLabel="Ato 4 · Impacto Clínico em 1 Ano"
-        headline="Pacientes pós-stent com dupla terapia nos primeiros 90 dias têm metade do risco de reinternação CV ou óbito em 1 ano (NNT 12) — validado com controle negativo de trauma nulo."
+        actLabel="Ato 5 · Associação Ajustada & Desfechos em 1 Ano"
+        headline="Entre sobreviventes pós-stent, receber dupla terapia nos primeiros 90 dias associou-se a metade da taxa de reinternação CV ou óbito em 1 ano — consistente em análises de sensibilidade e controle negativo nulo."
         highlights={[
           { label: 'IPTW Overlap (ATO)', value: 'aHR 0,50 (NNT 12)' },
           { label: 'Sobrevida 1 ano', value: '90,9% vs 82,9%' },
@@ -321,7 +322,7 @@ export function EvidenceTab({
           title="Curvas de Sobrevida (Kaplan-Meier / IPTW)"
           subtitle={activeKmOption.subtitle}
           action={
-            <span className="inline-flex items-center gap-1.5 rounded-md border border-teal-200 bg-teal-50 px-2.5 py-1 font-mono text-[11.5px] font-bold text-[#0F766E]">
+            <span className="inline-flex items-center gap-1.5 rounded-[30px] border border-[#3dd6f5]/35 bg-[#3dd6f5]/15 px-3 py-1 font-mono text-[12.5px] font-semibold text-[#3dd6f5]">
               <TrendingUp className="h-3.5 w-3.5" />
               Log-rank {formatPValue(activeKmOption.pValue)}
             </span>
@@ -335,10 +336,10 @@ export function EvidenceTab({
                 type="button"
                 onClick={() => setKmCohort(opt.key)}
                 className={cn(
-                  'rounded-lg border px-3 py-1.5 text-xs font-semibold transition-all',
+                  'rounded-[30px] border px-3.5 py-1.5 text-xs font-medium transition-all',
                   kmCohort === opt.key
-                    ? 'border-[#0B2545] bg-[#0B2545] text-white shadow-sm'
-                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                    ? 'border-[#7084ff] bg-[#405bff] text-white shadow-[0_0_16px_rgba(64,91,255,0.38)]'
+                    : 'border-white/10 bg-[#141418] text-[#d1d3d4] hover:border-[#7084ff]/45 hover:text-white'
                 )}
               >
                 {opt.label}
@@ -353,31 +354,31 @@ export function EvidenceTab({
                   data={kmPoints}
                   margin={{ top: 10, right: 18, left: 4, bottom: 16 }}
                 >
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#2c2c2c" />
                   <XAxis
                     dataKey="day"
                     type="number"
                     domain={[90, 365]}
                     ticks={[90, 120, 150, 180, 210, 240, 270, 300, 330, 365]}
-                    tick={{ fill: '#475569', fontSize: 11 }}
-                    axisLine={{ stroke: '#CBD5E1' }}
+                    tick={{ fill: '#c4c7ce', fontSize: 12 }}
+                    axisLine={{ stroke: '#414042' }}
                     label={{
                       value: 'Dias após a internação índice (Landmark = Dia 90)',
                       position: 'insideBottom',
                       offset: -8,
-                      style: { fill: '#64748B', fontSize: 11, fontWeight: 600 },
+                      style: { fill: '#c4c7ce', fontSize: 12, fontWeight: 500 },
                     }}
                   />
                   <YAxis
                     domain={[kmYMin, 100]}
                     tickFormatter={(v: number) => `${v}%`}
-                    tick={{ fill: '#475569', fontSize: 11 }}
+                    tick={{ fill: '#c4c7ce', fontSize: 12 }}
                     axisLine={false}
                     tickLine={false}
                     width={46}
                   />
                   <Tooltip content={<CustomKmTooltip />} />
-                  <Legend wrapperStyle={{ fontSize: '11.5px', paddingTop: '10px' }} />
+                  <Legend wrapperStyle={{ fontSize: '11.5px', paddingTop: '10px', color: '#d1d3d4' }} />
                   {KM_ARMS.map((arm) => (
                     <Line
                       key={arm.survKey}
@@ -395,7 +396,7 @@ export function EvidenceTab({
                 </LineChart>
               </ResponsiveContainer>
             ) : (
-              <div className="flex h-full items-center justify-center rounded-lg border border-dashed border-slate-200 text-xs text-slate-500">
+              <div className="flex h-full items-center justify-center rounded-2xl border border-dashed border-white/15 text-xs text-[#c4c7ce]">
                 Série de sobrevida não disponível para esta coorte.
               </div>
             )}
@@ -403,10 +404,10 @@ export function EvidenceTab({
 
           {/* Lancet-style Number at Risk Mini-Table */}
           {atRiskCheckpoints.length > 0 && (
-            <div className="mt-3 overflow-x-auto rounded-lg border border-slate-200/80 bg-slate-50/70 px-3 py-2">
+            <div className="mt-3 overflow-x-auto rounded-2xl border border-white/10 bg-[#131316] px-3.5 py-2.5">
               <table className="w-full text-left text-[11px]">
                 <thead>
-                  <tr className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                  <tr className="font-mono text-[11px] uppercase tracking-wider text-[#c4c7ce]">
                     <th className="py-0.5 pr-2">Em risco (N)</th>
                     {atRiskCheckpoints.map((pt) => (
                       <th key={String(pt.day)} className="py-0.5 px-2 text-right font-mono">
@@ -424,7 +425,7 @@ export function EvidenceTab({
                       {atRiskCheckpoints.map((pt) => (
                         <td
                           key={`${arm.riskKey}-${pt.day}`}
-                          className="py-0.5 px-2 text-right text-slate-700"
+                          className="py-0.5 px-2 text-right text-[#d1d3d4]"
                         >
                           {typeof pt[arm.riskKey] === 'number'
                             ? formatInteger(pt[arm.riskKey] as number)
@@ -438,7 +439,7 @@ export function EvidenceTab({
             </div>
           )}
 
-          <p className="mt-2 text-[11px] text-slate-500">
+          <p className="mt-2.5 text-[11px] text-[#c4c7ce]">
             Eixo Y ampliado ({kmYMin}%–100%) destacando a separação cumulativa pós-landmark
             (Dia 90), eliminando viés de tempo imortal. Passe o mouse para ver IC 95% e N em risco.
           </p>
@@ -451,7 +452,7 @@ export function EvidenceTab({
           kicker="Cascata de Prevenção Secundária · Pós-Stent"
           title="Pilares CEAF, Funil e Tendência 2022–2025"
           action={
-            <div className="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-[11px]">
+            <div className="inline-flex rounded-[30px] border border-white/10 bg-[#0e0e0e] p-1 text-[11px]">
               {(
                 [
                   { id: 'pillars', label: 'Pilares' },
@@ -464,10 +465,10 @@ export function EvidenceTab({
                   type="button"
                   onClick={() => setCascadeMode(tab.id)}
                   className={cn(
-                    'rounded-md px-2.5 py-1 font-semibold transition-all',
+                    'rounded-[30px] px-3 py-1 font-medium transition-all',
                     cascadeMode === tab.id
-                      ? 'bg-[#0B2545] text-white'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? 'bg-[#405bff] text-white shadow-[0_0_12px_rgba(64,91,255,0.45)]'
+                      : 'text-[#c4c7ce] hover:text-white'
                   )}
                 >
                   {tab.label}
@@ -484,11 +485,11 @@ export function EvidenceTab({
                     data={care_cascade.post_stent_pillars}
                     margin={{ top: 6, right: 8, left: -6, bottom: 0 }}
                   >
-                    <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#2c2c2c" vertical={false} />
                     <XAxis
                       dataKey="group"
-                      tick={{ fill: '#334155', fontSize: 10, fontWeight: 600 }}
-                      axisLine={{ stroke: '#CBD5E1' }}
+                      tick={{ fill: '#e2e4e9', fontSize: 11.5, fontWeight: 600 }}
+                      axisLine={{ stroke: '#414042' }}
                       tickLine={false}
                       interval={0}
                       tickFormatter={(v: string) =>
@@ -497,7 +498,7 @@ export function EvidenceTab({
                     />
                     <YAxis
                       tickFormatter={(v: number) => `${v}%`}
-                      tick={{ fill: '#64748B', fontSize: 10.5 }}
+                      tick={{ fill: '#c4c7ce', fontSize: 12 }}
                       axisLine={false}
                       tickLine={false}
                       width={40}
@@ -508,39 +509,43 @@ export function EvidenceTab({
                         name,
                       ]}
                       contentStyle={{
-                        backgroundColor: '#FFFFFF',
-                        borderColor: '#CBD5E1',
-                        borderRadius: '8px',
+                        backgroundColor: '#141418',
+                        borderColor: '#414042',
+                        borderRadius: '14px',
+                        color: '#ffffff',
+                        boxShadow: '0 8px 30px rgba(0,0,0,0.7), 0 0 20px rgba(64,91,255,0.22)',
                         fontSize: '11.5px',
                       }}
+                      itemStyle={{ color: '#e4e4e7' }}
+                      labelStyle={{ color: '#ffffff', fontWeight: 600 }}
                     />
-                    <Legend wrapperStyle={{ fontSize: '11px' }} />
+                    <Legend wrapperStyle={{ fontSize: '12.5px', color: '#e2e4e9' }} />
                     <Bar
                       dataKey="cv_readm_pct"
                       name="Reint. CV"
-                      fill="#0B2545"
-                      radius={[3, 3, 0, 0]}
+                      fill="#7084ff"
+                      radius={[4, 4, 0, 0]}
                     />
                     <Bar
                       dataKey="reinfarct_pct"
                       name="Reinfarto"
-                      fill="#B91C1C"
-                      radius={[3, 3, 0, 0]}
+                      fill="#fb7185"
+                      radius={[4, 4, 0, 0]}
                     />
                     <Bar
                       dataKey="hf_pct"
                       name="Insuf. Cardíaca"
-                      fill="#B45309"
-                      radius={[3, 3, 0, 0]}
+                      fill="#fbbf24"
+                      radius={[4, 4, 0, 0]}
                     />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
 
               <div className="overflow-x-auto">
-                <table className="w-full border-collapse text-left text-[11.5px]">
+                <table className="w-full border-collapse text-left text-[12.5px]">
                   <thead>
-                    <tr className="border-b border-slate-200 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                    <tr className="border-b border-white/10 font-mono text-[11px] uppercase tracking-wider text-[#c4c7ce]">
                       <th className="py-1.5 pr-2">Estrato</th>
                       <th className="py-1.5 px-1.5 text-right">% Coorte</th>
                       <th className="py-1.5 px-1.5 text-right">Reint. CV</th>
@@ -548,30 +553,30 @@ export function EvidenceTab({
                       <th className="py-1.5 pl-1.5 text-right">Custo Total</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 font-mono tabular-nums">
+                  <tbody className="divide-y divide-[#2c2c2c] font-mono tabular-nums">
                     {care_cascade.post_stent_pillars.map((row) => (
-                      <tr key={row.group} className="hover:bg-slate-50">
-                        <td className="py-1.5 pr-2 font-sans font-semibold text-slate-900">
+                      <tr key={row.group} className="hover:bg-white/[0.04]">
+                        <td className="py-1.5 pr-2 font-sans font-semibold text-white">
                           {row.group}
                         </td>
-                        <td className="py-1.5 px-1.5 text-right text-slate-600">
+                        <td className="py-1.5 px-1.5 text-right text-[#d1d3d4]">
                           {formatPercent(row.pct_cohort)}
                         </td>
-                        <td className="py-1.5 px-1.5 text-right font-semibold text-[#0B2545]">
+                        <td className="py-1.5 px-1.5 text-right font-semibold text-[#8ea0ff]">
                           {formatPercent(row.cv_readm_pct)}
                         </td>
                         <td
                           className={cn(
                             'py-1.5 px-1.5 text-right',
                             row.death_pct === null
-                              ? 'text-[10px] text-slate-400'
-                              : 'text-slate-700'
+                              ? 'text-[11px] text-[#9ca0a8]'
+                              : 'text-[#d1d3d4]'
                           )}
                         >
                           {formatPercent(row.death_pct)}
                         </td>
                         <td
-                          className="py-1.5 pl-1.5 text-right text-slate-800"
+                          className="py-1.5 pl-1.5 text-right text-white"
                           title={`Custo médio: ${formatBrl(row.mean_cost_brl)}`}
                         >
                           {formatBrlMillions(row.total_cost_m, 2)}
@@ -581,7 +586,7 @@ export function EvidenceTab({
                   </tbody>
                 </table>
               </div>
-              <p className="text-[10.5px] text-slate-500">
+              <p className="text-[11.5px] text-[#c4c7ce]">
                 Nota: em &ldquo;3 pilares (Completo)&rdquo; (n=180), desfechos raros com &lt;10
                 eventos (reinfarto, IC, óbito) são suprimidos na fonte ({SUPPRESSED_LABEL}).
               </p>
@@ -593,30 +598,30 @@ export function EvidenceTab({
               {care_cascade.steps_all_iam.map((step, idx) => (
                 <div key={step.stage} className="space-y-1">
                   <div className="flex items-baseline justify-between gap-2 text-xs">
-                    <span className="font-semibold text-slate-900">
+                    <span className="font-semibold text-white">
                       {idx + 1}. {step.stage}
                     </span>
-                    <span className="font-mono font-bold tabular-nums text-[#0B2545]">
+                    <span className="font-mono font-bold tabular-nums text-[#7084ff]">
                       {formatInteger(step.n)}{' '}
-                      <span className="text-[11px] font-medium text-slate-500">
+                      <span className="text-[11px] font-medium text-[#c4c7ce]">
                         ({formatPercent(step.pct)})
                       </span>
                     </span>
                   </div>
-                  <div className="h-3 w-full overflow-hidden rounded-full bg-slate-100">
+                  <div className="h-3 w-full overflow-hidden rounded-full bg-[#2c2c2c]">
                     <div
                       className={cn(
                         'h-full rounded-full transition-all',
                         idx === 0
-                          ? 'bg-[#0B2545]'
+                          ? 'bg-[#7084ff]'
                           : idx === care_cascade.steps_all_iam.length - 1
-                            ? 'bg-[#0F766E]'
-                            : 'bg-[#1D4ED8]'
+                            ? 'bg-[#3dd6f5]'
+                            : 'bg-[#405bff]'
                       )}
                       style={{ width: `${Math.max(2, Math.min(100, step.pct))}%` }}
                     />
                   </div>
-                  <p className="text-[11px] text-slate-500">{step.detail}</p>
+                  <p className="text-[11px] text-[#c4c7ce]">{step.detail}</p>
                 </div>
               ))}
             </div>
@@ -630,15 +635,15 @@ export function EvidenceTab({
                     data={care_cascade.yearly_trend_post_stent}
                     margin={{ top: 10, right: 14, left: -4, bottom: 4 }}
                   >
-                    <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#2c2c2c" />
                     <XAxis
                       dataKey="year"
-                      tick={{ fill: '#334155', fontSize: 12, fontWeight: 600 }}
-                      axisLine={{ stroke: '#CBD5E1' }}
+                      tick={{ fill: '#d1d3d4', fontSize: 12, fontWeight: 600 }}
+                      axisLine={{ stroke: '#414042' }}
                     />
                     <YAxis
                       tickFormatter={(v: number) => `${v}%`}
-                      tick={{ fill: '#64748B', fontSize: 11 }}
+                      tick={{ fill: '#c4c7ce', fontSize: 12 }}
                       axisLine={false}
                       tickLine={false}
                       width={42}
@@ -649,18 +654,22 @@ export function EvidenceTab({
                         name,
                       ]}
                       contentStyle={{
-                        backgroundColor: '#FFFFFF',
-                        borderColor: '#CBD5E1',
-                        borderRadius: '8px',
+                        backgroundColor: '#141418',
+                        borderColor: '#414042',
+                        borderRadius: '14px',
+                        color: '#ffffff',
+                        boxShadow: '0 8px 30px rgba(0,0,0,0.7), 0 0 20px rgba(64,91,255,0.22)',
                         fontSize: '12px',
                       }}
+                      itemStyle={{ color: '#e4e4e7' }}
+                      labelStyle={{ color: '#ffffff', fontWeight: 600 }}
                     />
-                    <Legend wrapperStyle={{ fontSize: '11.5px' }} />
+                    <Legend wrapperStyle={{ fontSize: '12.5px', color: '#e2e4e9' }} />
                     <Line
                       type="monotone"
                       dataKey="zero_pillar_pct"
                       name="0-Pilar (%)"
-                      stroke="#B91C1C"
+                      stroke="#fb7185"
                       strokeWidth={2.5}
                       dot={{ r: 4 }}
                     />
@@ -668,7 +677,7 @@ export function EvidenceTab({
                       type="monotone"
                       dataKey="atorva_pct"
                       name="Atorvastatina"
-                      stroke="#0F766E"
+                      stroke="#3dd6f5"
                       strokeWidth={2.2}
                       dot={{ r: 3.5 }}
                     />
@@ -676,7 +685,7 @@ export function EvidenceTab({
                       type="monotone"
                       dataKey="clopi_pct"
                       name="Clopidogrel"
-                      stroke="#1D4ED8"
+                      stroke="#7084ff"
                       strokeWidth={2.2}
                       dot={{ r: 3.5 }}
                     />
@@ -684,7 +693,7 @@ export function EvidenceTab({
                       type="monotone"
                       dataKey="cardio_pct"
                       name="Cardiologista"
-                      stroke="#0B2545"
+                      stroke="#fbbf24"
                       strokeWidth={2}
                       strokeDasharray="4 3"
                       dot={{ r: 3 }}
@@ -692,7 +701,7 @@ export function EvidenceTab({
                   </LineChart>
                 </ResponsiveContainer>
               </div>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[11px] text-[#c4c7ce]">
                 Evolução anual de cobertura dos 3 pilares nos 90 dias pós-stent (coortes com
                 censura administrativa em {data.metadata.administrative_censoring}).
               </p>
@@ -704,9 +713,20 @@ export function EvidenceTab({
       {/* Row 2: Interactive Forest Plot */}
       <EditorialCard
         accent="cobalt"
-        kicker={`Inferência Causal & ${models_forest.length} Análises de Sensibilidade (aOR / aHR · IC 95% · NNT · E-value)`}
-        title="Forest Plot — Efetividade Real da Terapia CEAF, Auditoria de Colisor e Controle Negativo"
-        subtitle="Modelos Landmark, IPTW Overlap (ATO), Cox Tempo-Dependente (Dia 8+), Crônico Pré-2022, Comparador Ativo (2 vs 1), Stress-Test de Colisor e Falsificação Trauma S00–T98."
+        kicker={`Análise de Associação Ajustada & ${models_forest.length} Análises de Sensibilidade (aOR / aHR · IC 95% · NNT · E-value)`}
+        title="Forest Plot — Associação Ajustada da Terapia CEAF, Auditoria de Colisor e Controle Negativo"
+        subtitle="Modelos Landmark, IPTW Overlap (ATO), Cox Tempo-Dependente (Dia 8+), Crônico Pré-2022, Comparador Ativo (2 vs 1), Stress-Test de Colisor e Teste Negativo Trauma S00–T98."
+        action={
+          <div className="flex flex-wrap items-center gap-2 text-xs text-[#c4c7ce]">
+            <TermTooltip term="Landmark" />
+            <TermTooltip term="IPTW" />
+            <TermTooltip term="ATO" />
+            <TermTooltip term="aHR" />
+            <TermTooltip term="aOR" />
+            <TermTooltip term="NNT" />
+            <TermTooltip term="E-value" align="right" />
+          </div>
+        }
       >
         {/* Filter Pills */}
         <div className="mb-4 flex flex-wrap gap-1.5">
@@ -721,10 +741,10 @@ export function EvidenceTab({
                 type="button"
                 onClick={() => setForestCategory(cat)}
                 className={cn(
-                  'rounded-md border px-2.5 py-1 text-[11px] font-semibold transition-all',
+                  'rounded-[30px] border px-3 py-1 text-[11px] font-medium transition-all',
                   forestCategory === cat
-                    ? 'border-[#0B2545] bg-[#0B2545] text-white shadow-sm'
-                    : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                    ? 'border-[#7084ff] bg-[#405bff] text-white shadow-[0_0_14px_rgba(64,91,255,0.38)]'
+                    : 'border-white/10 bg-[#141418] text-[#d1d3d4] hover:border-[#7084ff]/45 hover:text-white'
                 )}
               >
                 {label}
@@ -736,23 +756,27 @@ export function EvidenceTab({
         <div className="overflow-x-auto">
           <div className="min-w-[920px]">
             {/* Forest Header Row */}
-            <div className="grid grid-cols-12 items-center gap-2 border-b border-slate-200 pb-2 text-[10.5px] font-bold uppercase tracking-wider text-slate-500">
+            <div className="grid grid-cols-12 items-center gap-2 border-b border-white/10 pb-2.5 font-mono text-[12.5px] uppercase tracking-wider text-[#c4c7ce]">
               <div className="col-span-4">Modelo / Exposição &amp; Desfecho</div>
               <div className="col-span-1 text-right">N</div>
               <div className="col-span-3 px-2 text-center">
-                <span>← Proteção CEAF</span>
-                <span className="mx-2 text-slate-300">|</span>
+                <span>← Menor risco (CEAF)</span>
+                <span className="mx-2 text-[#58595b]">|</span>
                 <span>1,0</span>
-                <span className="mx-2 text-slate-300">|</span>
-                <span>Maior Risco →</span>
+                <span className="mx-2 text-[#58595b]">|</span>
+                <span>Maior risco →</span>
               </div>
               <div className="col-span-2 text-right">Estimativa (IC 95%)</div>
-              <div className="col-span-1 text-right">NNT</div>
-              <div className="col-span-1 text-right">E-value</div>
+              <div className="col-span-1 text-right">
+                <TermTooltip term="NNT" />
+              </div>
+              <div className="col-span-1 text-right">
+                <TermTooltip term="E-value" align="right" />
+              </div>
             </div>
 
             {/* Primary & Sensitivity Rows */}
-            <div className="divide-y divide-slate-100">
+            <div className="divide-y divide-[#2c2c2c]">
               {mainForestModels.map((row) => (
                 <ForestRow key={row.id} row={row} logBounds={logBounds} />
               ))}
@@ -760,19 +784,19 @@ export function EvidenceTab({
 
             {/* Negative Control Dedicated Verification Block */}
             {negControlModels.length > 0 && (
-              <div className="mt-4 overflow-hidden rounded-xl border border-indigo-200/90 bg-indigo-50/40">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-indigo-200/70 bg-indigo-100/50 px-3.5 py-2">
-                  <div className="flex items-center gap-2 text-xs font-bold text-indigo-950">
-                    <ShieldQuestion className="h-4 w-4 text-indigo-700" />
+              <div className="mt-4 overflow-hidden rounded-2xl border border-[#7084ff]/35 bg-[#405bff]/10">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#7084ff]/25 bg-[#405bff]/15 px-3.5 py-2.5">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-white">
+                    <ShieldQuestion className="h-4 w-4 text-[#7084ff]" />
                     <span>
                       Teste de Falsificação — Controle Negativo (Trauma / Causas Externas CID S00–T98)
                     </span>
                   </div>
-                  <span className="rounded bg-white px-2 py-0.5 text-[10.5px] font-semibold text-indigo-800 ring-1 ring-indigo-200">
-                    Efeito nulo (IC 95% cruza 1,00) · Confirma ausência de viés de usuário saudável
+                  <span className="rounded-[30px] border border-[#7084ff]/40 bg-[#141418] px-3 py-0.5 text-[12.5px] font-medium text-[#b4c0ff]">
+                    Associação nula (IC 95% cruza 1,00) · Sugere ausência de viés de adesão saudável
                   </span>
                 </div>
-                <div className="divide-y divide-indigo-100/80 px-2">
+                <div className="divide-y divide-white/[0.08] px-2">
                   {negControlModels.map((row) => (
                     <ForestRow key={row.id} row={row} logBounds={logBounds} />
                   ))}
@@ -792,11 +816,11 @@ export function EvidenceTab({
         subtitle="Linha tracejada vertical em |SMD| = 0,10 indica o limiar padrão de equilíbrio entre grupos tratados e não tratados."
         action={
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-md border border-teal-200 bg-teal-50 px-2.5 py-1 font-mono text-[11px] font-bold text-[#0F766E]">
+            <span className="inline-flex items-center gap-1.5 rounded-[30px] border border-[#3dd6f5]/35 bg-[#3dd6f5]/15 px-3 py-1 font-mono text-[11px] font-semibold text-[#3dd6f5]">
               <CheckCircle2 className="h-3.5 w-3.5" />
               {balanceStats.balancedCount}/{balanceStats.total} covariáveis &lt; 0,10 após IPTW
             </span>
-            <span className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] font-semibold text-slate-700">
+            <span className="rounded-[30px] border border-white/10 bg-[#131316] px-3 py-1 font-mono text-[11px] font-medium text-[#d1d3d4]">
               SMD máx pós-IPTW: {formatDecimal(balanceStats.maxWeighted, 4)}
             </span>
           </div>
@@ -805,20 +829,20 @@ export function EvidenceTab({
         <div className="mb-3 flex flex-wrap items-center justify-between gap-3 text-xs">
           <div className="flex flex-wrap items-center gap-5">
             <div className="flex items-center gap-2">
-              <span className="inline-block h-3 w-3 rounded-full border-2 border-[#B91C1C] bg-white" />
-              <span className="font-medium text-slate-700">
+              <span className="inline-block h-3 w-3 rounded-full border-2 border-[#fb7185] bg-[#191919]" />
+              <span className="font-medium text-[#d1d3d4]">
                 Original (Não Ponderado · máx {formatDecimal(balanceStats.maxUnweighted, 3)})
               </span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="inline-block h-3 w-3 rounded-full bg-[#0F766E]" />
-              <span className="font-medium text-slate-700">
+              <span className="inline-block h-3 w-3 rounded-full bg-[#3dd6f5]" />
+              <span className="font-medium text-[#d1d3d4]">
                 Ponderado IPTW (máx {formatDecimal(balanceStats.maxWeighted, 4)})
               </span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="inline-block h-0.5 w-5 border-t-2 border-dashed border-[#0B2545]" />
-              <span className="font-medium text-slate-700">Limiar (SMD = 0,10)</span>
+              <span className="inline-block h-0.5 w-5 border-t-2 border-dashed border-[#7084ff]" />
+              <span className="font-medium text-[#e2e4e9]">Limiar (<TermTooltip term="SMD" /> = 0,10)</span>
             </div>
           </div>
 
@@ -826,7 +850,7 @@ export function EvidenceTab({
             <button
               type="button"
               onClick={() => setShowAllBalance((v) => !v)}
-              className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-50"
+              className="rounded-[30px] border border-white/15 bg-[#141418] px-3 py-1 text-[11px] font-medium text-[#d1d3d4] hover:border-[#7084ff]/45 hover:text-white"
             >
               {showAllBalance
                 ? 'Mostrar Top 15 covariáveis'
@@ -849,27 +873,27 @@ export function EvidenceTab({
               return (
                 <div
                   key={row.covariate}
-                  className="grid grid-cols-12 items-center gap-3 rounded-lg px-2 py-1 transition-colors hover:bg-slate-50"
+                  className="grid grid-cols-12 items-center gap-3 rounded-xl px-2.5 py-1 transition-colors hover:bg-white/[0.04]"
                 >
-                  <div className="col-span-4 truncate text-xs font-semibold text-slate-800">
+                  <div className="col-span-4 truncate text-xs font-medium text-white">
                     {row.covariate}
                   </div>
                   <div className="relative col-span-6 h-5">
                     {/* Balanced zone 0..0.10 */}
                     <div
-                      className="absolute bottom-0 top-0 rounded-l bg-teal-50/70"
+                      className="absolute bottom-0 top-0 rounded-l bg-[#3dd6f5]/10"
                       style={{ left: 0, width: `${thresholdPct}%` }}
                     />
                     {/* Baseline axis */}
-                    <div className="absolute left-0 right-0 top-1/2 h-px -translate-y-1/2 bg-slate-200" />
+                    <div className="absolute left-0 right-0 top-1/2 h-px -translate-y-1/2 bg-[#2c2c2c]" />
                     {/* Threshold dashed line at 0.10 */}
                     <div
-                      className="absolute bottom-0 top-0 border-l-2 border-dashed border-[#0B2545]/70"
+                      className="absolute bottom-0 top-0 border-l-2 border-dashed border-[#7084ff]/75"
                       style={{ left: `${thresholdPct}%` }}
                     />
                     {/* Connecting line */}
                     <div
-                      className="absolute top-1/2 h-[2px] -translate-y-1/2 bg-slate-400/70"
+                      className="absolute top-1/2 h-[2px] -translate-y-1/2 bg-[#58595b]"
                       style={{
                         left: `${leftConnect}%`,
                         width: `${widthConnect}%`,
@@ -878,20 +902,20 @@ export function EvidenceTab({
                     {/* Unweighted dot */}
                     <div
                       title={`Não ponderado |SMD| = ${formatDecimal(unw, 4)}`}
-                      className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#B91C1C] bg-white shadow-sm"
+                      className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#fb7185] bg-[#191919] shadow-sm"
                       style={{ left: `${unwPct}%` }}
                     />
                     {/* Weighted dot */}
                     <div
                       title={`IPTW ponderado |SMD| = ${formatDecimal(w, 4)}`}
-                      className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#0F766E] ring-2 ring-white shadow-sm"
+                      className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#3dd6f5] ring-2 ring-[#191919] shadow-[0_0_8px_rgba(61,214,245,0.6)]"
                       style={{ left: `${wPct}%` }}
                     />
                   </div>
                   <div className="col-span-2 flex justify-end gap-2 font-mono text-[11px] tabular-nums">
-                    <span className="text-[#B91C1C]">{formatDecimal(unw, 3)}</span>
-                    <span className="text-slate-300">→</span>
-                    <span className="font-bold text-[#0F766E]">{formatDecimal(w, 4)}</span>
+                    <span className="text-[#fb7185]">{formatDecimal(unw, 3)}</span>
+                    <span className="text-[#58595b]">→</span>
+                    <span className="font-bold text-[#3dd6f5]">{formatDecimal(w, 4)}</span>
                   </div>
                 </div>
               );
@@ -899,20 +923,20 @@ export function EvidenceTab({
 
             {/* Bottom X-axis ticks */}
             <div className="grid grid-cols-12 items-center gap-3 pt-1">
-              <div className="col-span-4 text-[10.5px] font-semibold uppercase tracking-wider text-slate-400">
+              <div className="col-span-4 font-mono text-[11.5px] uppercase tracking-wider text-[#c4c7ce]">
                 Covariável ({visibleBalance.length}/{sortedBalance.length})
               </div>
-              <div className="relative col-span-6 h-4 font-mono text-[10.5px] text-slate-500">
+              <div className="relative col-span-6 h-4 font-mono text-[11.5px] text-[#c4c7ce]">
                 <span className="absolute left-0">0,00</span>
                 <span
-                  className="absolute -translate-x-1/2 font-bold text-[#0B2545]"
+                  className="absolute -translate-x-1/2 font-bold text-[#7084ff]"
                   style={{ left: `${(0.1 / loveMaxX) * 100}%` }}
                 >
                   0,10
                 </span>
                 <span className="absolute right-0">{formatDecimal(loveMaxX, 2)}</span>
               </div>
-              <div className="col-span-2 text-right text-[10.5px] font-semibold uppercase tracking-wider text-slate-400">
+              <div className="col-span-2 text-right font-mono text-[11.5px] uppercase tracking-wider text-[#c4c7ce]">
                 Antes → IPTW
               </div>
             </div>
@@ -954,17 +978,17 @@ function ForestRow({
     !row.is_negative_control && !isRetentionOutcome && row.ci_low > 1.0;
 
   const pointColor = row.is_negative_control
-    ? '#4338CA'
+    ? '#9aa8ff'
     : isRetentionOutcome
-      ? '#1D4ED8'
+      ? '#7084ff'
       : isProtective
-        ? '#0F766E'
+        ? '#3dd6f5'
         : isHarmful
-          ? '#B91C1C'
-          : '#475569';
+          ? '#fb7185'
+          : '#a7a9ac';
 
   return (
-    <div className="grid grid-cols-12 items-center gap-2 py-2.5 text-xs transition-colors hover:bg-slate-50/90">
+    <div className="grid grid-cols-12 items-center gap-2 py-2.5 text-xs transition-colors hover:bg-white/[0.04]">
       <div className="col-span-4 pr-2">
         <div className="flex items-center gap-1.5">
           {isProtective && (
@@ -973,19 +997,19 @@ function ForestRow({
               style={{ color: pointColor }}
             />
           )}
-          <p className="font-semibold leading-snug text-slate-900">{row.label}</p>
+          <p className="font-semibold leading-snug text-white">{row.label}</p>
         </div>
-        <p className="mt-0.5 text-[11px] text-slate-500">
-          {row.exposure} · <span className="font-medium text-slate-600">{row.outcome}</span>
+        <p className="mt-0.5 text-[11px] text-[#c4c7ce]">
+          {row.exposure} · <span className="font-medium text-[#d1d3d4]">{row.outcome}</span>
           {isRetentionOutcome && (
-            <span className="ml-1.5 rounded bg-blue-50 px-1.5 py-0.5 text-[10px] font-semibold text-[#1D4ED8]">
+            <span className="ml-1.5 rounded-[30px] border border-[#7084ff]/35 bg-[#405bff]/15 px-2 py-0.5 text-[11px] font-medium text-[#9aa8ff]">
               aOR &gt; 1 = maior retenção
             </span>
           )}
         </p>
       </div>
 
-      <div className="col-span-1 text-right font-mono text-[11.5px] tabular-nums text-slate-600">
+      <div className="col-span-1 text-right font-mono text-[12.5px] tabular-nums text-[#d1d3d4]">
         {formatInteger(row.n)}
       </div>
 
@@ -994,7 +1018,7 @@ function ForestRow({
         <div className="relative h-full w-full">
           {/* Reference null line at 1.0 */}
           <div
-            className="absolute bottom-0 top-0 border-l-[1.5px] border-dashed border-slate-400"
+            className="absolute bottom-0 top-0 border-l-[1.5px] border-dashed border-[#58595b]"
             style={{ left: `${nullPct}%` }}
           />
           {/* CI whisker */}
@@ -1018,7 +1042,7 @@ function ForestRow({
           {/* Point estimate diamond */}
           <div
             title={`${row.metric} ${formatRatio(row.estimate)} (IC 95%: ${formatCI(row.ci_low, row.ci_high)})`}
-            className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rotate-45 border border-white shadow-sm"
+            className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rotate-45 border border-[#0e0e0e] shadow-sm"
             style={{ left: `${estPct}%`, backgroundColor: pointColor }}
           />
         </div>
@@ -1027,26 +1051,26 @@ function ForestRow({
       <div className="col-span-2 text-right font-mono tabular-nums">
         <p className="font-bold" style={{ color: pointColor }}>
           {row.metric} {formatRatio(row.estimate)}{' '}
-          <span className="font-normal text-slate-600">
+          <span className="font-normal text-[#c4c7ce]">
             ({formatCI(row.ci_low, row.ci_high)})
           </span>
         </p>
-        <p className="text-[10.5px] text-slate-500">{formatPValue(row.p_value)}</p>
+        <p className="text-[11.5px] text-[#c4c7ce]">{formatPValue(row.p_value)}</p>
       </div>
 
-      <div className="col-span-1 text-right font-mono text-[11.5px] font-semibold tabular-nums text-slate-800">
+      <div className="col-span-1 text-right font-mono text-[12.5px] font-semibold tabular-nums text-white">
         {row.nnt !== null ? formatDecimal(row.nnt, 1) : '—'}
         {row.rar_pp !== null && (
-          <p className="text-[10px] font-normal text-slate-500">
+          <p className="text-[11px] font-normal text-[#c4c7ce]">
             RAR {formatDecimal(row.rar_pp, 1)} pp
           </p>
         )}
       </div>
 
-      <div className="col-span-1 text-right font-mono text-[11.5px] tabular-nums text-slate-700">
+      <div className="col-span-1 text-right font-mono text-[12.5px] tabular-nums text-[#d1d3d4]">
         {row.e_value_point !== null ? formatDecimal(row.e_value_point, 2) : '—'}
         {row.e_value_ci !== null && (
-          <p className="text-[10px] text-slate-400">IC {formatDecimal(row.e_value_ci, 2)}</p>
+          <p className="text-[11px] text-[#c4c7ce]">IC {formatDecimal(row.e_value_ci, 2)}</p>
         )}
       </div>
     </div>

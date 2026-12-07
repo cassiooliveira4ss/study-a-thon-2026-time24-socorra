@@ -2,15 +2,33 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --color-signal-violet: #7084ff;
+  --gradient-signal-violet: linear-gradient(179deg, #405bff 1.06%, #7084ff 123.42%);
+  --color-voltage-blue: #405bff;
+  --color-midnight-ink: #0e0e0e;
+  --color-carbon: #191919;
+  --color-deep-panel: #131316;
+  --color-graphite: #414042;
+  --color-steel: #58595b;
+  --color-slate: #9ca0a8;
+  --color-fog: #c4c7ce;
+  --color-ash: #e2e4e9;
+  --color-paper: #ffffff;
+  --color-smoke: #2c2c2c;
+  --color-plasma-cyan: #3dd6f5;
+}
+
 @layer base {
   html {
+    color-scheme: dark;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     scroll-behavior: smooth;
   }
 
   body {
-    background-color: #f8fafc;
-    color: #0f172a;
+    background-color: #0e0e0e;
+    color: #ffffff;
     font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
 }
@@ -19,14 +37,107 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Editorial Range Slider */
+/* Architectural subtle cockpit grid */
+.cockpit-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 85% 65% at 50% 0%, #000 50%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 0%, #000 50%, transparent 100%);
+}
+
+/* Neon Control Room Card Surface */
+.cockpit-card {
+  background-color: #191919;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 28px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+  transition:
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+.cockpit-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(112, 132, 255, 0.42);
+  box-shadow:
+    0 10px 32px rgba(0, 0, 0, 0.55),
+    0 0 36px rgba(64, 91, 255, 0.18);
+}
+
+/* Motion System */
+@keyframes cockpitReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.994);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ambientOrb {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(28px, 18px, 0) scale(1.08);
+  }
+}
+
+@keyframes signalPulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 10px rgba(64, 91, 255, 0.9);
+  }
+  50% {
+    opacity: 0.55;
+    box-shadow: 0 0 18px rgba(112, 132, 255, 0.45);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-cockpit-reveal {
+    animation: cockpitReveal 0.44s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-ambient-orb {
+    animation: ambientOrb 10s ease-in-out infinite alternate;
+  }
+
+  .animate-signal-pulse {
+    animation: signalPulse 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .stagger-1 {
+    animation: cockpitReveal 0.44s cubic-bezier(0.16, 1, 0.3, 1) 40ms both;
+  }
+
+  .stagger-2 {
+    animation: cockpitReveal 0.44s cubic-bezier(0.16, 1, 0.3, 1) 90ms both;
+  }
+
+  .stagger-3 {
+    animation: cockpitReveal 0.44s cubic-bezier(0.16, 1, 0.3, 1) 140ms both;
+  }
+
+  .stagger-4 {
+    animation: cockpitReveal 0.44s cubic-bezier(0.16, 1, 0.3, 1) 190ms both;
+  }
+}
+
+/* Neon Range Slider */
 input[type='range'].editorial-slider {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
   height: 6px;
   border-radius: 9999px;
-  background: #e2e8f0;
+  background: #2c2c2c;
   outline: none;
   cursor: pointer;
 }
@@ -37,42 +148,62 @@ input[type='range'].editorial-slider::-webkit-slider-thumb {
   width: 18px;
   height: 18px;
   border-radius: 9999px;
-  background: #0b2545;
+  background: #405bff;
   border: 2.5px solid #ffffff;
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.35);
-  transition: transform 0.12s ease, background-color 0.12s ease;
+  box-shadow: 0 0 18px rgba(64, 91, 255, 0.75);
+  transition: transform 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
 }
 
 input[type='range'].editorial-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.12);
-  background: #1d4ed8;
+  transform: scale(1.14);
+  background: #7084ff;
+  box-shadow: 0 0 24px rgba(112, 132, 255, 0.95);
 }
 
 input[type='range'].editorial-slider::-moz-range-thumb {
   width: 18px;
   height: 18px;
   border-radius: 9999px;
-  background: #0b2545;
+  background: #405bff;
   border: 2.5px solid #ffffff;
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.35);
-  transition: transform 0.12s ease, background-color 0.12s ease;
+  box-shadow: 0 0 18px rgba(64, 91, 255, 0.75);
+  transition: transform 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
 }
 
-/* Subtle scrollbar */
+/* Recharts dark safety overrides */
+.recharts-cartesian-axis-tick-value {
+  fill: #c4c7ce !important;
+  font-size: 12px !important;
+}
+
+.recharts-legend-item-text {
+  color: #e2e4e9 !important;
+  font-size: 12.5px !important;
+}
+
+.recharts-default-tooltip {
+  background-color: #141418 !important;
+  border-color: #414042 !important;
+  border-radius: 16px !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(64, 91, 255, 0.22) !important;
+}
+
+/* Dark scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #0e0e0e;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #2c2c2c;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #405bff;
 }

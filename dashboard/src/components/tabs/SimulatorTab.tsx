@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   Bar,
   BarChart,
@@ -12,29 +12,23 @@ import {
   YAxis,
 } from 'recharts';
 import {
+  AlertTriangle,
   BrainCircuit,
   Calculator,
   CheckSquare,
   ChevronDown,
   ChevronUp,
-  HeartPulse,
-  SlidersHorizontal,
-  Sparkles,
-  Wallet,
 } from 'lucide-react';
-import type { DashboardData, SimulatorRegionParam } from '../../types/dashboard';
+import type { DashboardData, FeatureImportanceRow } from '../../types/dashboard';
 import {
   cn,
-  formatBrl,
-  formatBrlFromReais,
   formatDecimal,
-  formatInteger,
   formatPercent,
   toPercentScale,
-  toProportion,
 } from '../../utils/formatters';
 import { EditorialCard } from '../ui/EditorialCard';
 import { StoryBanner } from '../ui/StoryBanner';
+import { TermTooltip } from '../ui/TermTooltip';
 
 interface SimulatorTabProps {
   data: DashboardData;
@@ -42,8 +36,6 @@ interface SimulatorTabProps {
   onToggleMode: () => void;
 }
 
-type CohortScopeMode = 'post_stent' | 'all_iam';
-type CausalPremiseMode = 'rwe' | 'conservative';
 type MlChartMode = 'geo' | 'calibration' | 'importance';
 type RegionChoice = 'Sudeste' | 'Sul' | 'Nordeste' | 'Centro-Oeste' | 'Norte';
 
@@ -219,131 +211,9 @@ export function SimulatorTab({
   presentationMode,
   onToggleMode,
 }: SimulatorTabProps) {
-  const { simulator_params: simParams, predictive_ml: ml } = data;
+  const { predictive_ml: ml } = data;
 
-  // --- LEFT PANEL STATE: SUS Counterfactual Simulator ---
-  const [selectedScope, setSelectedScope] = useState<string>(
-    () => simParams.regions[0]?.scope ?? 'Brasil'
-  );
-  const [cohortScope, setCohortScope] = useState<CohortScopeMode>('post_stent');
-  const [causalPremise, setCausalPremise] = useState<CausalPremiseMode>('rwe');
-  const [monthlyCeafCost, setMonthlyCeafCost] = useState<number>(
-    () => simParams.default_monthly_ceaf_cost_brl || 32
-  );
-
-  const activeRegion: SimulatorRegionParam = useMemo(() => {
-    return (
-      simParams.regions.find((r) => r.scope === selectedScope) ??
-      simParams.regions[0] ?? {
-        scope: 'Brasil',
-        annual_post_stent_survivors: 0,
-        annual_all_iam_survivors: 0,
-        current_dual_pct: 14.87,
-        current_zero_drug_pct: 69.94,
-        baseline_cv_readm_0drug: 17.66,
-        baseline_hf_0drug: 3.42,
-        baseline_death_0drug: 2.22,
-        mean_readm_cost_brl: 7530,
-      }
-    );
-  }, [simParams.regions, selectedScope]);
-
-  const currentDualPctClean = Number(activeRegion.current_dual_pct.toFixed(1));
-  const minTargetPct = Math.min(85, Math.ceil(currentDualPctClean));
-
-  const [targetDualPct, setTargetDualPct] = useState<number>(() =>
-    Math.min(85, Math.max(minTargetPct + 25, 65))
-  );
-
-  useEffect(() => {
-    setTargetDualPct((prev) => Math.max(minTargetPct, Math.min(85, prev)));
-  }, [minTargetPct]);
-
-  const simResults = useMemo(() => {
-    const survivors =
-      cohortScope === 'post_stent'
-        ? activeRegion.annual_post_stent_survivors
-        : activeRegion.annual_all_iam_survivors;
-
-    const currentProp = activeRegion.current_dual_pct / 100;
-    const targetProp = Math.max(currentProp, targetDualPct / 100);
-    const deltaProp = Math.max(0, targetProp - currentProp);
-    const newlyTreated = survivors * deltaProp;
-
-    const baseCv = toProportion(activeRegion.baseline_cv_readm_0drug);
-    const baseHf = toProportion(activeRegion.baseline_hf_0drug);
-    const baseDeath = toProportion(activeRegion.baseline_death_0drug);
-
-    const rrObserved = simParams.rr_observed_prequal_dual;
-    const rrConservative = simParams.rr_conservative_rct_dual;
-    const activeRrCv = causalPremise === 'rwe' ? rrObserved : rrConservative;
-
-    const obsReduction = Math.max(0.01, 1 - rrObserved);
-    const consReduction = Math.max(0.01, 1 - rrConservative);
-    const attenuation =
-      causalPremise === 'conservative'
-        ? Math.min(1, consReduction / obsReduction)
-        : 1;
-
-    const activeRrHf = 1 - Math.max(0, 1 - simParams.rr_hf_dual) * attenuation;
-    const activeRrDeath = 1 - Math.max(0, 1 - simParams.rr_death_dual) * attenuation;
-
-    const cvAvoided = newlyTreated * baseCv * Math.max(0, 1 - activeRrCv);
-    const hfAvoided = newlyTreated * baseHf * Math.max(0, 1 - activeRrHf);
-    const deathsAvoided = newlyTreated * baseDeath * Math.max(0, 1 - activeRrDeath);
-
-    const currentAnnualCv =
-      survivors * baseCv * ((1 - currentProp) + currentProp * activeRrCv);
-    const simulatedAnnualCv = Math.max(0, currentAnnualCv - cvAvoided);
-
-    const grossSavingsReais = cvAvoided * activeRegion.mean_readm_cost_brl;
-    const ceafCostReais =
-      newlyTreated * monthlyCeafCost * (simParams.treatment_months || 12);
-    const netSavingsReais = grossSavingsReais - ceafCostReais;
-    const roi = ceafCostReais > 0 ? grossSavingsReais / ceafCostReais : 0;
-
-    const currentCostM = (currentAnnualCv * activeRegion.mean_readm_cost_brl) / 1_000_000;
-    const simulatedCostM =
-      (simulatedAnnualCv * activeRegion.mean_readm_cost_brl) / 1_000_000;
-
-    return {
-      survivors,
-      newlyTreated,
-      activeRrCv,
-      activeRrHf,
-      activeRrDeath,
-      cvAvoided,
-      hfAvoided,
-      deathsAvoided,
-      currentAnnualCv,
-      simulatedAnnualCv,
-      grossSavingsReais,
-      ceafCostReais,
-      netSavingsReais,
-      roi,
-      comparisonChartData: [
-        {
-          scenario: 'Cenário Atual',
-          reinternacoes: Math.round(currentAnnualCv),
-          custoMi: Number(currentCostM.toFixed(2)),
-        },
-        {
-          scenario: `Meta ${targetDualPct}% CEAF`,
-          reinternacoes: Math.round(simulatedAnnualCv),
-          custoMi: Number(simulatedCostM.toFixed(2)),
-        },
-      ],
-    };
-  }, [
-    activeRegion,
-    cohortScope,
-    causalPremise,
-    targetDualPct,
-    monthlyCeafCost,
-    simParams,
-  ]);
-
-  // --- RIGHT PANEL STATE: Exact 22-Feature Clinical Discharge Risk Calculator ---
+  // --- LEFT PANEL STATE: Exact 22-Feature Clinical Discharge Risk Calculator ---
   const [patient, setPatient] = useState<ClinicalPatientState>(CLINICAL_PRESETS[1].state);
   const [showEquation, setShowEquation] = useState(false);
   const [mlChartMode, setMlChartMode] = useState<MlChartMode>('geo');
@@ -390,9 +260,9 @@ export function SimulatorTab({
   const tierDisplay = {
     low: {
       label: `Baixo Risco (≤ ${formatPercent(lowMaxPct, 1)})`,
-      badgeClass: 'bg-teal-50 text-[#0F766E] border-teal-200',
-      barClass: 'bg-[#0F766E]',
-      textClass: 'text-[#0F766E]',
+      badgeClass: 'bg-[#3dd6f5]/15 text-[#3dd6f5] border-[#3dd6f5]/35',
+      barClass: 'bg-[#3dd6f5]',
+      textClass: 'text-[#3dd6f5]',
       checklist: [
         'Garantir LME de Atorvastatina 40/80 mg + Clopidogrel 75 mg já preenchida na alta hospitalar.',
         'Agendar retorno ambulatorial em cardiologia ou APS matriciada em até 30 dias.',
@@ -401,9 +271,9 @@ export function SimulatorTab({
     },
     moderate: {
       label: `Risco Moderado (${formatPercent(lowMaxPct, 1)}–${formatPercent(modMaxPct, 1)})`,
-      badgeClass: 'bg-amber-50 text-[#B45309] border-amber-200',
-      barClass: 'bg-[#B45309]',
-      textClass: 'text-[#B45309]',
+      badgeClass: 'bg-amber-500/15 text-[#fbbf24] border-amber-400/35',
+      barClass: 'bg-[#fbbf24]',
+      textClass: 'text-[#fbbf24]',
       checklist: [
         'Alta assistida com dispensação ponte (14–30d) + processo CEAF protocolado antes da saída.',
         'Consulta cardiológica prioritária em ≤ 21 dias com reconciliação medicamentosa.',
@@ -412,9 +282,9 @@ export function SimulatorTab({
     },
     high: {
       label: `Alto Risco (> ${formatPercent(modMaxPct, 1)}) · Prioridade Máxima`,
-      badgeClass: 'bg-red-50 text-[#B91C1C] border-red-200',
-      barClass: 'bg-[#B91C1C]',
-      textClass: 'text-[#B91C1C]',
+      badgeClass: 'bg-rose-500/15 text-[#fb7185] border-rose-400/35',
+      barClass: 'bg-[#fb7185]',
+      textClass: 'text-[#fb7185]',
       checklist: [
         'Acionar navegação ativa pós-IAM (busca ativa telefônica em 7d + confirmação de retirada CEAF).',
         'Dispensação intra-hospitalar inicial de Atorvastatina + Clopidogrel para eliminar janela descoberta.',
@@ -442,380 +312,92 @@ export function SimulatorTab({
   return (
     <div className="space-y-6">
       <StoryBanner
-        actLabel="Fechamento · Solução Acionável para o SUS"
-        headline="Ampliar a dupla terapia pós-stent de 14,9% para 70% evita 139 a 160 reinternações/ano de forma custo-neutra já no Ano 1 — e a calculadora identifica quem tem maior risco na alta."
-        highlights={[
-          { label: 'Meta 70% (Conservador)', value: '139–160 reint./ano' },
-          { label: 'ROI no Ano 1', value: 'Custo-neutro a lucro' },
-          { label: 'Lift Top 10% Risco', value: '1,69× (28,2% risco)' },
-        ]}
+        actLabel={
+          presentationMode
+            ? 'Ato 6 · Priorização Clínica na Alta'
+            : 'Ato 6 · Estratificação de Risco na Alta'
+        }
+        headline={
+          presentationMode
+            ? 'A calculadora usa 22 dados da internação para estimar, já na alta hospitalar, quem tem maior chance de reinternação em 1 ano — ajudando a priorizar o acompanhamento.'
+            : 'Calculadora clínica calibrada com 22 preditores basais identifica na alta hospitalar os pacientes com maior risco de reinternação cardiovascular (91–365 dias) — sem vazamento temporal.'
+        }
+        highlights={
+          presentationMode
+            ? [
+                {
+                  label: 'Top 10% de Maior Risco',
+                  value: `${formatDecimal(ml.temporal_validation.top_decile_lift, 2)}× mais reinternações`,
+                },
+                {
+                  label: 'Validada no Brasil',
+                  value: '5 regiões · coorte 2024',
+                },
+                {
+                  label: 'Dados Usados na Alta',
+                  value: '22 características clínicas',
+                },
+              ]
+            : [
+                {
+                  label: 'AUROC Temporal',
+                  value: formatDecimal(ml.temporal_validation.logistic_auroc, 3),
+                },
+                {
+                  label: 'Lift Top 10% Risco',
+                  value: `${formatDecimal(ml.temporal_validation.top_decile_lift, 2)}× (${formatPercent(ml.temporal_validation.top_decile_event_capture_pct, 1)} eventos)`,
+                },
+                {
+                  label: 'Brier Score',
+                  value: formatDecimal(ml.temporal_validation.logistic_brier, 4),
+                },
+              ]
+        }
         presentationMode={presentationMode}
         onToggleMode={onToggleMode}
       />
 
     <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
-      {/* LEFT GRAND FINALE PANEL: SUS Counterfactual Simulator */}
-      <EditorialCard
-        accent="teal"
-        className="xl:col-span-6"
-        kicker="Política Pública Baseada em Evidência · Simulador Contrafactual"
-        title="Simulador de Impacto SUS — Expansão da Dupla Terapia CEAF"
-        subtitle="Estime eventos evitados, economia líquida e retorno sobre investimento (ROI) ao fechar a lacuna pós-alta."
-        action={
-          <span className="inline-flex items-center gap-1 rounded-md border border-teal-200 bg-teal-50 px-2.5 py-1 font-mono text-[11px] font-bold text-[#0F766E]">
-            <SlidersHorizontal className="h-3.5 w-3.5" />
-            Tempo real
-          </span>
-        }
-      >
-        {/* Controls Block */}
-        <div className="space-y-4 rounded-xl border border-slate-200/90 bg-slate-50/75 p-4">
-          {/* Row 1: Region + Cohort Scope */}
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div>
-              <label
-                htmlFor="sim-region"
-                className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-slate-600"
-              >
-                Território / Macrorregião
-              </label>
-              <select
-                id="sim-region"
-                value={selectedScope}
-                onChange={(e) => setSelectedScope(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-900 focus:border-[#0B2545] focus:outline-none"
-              >
-                {simParams.regions.map((r) => (
-                  <option key={r.scope} value={r.scope}>
-                    {r.scope} (Atual: {formatPercent(r.current_dual_pct)})
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <span className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-slate-600">
-                Coorte-Alvo Anual
-              </span>
-              <div className="grid grid-cols-2 rounded-lg border border-slate-300 bg-white p-0.5 text-xs">
-                <button
-                  type="button"
-                  onClick={() => setCohortScope('post_stent')}
-                  className={cn(
-                    'rounded-md py-1.5 font-semibold transition-all',
-                    cohortScope === 'post_stent'
-                      ? 'bg-[#0B2545] text-white'
-                      : 'text-slate-600 hover:text-slate-900'
-                  )}
-                >
-                  Pós-Stent IA
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setCohortScope('all_iam')}
-                  className={cn(
-                    'rounded-md py-1.5 font-semibold transition-all',
-                    cohortScope === 'all_iam'
-                      ? 'bg-[#0B2545] text-white'
-                      : 'text-slate-600 hover:text-slate-900'
-                  )}
-                >
-                  Todos IAM
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {/* Row 2: Causal Premise Toggle */}
-          <div>
-            <span className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-slate-600">
-              Premissa Causal de Efetividade (Análise de Sensibilidade)
-            </span>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              <button
-                type="button"
-                onClick={() => setCausalPremise('rwe')}
-                className={cn(
-                  'rounded-lg border px-3 py-2 text-left text-xs transition-all',
-                  causalPremise === 'rwe'
-                    ? 'border-[#0F766E] bg-teal-50/90 text-[#0F766E] ring-1 ring-[#0F766E]/25'
-                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
-                )}
-              >
-                <p className="font-bold">RWE Pré-Qualificado Observado</p>
-                <p className="mt-0.5 font-mono text-[11px] opacity-90">
-                  RR Reint. CV = {formatDecimal(simParams.rr_observed_prequal_dual, 3)}
-                </p>
-              </button>
-              <button
-                type="button"
-                onClick={() => setCausalPremise('conservative')}
-                className={cn(
-                  'rounded-lg border px-3 py-2 text-left text-xs transition-all',
-                  causalPremise === 'conservative'
-                    ? 'border-[#1D4ED8] bg-blue-50/90 text-[#1D4ED8] ring-1 ring-[#1D4ED8]/25'
-                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
-                )}
-              >
-                <p className="font-bold">Conservador Ancorado em ECR</p>
-                <p className="mt-0.5 font-mono text-[11px] opacity-90">
-                  RR Reint. CV = {formatDecimal(simParams.rr_conservative_rct_dual, 2)}
-                </p>
-              </button>
-            </div>
-          </div>
-
-          {/* Slider 1: Target Dual CEAF Coverage */}
-          <div className="space-y-1.5 pt-1">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <label
-                htmlFor="sim-target-cov"
-                className="text-xs font-bold text-slate-800"
-              >
-                Meta de Cobertura de Dupla Terapia CEAF
-              </label>
-              <div className="flex items-center gap-2 font-mono text-xs">
-                <span className="text-slate-500">
-                  Atual: {formatPercent(activeRegion.current_dual_pct)}
-                </span>
-                <span className="rounded bg-[#0B2545] px-2 py-0.5 font-bold text-white tabular-nums">
-                  Meta: {targetDualPct}%
-                </span>
-              </div>
-            </div>
-            <input
-              id="sim-target-cov"
-              type="range"
-              className="editorial-slider"
-              min={minTargetPct}
-              max={85}
-              step={1}
-              value={targetDualPct}
-              onChange={(e) => setTargetDualPct(Number(e.target.value))}
-            />
-            <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11px]">
-              <span className="font-mono text-slate-500">
-                +{formatInteger(simResults.newlyTreated)} novos pacientes/ano tratados (de{' '}
-                {formatInteger(simResults.survivors)} elegíveis)
-              </span>
-              <div className="flex gap-1">
-                {[50, 70, 85]
-                  .filter((preset) => preset >= minTargetPct)
-                  .map((preset) => (
-                    <button
-                      key={preset}
-                      type="button"
-                      onClick={() => setTargetDualPct(preset)}
-                      className={cn(
-                        'rounded border px-1.5 py-0.5 font-mono text-[10.5px] font-semibold transition-colors',
-                        targetDualPct === preset
-                          ? 'border-[#0B2545] bg-[#0B2545] text-white'
-                          : 'border-slate-300 bg-white text-slate-600 hover:bg-slate-100'
-                      )}
-                    >
-                      {preset}%
-                    </button>
-                  ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Slider 2: Monthly CEAF Drug Cost */}
-          <div className="space-y-1.5 border-t border-slate-200/70 pt-3">
-            <div className="flex items-baseline justify-between gap-2">
-              <label
-                htmlFor="sim-ceaf-cost"
-                className="text-xs font-bold text-slate-800"
-              >
-                Custo Mensal Dupla CEAF (Atorvastatina + Clopidogrel)
-              </label>
-              <span className="font-mono text-xs font-bold tabular-nums text-[#0B2545]">
-                {formatBrl(monthlyCeafCost)}/mês{' '}
-                <span className="font-normal text-slate-500">
-                  ({formatBrl(monthlyCeafCost * (simParams.treatment_months || 12))}/
-                  {simParams.treatment_months || 12}m)
-                </span>
-              </span>
-            </div>
-            <input
-              id="sim-ceaf-cost"
-              type="range"
-              className="editorial-slider"
-              min={10}
-              max={150}
-              step={1}
-              value={monthlyCeafCost}
-              onChange={(e) => setMonthlyCeafCost(Number(e.target.value))}
-            />
-          </div>
-        </div>
-
-        {/* Clinical Impact Hero Row */}
-        <div className="mt-5 grid grid-cols-3 gap-3">
-          <ImpactTile
-            label="Reinternações CV Evitadas/ano"
-            value={formatInteger(simResults.cvAvoided)}
-            tone="teal"
-            icon={<HeartPulse className="h-3.5 w-3.5" />}
-          />
-          <ImpactTile
-            label="Casos de IC Evitados/ano"
-            value={formatInteger(simResults.hfAvoided)}
-            tone="cobalt"
-          />
-          <ImpactTile
-            label="Óbitos Hosp. Evitados/ano"
-            value={formatInteger(simResults.deathsAvoided)}
-            tone="navy"
-          />
-        </div>
-
-        {/* Economic & ROI Hero Row */}
-        <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <div className="rounded-lg border border-slate-200 bg-white p-3">
-            <p className="text-[10.5px] font-semibold uppercase tracking-wider text-slate-500">
-              Economia Bruta SUS
-            </p>
-            <p className="mt-1 font-mono text-base font-bold tabular-nums text-[#0F766E]">
-              {formatBrlFromReais(simResults.grossSavingsReais)}
-            </p>
-          </div>
-          <div className="rounded-lg border border-slate-200 bg-white p-3">
-            <p className="text-[10.5px] font-semibold uppercase tracking-wider text-slate-500">
-              Custo Adic. CEAF
-            </p>
-            <p className="mt-1 font-mono text-base font-bold tabular-nums text-slate-800">
-              {formatBrlFromReais(simResults.ceafCostReais)}
-            </p>
-          </div>
-          <div
-            className={cn(
-              'rounded-lg border p-3',
-              simResults.netSavingsReais >= 0
-                ? 'border-teal-200 bg-teal-50/60'
-                : 'border-amber-200 bg-amber-50/60'
-            )}
-          >
-            <p className="text-[10.5px] font-semibold uppercase tracking-wider text-slate-600">
-              Economia Líquida
-            </p>
-            <p
-              className={cn(
-                'mt-1 font-mono text-base font-bold tabular-nums',
-                simResults.netSavingsReais >= 0 ? 'text-[#0F766E]' : 'text-[#B45309]'
-              )}
-            >
-              {simResults.netSavingsReais >= 0 ? '+' : ''}
-              {formatBrlFromReais(simResults.netSavingsReais)}
-            </p>
-          </div>
-          <div className="rounded-lg border border-[#0B2545] bg-[#0B2545] p-3 text-white">
-            <div className="flex items-center justify-between">
-              <p className="text-[10.5px] font-semibold uppercase tracking-wider text-slate-300">
-                ROI SUS
-              </p>
-              <Wallet className="h-3.5 w-3.5 text-teal-300" />
-            </div>
-            <p className="mt-1 font-mono text-base font-bold tabular-nums text-teal-300">
-              R$ {formatDecimal(simResults.roi, 2)}
-            </p>
-            <p className="text-[10px] text-slate-300">por R$ 1,00 em CEAF</p>
-          </div>
-        </div>
-
-        {/* Before vs After Bar Chart */}
-        <div className="mt-5">
-          <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.08em] text-slate-500">
-            Cenário Atual vs Cenário Simulado — Reinternações CV Anuais &amp; Gasto Hospitalar (R$ mi)
-          </p>
-          <div className="h-[225px]">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart
-                data={simResults.comparisonChartData}
-                margin={{ top: 8, right: 16, left: 0, bottom: 4 }}
-                barGap={10}
-              >
-                <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                <XAxis
-                  dataKey="scenario"
-                  tick={{ fill: '#0F172A', fontSize: 12, fontWeight: 600 }}
-                  axisLine={{ stroke: '#CBD5E1' }}
-                  tickLine={false}
-                />
-                <YAxis
-                  yAxisId="left"
-                  tick={{ fill: '#64748B', fontSize: 11 }}
-                  axisLine={false}
-                  tickLine={false}
-                />
-                <YAxis
-                  yAxisId="right"
-                  orientation="right"
-                  tickFormatter={(v: number) => `R$ ${v}m`}
-                  tick={{ fill: '#0F766E', fontSize: 11 }}
-                  axisLine={false}
-                  tickLine={false}
-                />
-                <Tooltip
-                  formatter={(val: unknown, name: string) => {
-                    if (typeof val !== 'number') return ['—', name];
-                    return name.includes('Custo')
-                      ? [`R$ ${formatDecimal(val, 2)} mi`, name]
-                      : [formatInteger(val), name];
-                  }}
-                  contentStyle={{
-                    backgroundColor: '#FFFFFF',
-                    borderColor: '#CBD5E1',
-                    borderRadius: '10px',
-                    fontSize: '12px',
-                  }}
-                />
-                <Legend wrapperStyle={{ fontSize: '11.5px' }} />
-                <Bar
-                  yAxisId="left"
-                  dataKey="reinternacoes"
-                  name="Reinternações CV / ano"
-                  fill="#0B2545"
-                  radius={[4, 4, 0, 0]}
-                  maxBarSize={48}
-                />
-                <Bar
-                  yAxisId="right"
-                  dataKey="custoMi"
-                  name="Custo Hospitalar (R$ mi)"
-                  fill="#0F766E"
-                  radius={[4, 4, 0, 0]}
-                  maxBarSize={48}
-                />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-          <p className="mt-1.5 text-[11px] text-slate-500">
-            Custo médio por reinternação usado: {formatBrl(activeRegion.mean_readm_cost_brl)} ·
-            RR aplicados: CV {formatDecimal(simResults.activeRrCv, 3)}, IC{' '}
-            {formatDecimal(simResults.activeRrHf, 3)}, Óbito{' '}
-            {formatDecimal(simResults.activeRrDeath, 3)}.
-          </p>
-        </div>
-      </EditorialCard>
-
-      {/* RIGHT GRAND FINALE PANEL: Exact 22-Feature Clinical Discharge Risk Calculator + ML Validation */}
+      {/* LEFT PANEL: Exact 22-Feature Clinical Discharge Risk Calculator */}
       <EditorialCard
         accent="cobalt"
-        className="xl:col-span-6"
-        kicker="Inteligência Artificial Validada Temporal & Geograficamente · 22 Preditores Basais"
-        title="Calculadora Clínica de Risco na Alta (Reinternação CV 91–365d)"
-        subtitle="Escore logístico calibrado com os 22 coeficientes reais em escala bruta — sem vazamento temporal."
+        className="xl:col-span-7"
+        kicker={
+          presentationMode
+            ? 'Modelo Exploratório · 22 Dados da Alta'
+            : 'Escore Exploratório Validado Temporal & Geograficamente · 22 Preditores Basais'
+        }
+        title="Calculadora Exploratória de Risco na Alta (Reinternação CV 91–365d)"
+        subtitle={
+          presentationMode
+            ? 'Ferramenta exploratória para simular perfis na alta e ilustrar fatores associados ao risco em 1 ano.'
+            : 'Escore logístico exploratório calibrado com os 22 coeficientes reais em escala bruta — sem vazamento temporal.'
+        }
         action={
-          <span className="inline-flex items-center gap-1 rounded-md border border-blue-200 bg-blue-50 px-2.5 py-1 font-mono text-[11px] font-bold text-[#1D4ED8]">
+          <span className="inline-flex items-center gap-1.5 rounded-[30px] border border-[#7084ff]/35 bg-[#405bff]/15 px-3 py-1 font-mono text-[11px] font-semibold text-[#9aa8ff]">
             <Calculator className="h-3.5 w-3.5" />
-            22 variáveis βᵢ
+            {presentationMode ? '22 dados clínicos' : '22 variáveis βᵢ'}
           </span>
         }
       >
+        {/* Exploratory & Clinical Limitations Notice */}
+        <div className="mb-4 flex items-start gap-2.5 rounded-2xl border border-amber-400/35 bg-amber-500/10 p-3.5 text-xs text-[#e2e4e9]">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#fbbf24]" />
+          <div>
+            <p className="font-semibold text-[#fbbf24]">
+              Caráter Exploratório · Não substitui julgamento clínico individual
+            </p>
+            <p className="mt-0.5 text-[12px] leading-relaxed text-[#e2e4e9]">
+              Este escore tem finalidade exclusivamente acadêmica e exploratória, baseado em dados
+              administrativos do SUS (SIH/SIA). Não inclui exames laboratoriais, fração de ejeção,
+              ECG ou medicações da atenção básica — não devendo orientar decisões clínicas
+              individuais sem validação prospectiva.
+            </p>
+          </div>
+        </div>
         {/* Quick Clinical Presets for Live Demo */}
         <div className="mb-3 flex flex-wrap items-center gap-1.5">
-          <span className="text-[10.5px] font-bold uppercase tracking-wider text-slate-500">
+          <span className="font-mono text-[11.5px] uppercase tracking-wider text-[#c4c7ce]">
             Perfis clínicos:
           </span>
           {CLINICAL_PRESETS.map((preset) => (
@@ -823,7 +405,7 @@ export function SimulatorTab({
               key={preset.label}
               type="button"
               onClick={() => setPatient(preset.state)}
-              className="rounded-md border border-slate-200 bg-white px-2 py-1 text-[11px] font-semibold text-slate-700 transition-colors hover:border-[#0B2545] hover:text-[#0B2545]"
+              className="rounded-[30px] border border-white/15 bg-[#131316] px-3 py-1 text-[11px] font-medium text-[#d1d3d4] transition-colors hover:border-[#7084ff] hover:text-white"
             >
               {preset.label}
             </button>
@@ -831,18 +413,18 @@ export function SimulatorTab({
         </div>
 
         {/* Exact 22-Feature Clinical Inputs Form */}
-        <div className="space-y-3.5 rounded-xl border border-slate-200/90 bg-slate-50/75 p-4">
+        <div className="space-y-3.5 rounded-3xl border border-white/10 bg-[#131316] p-4">
           {/* Demography & Region */}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
               <div className="mb-1 flex items-baseline justify-between">
                 <label
                   htmlFor="calc-age"
-                  className="text-[11.5px] font-bold text-slate-700"
+                  className="text-[12.5px] font-semibold text-[#d1d3d4]"
                 >
                   Idade no 1º IAM
                 </label>
-                <span className="font-mono text-xs font-bold text-[#0B2545]">
+                <span className="font-mono text-xs font-bold text-[#7084ff]">
                   {patient.idade} anos
                 </span>
               </div>
@@ -863,7 +445,7 @@ export function SimulatorTab({
             <div>
               <label
                 htmlFor="calc-region"
-                className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-slate-600"
+                className="mb-1 block font-mono text-[11.5px] uppercase tracking-wider text-[#c4c7ce]"
               >
                 Região (Ref: Sudeste)
               </label>
@@ -876,7 +458,7 @@ export function SimulatorTab({
                     regiao: e.target.value as RegionChoice,
                   }))
                 }
-                className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-900 focus:border-[#0B2545] focus:outline-none"
+                className="w-full rounded-xl border border-white/15 bg-[#191919] px-2.5 py-1.5 text-xs font-medium text-white focus:border-[#7084ff] focus:outline-none"
               >
                 {REGIONS_LIST.map((reg) => (
                   <option key={reg} value={reg}>
@@ -889,13 +471,15 @@ export function SimulatorTab({
           </div>
 
           <div className="grid grid-cols-2 gap-2">
-            <div className="grid grid-cols-2 rounded-lg border border-slate-300 bg-white p-0.5 text-[11.5px]">
+            <div className="grid grid-cols-2 rounded-[30px] border border-white/10 bg-[#0e0e0e] p-1 text-[12.5px]">
               <button
                 type="button"
                 onClick={() => setPatient((p) => ({ ...p, is_female: false }))}
                 className={cn(
-                  'rounded-md py-1.5 font-semibold',
-                  !patient.is_female ? 'bg-[#0B2545] text-white' : 'text-slate-600'
+                  'rounded-[30px] py-1.5 font-medium transition-all',
+                  !patient.is_female
+                    ? 'bg-[#405bff] text-white shadow-[0_0_12px_rgba(64,91,255,0.4)]'
+                    : 'text-[#c4c7ce] hover:text-white'
                 )}
               >
                 Masculino
@@ -904,8 +488,10 @@ export function SimulatorTab({
                 type="button"
                 onClick={() => setPatient((p) => ({ ...p, is_female: true }))}
                 className={cn(
-                  'rounded-md py-1.5 font-semibold',
-                  patient.is_female ? 'bg-[#B91C1C] text-white' : 'text-slate-600'
+                  'rounded-[30px] py-1.5 font-medium transition-all',
+                  patient.is_female
+                    ? 'bg-rose-500/80 text-white shadow-[0_0_12px_rgba(244,63,94,0.4)]'
+                    : 'text-[#c4c7ce] hover:text-white'
                 )}
               >
                 Feminino
@@ -921,7 +507,7 @@ export function SimulatorTab({
 
           {/* Index Hospitalization & Procedures */}
           <div>
-            <p className="mb-1.5 text-[10.5px] font-bold uppercase tracking-wider text-slate-500">
+            <p className="mb-1.5 font-mono text-[11px] uppercase tracking-wider text-[#c4c7ce]">
               Internação Índice &amp; Intervenção Aguda
             </p>
             <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
@@ -967,7 +553,7 @@ export function SimulatorTab({
 
           {/* Strictly Pre-IAM Comorbidities & Prior History */}
           <div>
-            <p className="mb-1.5 text-[10.5px] font-bold uppercase tracking-wider text-slate-500">
+            <p className="mb-1.5 font-mono text-[11px] uppercase tracking-wider text-[#c4c7ce]">
               Comorbidades &amp; Histórico Estritamente Pré-IAM
             </p>
             <div className="grid grid-cols-3 gap-1.5">
@@ -1021,16 +607,16 @@ export function SimulatorTab({
         </div>
 
         {/* Dynamic Risk Output & Actionable Discharge Checklist */}
-        <div className="mt-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+        <div className="mt-4 rounded-3xl border border-white/10 bg-[#131316] p-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+              <p className="font-mono text-[11.5px] uppercase tracking-wider text-[#c4c7ce]">
                 Probabilidade Estimada de Evento CV (Dias 91–365)
               </p>
               <div className="mt-1 flex flex-wrap items-baseline gap-2.5">
                 <span
                   className={cn(
-                    'font-mono text-3xl font-extrabold tracking-tight tabular-nums',
+                    'font-mono text-3xl font-bold tracking-tight tabular-nums',
                     tierDisplay.textClass
                   )}
                 >
@@ -1038,7 +624,7 @@ export function SimulatorTab({
                 </span>
                 <span
                   className={cn(
-                    'inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-bold',
+                    'inline-flex items-center rounded-[30px] border px-3 py-0.5 text-[11px] font-semibold',
                     tierDisplay.badgeClass
                   )}
                 >
@@ -1047,32 +633,34 @@ export function SimulatorTab({
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={() => setShowEquation((v) => !v)}
-              className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-semibold text-slate-600 hover:bg-slate-100"
-            >
-              Equação βᵢ ({equationTerms.length})
-              {showEquation ? (
-                <ChevronUp className="h-3.5 w-3.5" />
-              ) : (
-                <ChevronDown className="h-3.5 w-3.5" />
-              )}
-            </button>
+            {!presentationMode && (
+              <button
+                type="button"
+                onClick={() => setShowEquation((v) => !v)}
+                className="inline-flex items-center gap-1 rounded-[30px] border border-white/15 bg-[#191919] px-3 py-1 text-[11px] font-medium text-[#d1d3d4] hover:border-[#7084ff]/45 hover:text-white"
+              >
+                Equação βᵢ ({equationTerms.length})
+                {showEquation ? (
+                  <ChevronUp className="h-3.5 w-3.5" />
+                ) : (
+                  <ChevronDown className="h-3.5 w-3.5" />
+                )}
+              </button>
+            )}
           </div>
 
           {/* Visual risk gauge with threshold markers */}
-          <div className="relative mt-3 h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
+          <div className="relative mt-3 h-2.5 w-full overflow-hidden rounded-full bg-[#2c2c2c]">
             <div
               className={cn('h-full rounded-full transition-all duration-300', tierDisplay.barClass)}
               style={{ width: `${Math.min(100, Math.max(3, riskProbabilityPct * 2))}%` }}
             />
           </div>
 
-          {/* Collapsible Exact Logistic Equation Drawer */}
-          {showEquation && (
-            <div className="mt-3 rounded-lg border border-slate-200 bg-slate-50 p-3 font-mono text-[10.5px] text-slate-700">
-              <p className="mb-1.5 font-sans text-[11px] font-bold text-slate-800">
+          {/* Collapsible Exact Logistic Equation Drawer (Technical Mode only) */}
+          {!presentationMode && showEquation && (
+            <div className="mt-3 rounded-2xl border border-white/10 bg-[#0e0e0e] p-3 font-mono text-[11.5px] text-[#d1d3d4]">
+              <p className="mb-1.5 font-sans text-[11px] font-semibold text-white">
                 P = 1 / (1 + e<sup>−η</sup>) · η = {formatDecimal(linearPredictor, 5)}{' '}
                 (Intercepto = {formatDecimal(calcSpec.intercept, 5)})
               </p>
@@ -1081,10 +669,10 @@ export function SimulatorTab({
                   <div
                     key={t.key}
                     className={cn(
-                      'flex items-center justify-between rounded px-1.5 py-0.5',
+                      'flex items-center justify-between rounded-lg px-2 py-0.5',
                       t.x !== 0
-                        ? 'bg-white font-semibold text-slate-900 ring-1 ring-slate-200/70'
-                        : 'text-slate-400'
+                        ? 'border border-[#7084ff]/35 bg-[#405bff]/15 font-semibold text-white'
+                        : 'text-[#9ca0a8]'
                     )}
                   >
                     <span className="truncate pr-2" title={t.label}>
@@ -1101,267 +689,380 @@ export function SimulatorTab({
           )}
 
           {/* Actionable Clinical Checklist */}
-          <div className="mt-3.5 border-t border-slate-100 pt-3">
-            <p className="mb-1.5 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-600">
-              <CheckSquare className="h-3.5 w-3.5 text-[#0B2545]" />
+          <div className="mt-3.5 border-t border-white/[0.08] pt-3">
+            <p className="mb-1.5 flex items-center gap-1.5 font-mono text-[11.5px] uppercase tracking-wider text-[#7084ff]">
+              <CheckSquare className="h-3.5 w-3.5 text-[#7084ff]" />
               Checklist Acionável na Alta Hospitalar
             </p>
-            <ul className="space-y-1 text-xs leading-snug text-slate-700">
+            <ul className="space-y-1 text-xs leading-snug text-[#d1d3d4]">
               {tierDisplay.checklist.map((item) => (
                 <li key={item} className="flex items-start gap-2">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0B2545]" />
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#3dd6f5]" />
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
           </div>
         </div>
+      </EditorialCard>
 
-        {/* Mini ML Validation Panel (Temporal + Geographic + Calibration/Lift) */}
-        <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50/60 p-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-1.5">
-              <BrainCircuit className="h-4 w-4 text-[#0B2545]" />
-              <p className="text-xs font-bold text-slate-900">
-                Auditoria Preditiva (Validação Temporal &amp; Geográfica)
-              </p>
+      {/* RIGHT PANEL: Plain-Language Summary (Presentation Mode) or Full Validation (Technical Mode) */}
+      <EditorialCard
+        accent="teal"
+        className="xl:col-span-5"
+        kicker={
+          presentationMode
+            ? 'Como confiar nesta calculadora?'
+            : 'Validação Externa · Sem Vazamento Temporal'
+        }
+        title={
+          presentationMode
+            ? 'O que mais pesa no risco de reinternação'
+            : 'Auditoria Preditiva (Validação Temporal & Geográfica)'
+        }
+        subtitle={
+          presentationMode
+            ? 'Resumo prático de como o escore foi validado em pacientes reais do SUS e quais fatores clínicos mais influenciam o resultado.'
+            : 'Desempenho do modelo logístico de 22 variáveis na coorte de teste temporal e validação leave-one-region-out.'
+        }
+        action={
+          presentationMode ? (
+            <button
+              type="button"
+              onClick={onToggleMode}
+              className="inline-flex items-center gap-1.5 rounded-[30px] border border-[#3dd6f5]/35 bg-[#3dd6f5]/15 px-3 py-1 font-mono text-[11px] font-semibold text-[#3dd6f5] transition-colors hover:bg-[#3dd6f5]/25"
+            >
+              <BrainCircuit className="h-3.5 w-3.5" />
+              Validação técnica · P
+            </button>
+          ) : (
+            <span className="inline-flex items-center gap-1.5 rounded-[30px] border border-[#3dd6f5]/35 bg-[#3dd6f5]/15 px-3 py-1 font-mono text-[11px] font-semibold text-[#3dd6f5]">
+              <BrainCircuit className="h-3.5 w-3.5" />
+              LORO + Temporal
+            </span>
+          )
+        }
+      >
+        {presentationMode ? (
+          <div className="space-y-4">
+            <div className="space-y-2.5">
+              <div className="rounded-2xl border border-white/[0.08] bg-[#131316] p-3.5">
+                <p className="text-xs font-semibold text-[#3dd6f5]">
+                  Prioriza quem mais precisa
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-[#d1d3d4]">
+                  Nos 10% de pacientes classificados como maior risco, ocorrem{' '}
+                  <span className="font-semibold text-white">
+                    {formatDecimal(ml.temporal_validation.top_decile_lift, 2)}×
+                  </span>{' '}
+                  mais reinternações (
+                  {formatPercent(ml.temporal_validation.top_decile_event_capture_pct, 1)} de todos
+                  os retornos ao hospital).
+                </p>
+              </div>
+              <div className="rounded-2xl border border-white/[0.08] bg-[#131316] p-3.5">
+                <p className="text-xs font-semibold text-[#7084ff]">
+                  Testada em pacientes novos e nas 5 regiões
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-[#d1d3d4]">
+                  A ferramenta foi testada em internações mais recentes (
+                  {ml.temporal_validation.test_period}) e separadamente em cada região do Brasil
+                  para confirmar estabilidade.
+                </p>
+              </div>
+              <div className="rounded-2xl border border-white/[0.08] bg-[#131316] p-3.5">
+                <p className="text-xs font-semibold text-white">
+                  Usa apenas dados disponíveis na alta
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-[#d1d3d4]">
+                  Considera somente idade, histórico prévio e gravidade da internação atual — sem
+                  depender de informações futuras.
+                </p>
+              </div>
             </div>
-            <div className="inline-flex rounded-md border border-slate-200 bg-white p-0.5 text-[11px]">
-              {(
-                [
-                  { id: 'geo', label: 'AUROC Geográfico' },
-                  { id: 'calibration', label: 'Calibração & Lift' },
-                  { id: 'importance', label: 'Variáveis' },
-                ] as Array<{ id: MlChartMode; label: string }>
-              ).map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setMlChartMode(tab.id)}
-                  className={cn(
-                    'rounded px-2 py-0.5 font-semibold',
-                    mlChartMode === tab.id
-                      ? 'bg-[#0B2545] text-white'
-                      : 'text-slate-600 hover:text-slate-900'
-                  )}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
-          </div>
 
-          {/* 3 Compact Validation KPIs */}
-          <div className="mt-3 grid grid-cols-3 gap-2 text-center font-mono">
-            <div className="rounded-lg border border-slate-200 bg-white px-2 py-2">
-              <p className="font-sans text-[10px] font-semibold uppercase text-slate-500">
-                AUROC Temporal
+            <div className="rounded-3xl border border-white/10 bg-[#131316] p-3.5">
+              <p className="mb-2 text-xs font-semibold text-white">
+                Principais fatores que mais aumentam o risco
               </p>
-              <p className="mt-0.5 text-sm font-bold text-[#0B2545]">
-                {formatDecimal(ml.temporal_validation.logistic_auroc, 3)}
-              </p>
-              <p className="text-[10px] text-slate-400">
-                HGB: {formatDecimal(ml.temporal_validation.hgb_auroc, 3)}
-              </p>
-            </div>
-            <div className="rounded-lg border border-slate-200 bg-white px-2 py-2">
-              <p className="font-sans text-[10px] font-semibold uppercase text-slate-500">
-                Lift Top Decil
-              </p>
-              <p className="mt-0.5 text-sm font-bold text-[#0F766E]">
-                {formatDecimal(ml.temporal_validation.top_decile_lift, 2)}×
-              </p>
-              <p className="text-[10px] text-slate-400">
-                {formatPercent(ml.temporal_validation.top_decile_event_capture_pct, 1)} eventos
-              </p>
-            </div>
-            <div className="rounded-lg border border-slate-200 bg-white px-2 py-2">
-              <p className="font-sans text-[10px] font-semibold uppercase text-slate-500">
-                Brier Score
-              </p>
-              <p className="mt-0.5 text-sm font-bold text-slate-800">
-                {formatDecimal(ml.temporal_validation.logistic_brier, 4)}
-              </p>
-              <p className="text-[10px] text-slate-400">
-                {ml.temporal_validation.test_period}
-              </p>
-            </div>
-          </div>
-
-          {/* Mini Diagnostic Chart */}
-          <div className="mt-3 h-[175px]">
-            {mlChartMode === 'geo' && (
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart
-                  data={ml.geographic_validation}
-                  margin={{ top: 8, right: 10, left: -10, bottom: 2 }}
-                >
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                  <XAxis
-                    dataKey="held_out_region"
-                    tick={{ fill: '#334155', fontSize: 11, fontWeight: 600 }}
-                    axisLine={{ stroke: '#CBD5E1' }}
-                    tickLine={false}
-                  />
-                  <YAxis
-                    domain={[0.5, 0.68]}
-                    tickFormatter={(v: number) => formatDecimal(v, 2)}
-                    tick={{ fill: '#64748B', fontSize: 10.5 }}
-                    axisLine={false}
-                    tickLine={false}
-                  />
-                  <Tooltip
-                    formatter={(val: unknown) => [
-                      typeof val === 'number' ? formatDecimal(val, 4) : '—',
-                      'AUROC (Leave-One-Region-Out)',
-                    ]}
-                    contentStyle={{
-                      backgroundColor: '#FFFFFF',
-                      borderColor: '#CBD5E1',
-                      borderRadius: '8px',
-                      fontSize: '11.5px',
-                    }}
-                  />
-                  <Bar
-                    dataKey="auroc"
-                    name="AUROC LORO"
-                    fill="#1D4ED8"
-                    radius={[4, 4, 0, 0]}
-                    maxBarSize={36}
-                  />
-                </BarChart>
-              </ResponsiveContainer>
-            )}
-
-            {mlChartMode === 'calibration' && (
-              <ResponsiveContainer width="100%" height="100%">
-                <ComposedChart
-                  data={calibrationData}
-                  margin={{ top: 8, right: 10, left: -12, bottom: 2 }}
-                >
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                  <XAxis
-                    dataKey="decile"
-                    tick={{ fill: '#334155', fontSize: 11, fontWeight: 600 }}
-                    axisLine={{ stroke: '#CBD5E1' }}
-                    tickLine={false}
-                  />
-                  <YAxis
-                    tickFormatter={(v: number) => `${v}%`}
-                    tick={{ fill: '#64748B', fontSize: 10.5 }}
-                    axisLine={false}
-                    tickLine={false}
-                  />
-                  <Tooltip
-                    formatter={(val: unknown, name: string) => [
-                      typeof val === 'number' ? formatPercent(val, 2) : '—',
-                      name,
-                    ]}
-                    contentStyle={{
-                      backgroundColor: '#FFFFFF',
-                      borderColor: '#CBD5E1',
-                      borderRadius: '8px',
-                      fontSize: '11.5px',
-                    }}
-                  />
-                  <Legend wrapperStyle={{ fontSize: '11px' }} />
-                  <Bar
-                    dataKey="observado"
-                    name="Taxa Observada (%)"
-                    fill="#0B2545"
-                    radius={[3, 3, 0, 0]}
-                    maxBarSize={24}
-                  />
-                  <Line
-                    type="monotone"
-                    dataKey="previsto"
-                    name="Prob. Prevista (%)"
-                    stroke="#0F766E"
-                    strokeWidth={2.3}
-                    dot={{ r: 3 }}
-                  />
-                </ComposedChart>
-              </ResponsiveContainer>
-            )}
-
-            {mlChartMode === 'importance' && (
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart
+              <div className="h-[270px]">
+                <FeatureImportanceChart
                   data={topFeatures}
-                  layout="vertical"
-                  margin={{ top: 4, right: 16, left: 6, bottom: 2 }}
-                >
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" horizontal={false} />
-                  <XAxis
-                    type="number"
-                    tick={{ fill: '#64748B', fontSize: 10.5 }}
-                    axisLine={{ stroke: '#CBD5E1' }}
-                  />
-                  <YAxis
-                    type="category"
-                    dataKey="label"
-                    width={145}
-                    tick={{ fill: '#334155', fontSize: 10, fontWeight: 600 }}
-                    axisLine={false}
-                    tickLine={false}
-                  />
-                  <Tooltip
-                    formatter={(val: unknown) => [
-                      typeof val === 'number' ? formatDecimal(val, 3) : '—',
-                      'Importância (Permutação)',
-                    ]}
-                    contentStyle={{
-                      backgroundColor: '#FFFFFF',
-                      borderColor: '#CBD5E1',
-                      borderRadius: '8px',
-                      fontSize: '11.5px',
-                    }}
-                  />
-                  <Bar
-                    dataKey="importance"
-                    name="Importância"
-                    fill="#0F766E"
-                    radius={[0, 4, 4, 0]}
-                    maxBarSize={16}
-                  />
-                </BarChart>
-              </ResponsiveContainer>
-            )}
+                  tooltipLabel="Peso relativo no escore"
+                />
+              </div>
+              <p className="mt-2 text-[11px] leading-relaxed text-[#c4c7ce]">
+                Quanto maior a barra, maior o impacto daquele fator clínico na estimativa de risco.
+              </p>
+            </div>
           </div>
-        </div>
+        ) : (
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="inline-flex rounded-[30px] border border-white/10 bg-[#0e0e0e] p-1 text-[11px]">
+                {(
+                  [
+                    { id: 'geo', label: 'AUROC Geográfico' },
+                    { id: 'calibration', label: 'Calibração & Lift' },
+                    { id: 'importance', label: 'Variáveis' },
+                  ] as Array<{ id: MlChartMode; label: string }>
+                ).map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setMlChartMode(tab.id)}
+                    className={cn(
+                      'rounded-[30px] px-2.5 py-0.5 font-medium transition-all',
+                      mlChartMode === tab.id
+                        ? 'bg-[#405bff] text-white'
+                        : 'text-[#c4c7ce] hover:text-white'
+                    )}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* 3 Compact Validation KPIs with plain-Portuguese explanation */}
+            <div className="grid grid-cols-3 gap-2 text-center font-mono">
+              <div className="flex h-full flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#131316] px-2.5 py-2.5">
+                <p className="font-sans text-[11px] font-medium uppercase text-[#c4c7ce]">
+                  <TermTooltip term="AUROC" /> Temporal
+                </p>
+                <p className="mt-0.5 text-sm font-bold text-[#8ea0ff]">
+                  {formatDecimal(ml.temporal_validation.logistic_auroc, 3)}
+                </p>
+                <p className="text-[11px] text-[#c4c7ce]">
+                  HGB: {formatDecimal(ml.temporal_validation.hgb_auroc, 3)}
+                </p>
+                <p className="mt-1 font-sans text-[11.5px] leading-tight text-[#b4b8c2]">
+                  Separação de risco (0,50 = acaso)
+                </p>
+              </div>
+              <div className="flex h-full flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#131316] px-2.5 py-2.5">
+                <p className="font-sans text-[11px] font-medium uppercase text-[#c4c7ce]">
+                  Lift Top Decil
+                </p>
+                <p className="mt-0.5 text-sm font-bold text-[#3dd6f5]">
+                  {formatDecimal(ml.temporal_validation.top_decile_lift, 2)}×
+                </p>
+                <p className="text-[11px] text-[#c4c7ce]">
+                  {formatPercent(ml.temporal_validation.top_decile_event_capture_pct, 1)} eventos
+                </p>
+                <p className="mt-1 font-sans text-[11.5px] leading-tight text-[#b4b8c2]">
+                  Concentração nos 10% de maior risco
+                </p>
+              </div>
+              <div className="flex h-full flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#131316] px-2.5 py-2.5">
+                <p className="font-sans text-[11px] font-medium uppercase text-[#c4c7ce]">
+                  <TermTooltip term="Brier Score" align="right" />
+                </p>
+                <p className="mt-0.5 text-sm font-bold text-white">
+                  {formatDecimal(ml.temporal_validation.logistic_brier, 4)}
+                </p>
+                <p className="text-[11px] text-[#c4c7ce]">
+                  {ml.temporal_validation.test_period}
+                </p>
+                <p className="mt-1 font-sans text-[11.5px] leading-tight text-[#b4b8c2]">
+                  Erro das probabilidades (menor = melhor)
+                </p>
+              </div>
+            </div>
+
+            {/* Diagnostic Chart */}
+            <div className="h-[300px] rounded-3xl border border-white/10 bg-[#131316] p-3">
+              {mlChartMode === 'geo' && (
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart
+                    data={ml.geographic_validation}
+                    margin={{ top: 8, right: 10, left: -10, bottom: 2 }}
+                  >
+                    <CartesianGrid strokeDasharray="3 3" stroke="#2c2c2c" vertical={false} />
+                    <XAxis
+                      dataKey="held_out_region"
+                      tick={{ fill: '#e2e4e9', fontSize: 12, fontWeight: 600 }}
+                      axisLine={{ stroke: '#414042' }}
+                      tickLine={false}
+                    />
+                    <YAxis
+                      domain={[0.5, 0.68]}
+                      tickFormatter={(v: number) => formatDecimal(v, 2)}
+                      tick={{ fill: '#c4c7ce', fontSize: 12 }}
+                      axisLine={false}
+                      tickLine={false}
+                    />
+                    <Tooltip
+                      formatter={(val: unknown) => [
+                        typeof val === 'number' ? formatDecimal(val, 4) : '—',
+                        'AUROC (Leave-One-Region-Out)',
+                      ]}
+                      contentStyle={{
+                        backgroundColor: '#141418',
+                        borderColor: '#414042',
+                        borderRadius: '14px',
+                        color: '#ffffff',
+                        boxShadow: '0 8px 30px rgba(0,0,0,0.7), 0 0 20px rgba(64,91,255,0.22)',
+                        fontSize: '11.5px',
+                      }}
+                      itemStyle={{ color: '#e4e4e7' }}
+                      labelStyle={{ color: '#ffffff', fontWeight: 600 }}
+                    />
+                    <Bar
+                      dataKey="auroc"
+                      name="AUROC LORO"
+                      fill="#7084ff"
+                      radius={[6, 6, 0, 0]}
+                      maxBarSize={36}
+                    />
+                  </BarChart>
+                </ResponsiveContainer>
+              )}
+
+              {mlChartMode === 'calibration' && (
+                <ResponsiveContainer width="100%" height="100%">
+                  <ComposedChart
+                    data={calibrationData}
+                    margin={{ top: 8, right: 10, left: -12, bottom: 2 }}
+                  >
+                    <CartesianGrid strokeDasharray="3 3" stroke="#2c2c2c" vertical={false} />
+                    <XAxis
+                      dataKey="decile"
+                      tick={{ fill: '#e2e4e9', fontSize: 12, fontWeight: 600 }}
+                      axisLine={{ stroke: '#414042' }}
+                      tickLine={false}
+                    />
+                    <YAxis
+                      tickFormatter={(v: number) => `${v}%`}
+                      tick={{ fill: '#c4c7ce', fontSize: 12 }}
+                      axisLine={false}
+                      tickLine={false}
+                    />
+                    <Tooltip
+                      formatter={(val: unknown, name: string) => [
+                        typeof val === 'number' ? formatPercent(val, 2) : '—',
+                        name,
+                      ]}
+                      contentStyle={{
+                        backgroundColor: '#141418',
+                        borderColor: '#414042',
+                        borderRadius: '14px',
+                        color: '#ffffff',
+                        boxShadow: '0 8px 30px rgba(0,0,0,0.7), 0 0 20px rgba(64,91,255,0.22)',
+                        fontSize: '11.5px',
+                      }}
+                      itemStyle={{ color: '#e4e4e7' }}
+                      labelStyle={{ color: '#ffffff', fontWeight: 600 }}
+                    />
+                    <Legend wrapperStyle={{ fontSize: '12.5px', color: '#e2e4e9' }} />
+                    <Bar
+                      dataKey="observado"
+                      name="Taxa Observada (%)"
+                      fill="#7084ff"
+                      radius={[4, 4, 0, 0]}
+                      maxBarSize={24}
+                    />
+                    <Line
+                      type="monotone"
+                      dataKey="previsto"
+                      name="Prob. Prevista (%)"
+                      stroke="#3dd6f5"
+                      strokeWidth={2.3}
+                      dot={{ r: 3 }}
+                    />
+                  </ComposedChart>
+                </ResponsiveContainer>
+              )}
+
+              {mlChartMode === 'importance' && (
+                <FeatureImportanceChart
+                  data={topFeatures}
+                  tooltipLabel="Importância (Permutação)"
+                />
+              )}
+            </div>
+
+            {/* Plain-Portuguese explanation of the active chart */}
+            <div className="rounded-2xl border border-white/[0.08] bg-[#131316] px-3.5 py-2.5 text-[12.5px] leading-relaxed text-[#d1d3d4]">
+              {mlChartMode === 'geo' && (
+                <span>
+                  <strong className="text-white">Como ler:</strong> cada barra mostra a capacidade
+                  do escore de distinguir quem reinterna quando é treinado em 4 regiões e testado na
+                  região indicada. Valores acima de 0,50 mostram desempenho consistente em todo o
+                  país.
+                </span>
+              )}
+              {mlChartMode === 'calibration' && (
+                <span>
+                  <strong className="text-white">Como ler:</strong> divide os pacientes em 10
+                  grupos de risco crescente (D1 a D10). Quanto mais próxima a linha azul (previsto)
+                  está das barras (observado), mais confiável é a porcentagem exibida na alta.
+                </span>
+              )}
+              {mlChartMode === 'importance' && (
+                <span>
+                  <strong className="text-white">Como ler:</strong> lista as características clínicas
+                  que mais influenciam o aumento do risco estimado de reinternação em 91–365 dias.
+                </span>
+              )}
+            </div>
+          </div>
+        )}
       </EditorialCard>
     </div>
     </div>
   );
 }
 
-function ImpactTile({
-  label,
-  value,
-  tone,
-  icon,
+function FeatureImportanceChart({
+  data,
+  tooltipLabel,
 }: {
-  label: string;
-  value: string;
-  tone: 'teal' | 'cobalt' | 'navy';
-  icon?: React.ReactNode;
+  data: FeatureImportanceRow[];
+  tooltipLabel: string;
 }) {
-  const styles = {
-    teal: 'border-teal-200 bg-teal-50/70 text-[#0F766E]',
-    cobalt: 'border-blue-200 bg-blue-50/70 text-[#1D4ED8]',
-    navy: 'border-slate-200 bg-slate-100/70 text-[#0B2545]',
-  }[tone];
-
   return (
-    <div className={cn('rounded-xl border p-3', styles)}>
-      <div className="flex items-center justify-between gap-1">
-        <p className="text-[10.5px] font-bold uppercase leading-tight tracking-wide opacity-85">
-          {label}
-        </p>
-        {icon ?? <Sparkles className="h-3.5 w-3.5 opacity-60" />}
-      </div>
-      <p className="mt-1.5 font-mono text-2xl font-extrabold tabular-nums">{value}</p>
-    </div>
+    <ResponsiveContainer width="100%" height="100%">
+      <BarChart data={data} layout="vertical" margin={{ top: 4, right: 16, left: 6, bottom: 2 }}>
+        <CartesianGrid strokeDasharray="3 3" stroke="#2c2c2c" horizontal={false} />
+        <XAxis
+          type="number"
+          tick={{ fill: '#c4c7ce', fontSize: 12 }}
+          axisLine={{ stroke: '#414042' }}
+        />
+        <YAxis
+          type="category"
+          dataKey="label"
+          width={145}
+          tick={{ fill: '#e2e4e9', fontSize: 11.5, fontWeight: 600 }}
+          axisLine={false}
+          tickLine={false}
+        />
+        <Tooltip
+          formatter={(val: unknown) => [
+            typeof val === 'number' ? formatDecimal(val, 3) : '—',
+            tooltipLabel,
+          ]}
+          contentStyle={{
+            backgroundColor: '#141418',
+            borderColor: '#414042',
+            borderRadius: '14px',
+            color: '#ffffff',
+            boxShadow: '0 8px 30px rgba(0,0,0,0.7), 0 0 20px rgba(64,91,255,0.22)',
+            fontSize: '11.5px',
+          }}
+          itemStyle={{ color: '#e4e4e7' }}
+          labelStyle={{ color: '#ffffff', fontWeight: 600 }}
+        />
+        <Bar
+          dataKey="importance"
+          name="Peso no risco"
+          fill="#3dd6f5"
+          radius={[0, 4, 4, 0]}
+          maxBarSize={16}
+        />
+      </BarChart>
+    </ResponsiveContainer>
   );
 }
 
@@ -1382,23 +1083,23 @@ function ClinicalToggle({
       disabled={disabled}
       onClick={() => onChange(!checked)}
       className={cn(
-        'flex items-center justify-between rounded-lg border px-2 py-1.5 text-left text-[11px] font-semibold transition-all',
+        'flex items-center justify-between rounded-xl border px-2.5 py-1.5 text-left text-[11px] font-medium transition-all',
         disabled
-          ? 'cursor-not-allowed border-slate-200 bg-slate-100 text-slate-400 opacity-60'
+          ? 'cursor-not-allowed border-white/[0.06] bg-[#0e0e0e]/40 text-[#58595b] opacity-60'
           : checked
-            ? 'border-[#0B2545] bg-[#0B2545] text-white shadow-sm'
-            : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+            ? 'border-[#7084ff] bg-[#405bff]/25 text-white shadow-[0_0_12px_rgba(64,91,255,0.28)]'
+            : 'border-white/10 bg-[#191919] text-[#d1d3d4] hover:border-white/25'
       )}
     >
       <span className="truncate pr-1">{label}</span>
       <span
         className={cn(
-          'inline-flex h-4 w-4 shrink-0 items-center justify-center rounded text-[10px] font-bold',
+          'inline-flex h-4 w-4 shrink-0 items-center justify-center rounded text-[11px] font-bold',
           disabled
-            ? 'bg-slate-200 text-slate-400'
+            ? 'bg-[#1e1e24] text-[#58595b]'
             : checked
-              ? 'bg-teal-400 text-[#0B2545]'
-              : 'bg-slate-100 text-slate-400'
+              ? 'bg-[#3dd6f5] text-[#0e0e0e]'
+              : 'bg-[#0e0e0e] text-[#9ca0a8]'
         )}
       >
         {checked && !disabled ? '✓' : ''}

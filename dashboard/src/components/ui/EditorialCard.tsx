@@ -14,11 +14,11 @@ interface EditorialCardProps {
 
 const ACCENT_BORDER: Record<NonNullable<EditorialCardProps['accent']>, string> = {
   none: '',
-  navy: 'border-t-2 border-t-[#0B2545]',
-  crimson: 'border-t-2 border-t-[#B91C1C]',
-  teal: 'border-t-2 border-t-[#0F766E]',
-  cobalt: 'border-t-2 border-t-[#1D4ED8]',
-  amber: 'border-t-2 border-t-[#B45309]',
+  navy: 'border-t-2 border-t-[#405bff]',
+  crimson: 'border-t-2 border-t-[#fb7185]',
+  teal: 'border-t-2 border-t-[#3dd6f5]',
+  cobalt: 'border-t-2 border-t-[#7084ff]',
+  amber: 'border-t-2 border-t-[#fbbf24]',
 };
 
 export function EditorialCard({
@@ -34,26 +34,26 @@ export function EditorialCard({
   return (
     <section
       className={cn(
-        'rounded-xl border border-slate-200/90 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)]',
+        'cockpit-card flex h-full flex-col',
         ACCENT_BORDER[accent],
         className
       )}
     >
       {(title || kicker || action) && (
-        <header className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 px-5 py-4">
+        <header className="flex flex-wrap items-start justify-between gap-3 border-b border-white/[0.08] px-5 py-4 sm:px-6">
           <div className="min-w-0 flex-1">
             {kicker && (
-              <p className="mb-0.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500">
+              <p className="mb-1 font-mono text-[11.5px] font-normal uppercase tracking-[0.14em] text-[#8ea0ff]">
                 {kicker}
               </p>
             )}
             {title && (
-              <h2 className="text-[16px] font-bold tracking-[-0.015em] text-slate-900">
+              <h2 className="text-[17px] font-medium tracking-[-0.02em] text-white sm:text-[18px]">
                 {title}
               </h2>
             )}
             {subtitle && (
-              <p className="mt-0.5 text-[12.5px] leading-relaxed text-slate-500">
+              <p className="mt-1 text-[13.5px] leading-relaxed text-[#c4c7ce]">
                 {subtitle}
               </p>
             )}
@@ -61,7 +61,7 @@ export function EditorialCard({
           {action && <div className="shrink-0">{action}</div>}
         </header>
       )}
-      <div className={cn('p-5', bodyClassName)}>{children}</div>
+      <div className={cn('flex-1 p-5 sm:p-6', bodyClassName)}>{children}</div>
     </section>
   );
 }

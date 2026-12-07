@@ -1,0 +1,6 @@
+node_modules
+*.parquet
+*.csv
+*.duckdb
+.env
+.env.*

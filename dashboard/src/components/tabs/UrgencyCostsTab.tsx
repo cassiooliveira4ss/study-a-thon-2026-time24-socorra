@@ -32,6 +32,7 @@ import {
 import { EditorialCard } from '../ui/EditorialCard';
 import { KpiHeroCard } from '../ui/KpiHeroCard';
 import { StoryBanner } from '../ui/StoryBanner';
+import { TermTooltip } from '../ui/TermTooltip';
 
 interface UrgencyCostsTabProps {
   data: DashboardData;
@@ -120,9 +121,9 @@ export function UrgencyCostsTab({
         title="Módulo Pré-Hospitalar & Custos (SOCORRA!) indisponível"
         subtitle="Execute src/analysis/05_mentor_prehospital_angio_vs_clopi.py para gerar os dados."
       >
-        <p className="text-sm text-slate-600">
-          O objeto <code>mentor_prehospital_module</code> não foi encontrado em{' '}
-          <code>dashboard_data.json</code>.
+        <p className="text-sm text-[#c4c7ce]">
+          O objeto <code className="text-[#3dd6f5]">mentor_prehospital_module</code> não foi encontrado em{' '}
+          <code className="text-[#3dd6f5]">dashboard_data.json</code>.
         </p>
       </EditorialCard>
     );
@@ -148,12 +149,12 @@ export function UrgencyCostsTab({
   return (
     <div className="space-y-6">
       <StoryBanner
-        actLabel="Ato 3 · Urgência & Custos no SUS"
-        headline="O SUS gasta R$ 382 milhões em internações dessa coorte — mas unir angioplastia com Clopidogrel pós-alta corta pela metade o custo de reinternação e fecha o ano mais barato."
+        actLabel="Ato 4 · Urgência, Trajetórias & Custos SUS"
+        headline="O SUS gasta R$ 382 milhões em internações dessa coorte — e unir angioplastia com Clopidogrel pós-alta associa-se a custo de reinternação 52% menor e menor gasto anual em 12 meses."
         highlights={[
           { label: 'Gasto hospitalar SUS', value: 'R$ 382,1M' },
           { label: 'Reinternações em 0-Pilar', value: '76,3% do custo' },
-          { label: 'Queda custo reint. (ICP+Clopi)', value: `-${formatPercent(postCostDropPct, 0)}` },
+          { label: 'Menor custo reint. (ICP+Clopi)', value: `-${formatPercent(postCostDropPct, 0)}` },
         ]}
         presentationMode={presentationMode}
         onToggleMode={onToggleMode}
@@ -162,59 +163,79 @@ export function UrgencyCostsTab({
 
       {/* Clinical Clarification Banner (Full mode only to keep presentation clean) */}
       {!presentationMode && (
-        <div className="flex flex-col gap-2 rounded-xl border border-blue-200/90 bg-blue-50/70 px-4 py-3 text-xs text-slate-700 sm:flex-row sm:items-start sm:gap-3">
-          <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#1D4ED8]" />
+        <div className="flex flex-col gap-2 rounded-2xl border border-[#7084ff]/30 bg-[#405bff]/10 px-4 py-3 text-xs text-[#e2e4e9] sm:flex-row sm:items-start sm:gap-3">
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#7084ff]" />
           <div>
-            <p className="font-bold text-[#0B2545]">
+            <p className="font-semibold text-white">
               Linha de Cuidado SOCORRA! — Urgência &amp; Emergência, Perfil Angioplastia vs. Clopidogrel e Valor Público no SUS
             </p>
-            <p className="mt-0.5 leading-relaxed text-slate-600">{mod.clinical_note}</p>
+            <p className="mt-0.5 leading-relaxed text-[#c4c7ce]">{mod.clinical_note}</p>
           </div>
         </div>
       )}
 
       {/* Hero KPI Row */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <KpiHeroCard
-          accent="cobalt"
-          kicker="Porta de Urgência · Pré-Hospitalar"
-          value={formatPercent(urg.urg_same_month_pct, 1)}
-          badge={`Troponina/ECG: ${formatPercent(urg.tropo_ecg_same_month_pct, 1)}`}
-          badgeTone="cobalt"
-          subtext="Passaram por UPA / Urgência / Classificação de Risco no mês do IAM"
-          footnote="UPA/Urgência eleva chance de ICP: aOR 1,26 (p < 0,001)"
-          icon={<Ambulance className="h-4 w-4" />}
-        />
-        <KpiHeroCard
-          accent="navy"
-          kicker="Transferências Agudas (0–7d)"
-          value={formatPercent(urg.transfer_0_7d_pct, 1)}
-          badge={`ICP: ${formatPercent(urg.pci_rate_without_transfer_pct, 1)} → ${formatPercent(urg.pci_rate_with_transfer_pct, 1)}`}
-          badgeTone="amber"
-          subtext="Taxa de angioplastia dobra entre transferidos para centros com hemodinâmica"
-          footnote={`Custo direto de transferências: ${formatBrlMillions(urg.transfer_extra_cost_m, 1)} · aOR ICP 2,06`}
-          icon={<ArrowRightLeft className="h-4 w-4" />}
-        />
-        <KpiHeroCard
-          accent="teal"
-          kicker="Custo Pós-Alta 91–365d (ICP+Clopi)"
-          value={`−${formatDecimal(postCostDropPct, 0)}%`}
-          badge={`${formatBrl(trajComb?.custo_reint_cv_91_365_media_brl)} vs ${formatBrl(trajSoIcp?.custo_reint_cv_91_365_media_brl)}`}
-          badgeTone="teal"
-          subtext={`Reinternação CV pós-ICP cai de ${formatPercent(trajSoIcp?.cv_readm_91_365_pct, 1)} → ${formatPercent(trajComb?.cv_readm_91_365_pct, 1)} com Clopidogrel`}
-          footnote={`Mann-Whitney custo pós-alta p ${formatPValue(urg.mw_p_comb_vs_so_icp_post_cost)}`}
-          icon={<CircleDollarSign className="h-4 w-4" />}
-        />
-        <KpiHeroCard
-          accent="crimson"
-          kicker="Paradoxo de Custo Total em 12m"
-          value={formatBrl(trajComb?.custo_total_cv_12m_media_brl)}
-          badge={`Só ICP: ${formatBrl(trajSoIcp?.custo_total_cv_12m_media_brl)} · Só Clopi: ${formatBrl(trajSoClopi?.custo_total_cv_12m_media_brl)}`}
-          badgeTone="crimson"
-          subtext="ICP + Clopidogrel termina MAIS BARATO no hospital em 12 meses que estratégias isoladas"
-          footnote={`Duplo abandono (Sem ICP/Clopi): ${formatPercent(trajNone?.death_91_365_pct, 2)} óbito (2,9× maior)`}
-          icon={<Activity className="h-4 w-4" />}
-        />
+        <div className="stagger-1 h-full">
+          <KpiHeroCard
+            accent="cobalt"
+            kicker="01 · Entrada pela Urgência"
+            value={formatPercent(urg.urg_same_month_pct, 1)}
+            badge={`Troponina/ECG no mês: ${formatPercent(urg.tropo_ecg_same_month_pct, 1)}`}
+            badgeTone="cobalt"
+            subtext="Passaram por UPA ou atendimento de urgência no mês do infarto — porta associada a maior chance de receber angioplastia."
+            footnote={
+              presentationMode
+                ? 'Atendimento pré-hospitalar registrado no SIA-SUS'
+                : 'UPA/Urgência associada a maior chance de ICP: aOR 1,26 (p < 0,001)'
+            }
+            icon={<Ambulance className="h-4 w-4" />}
+          />
+        </div>
+        <div className="stagger-2 h-full">
+          <KpiHeroCard
+            accent="navy"
+            kicker="02 · Transferências na Fase Aguda"
+            value={formatPercent(urg.transfer_0_7d_pct, 1)}
+            badge={`Angioplastia: ${formatPercent(urg.pci_rate_without_transfer_pct, 1)} → ${formatPercent(urg.pci_rate_with_transfer_pct, 1)}`}
+            badgeTone="amber"
+            subtext="Quem foi transferido nos primeiros 7 dias teve o dobro da taxa de angioplastia ao chegar a um hospital com hemodinâmica."
+            footnote={
+              presentationMode
+                ? `Gasto adicional com transferências agudas: ${formatBrlMillions(urg.transfer_extra_cost_m, 1)}`
+                : `Custo direto de transferências: ${formatBrlMillions(urg.transfer_extra_cost_m, 1)} · aOR ICP 2,06`
+            }
+            icon={<ArrowRightLeft className="h-4 w-4" />}
+          />
+        </div>
+        <div className="stagger-3 h-full">
+          <KpiHeroCard
+            accent="teal"
+            kicker="03 · Gasto Pós-Alta (ICP + Clopidogrel)"
+            value={`−${formatDecimal(postCostDropPct, 0)}%`}
+            badge={`${formatBrl(trajComb?.custo_reint_cv_91_365_media_brl)} vs ${formatBrl(trajSoIcp?.custo_reint_cv_91_365_media_brl)}`}
+            badgeTone="teal"
+            subtext={`Quem combinou angioplastia com Clopidogrel teve metade do gasto médio em reinternações (e taxa caiu de ${formatPercent(trajSoIcp?.cv_readm_91_365_pct, 1)} para ${formatPercent(trajComb?.cv_readm_91_365_pct, 1)}).`}
+            footnote={
+              presentationMode
+                ? 'Comparação entre 91 e 365 dias pós-alta (diferença estatisticamente significativa)'
+                : `Mann-Whitney custo pós-alta p ${formatPValue(urg.mw_p_comb_vs_so_icp_post_cost)}`
+            }
+            icon={<CircleDollarSign className="h-4 w-4" />}
+          />
+        </div>
+        <div className="stagger-4 h-full">
+          <KpiHeroCard
+            accent="crimson"
+            kicker="04 · Gasto Total em 12 Meses"
+            value={formatBrl(trajComb?.custo_total_cv_12m_media_brl)}
+            badge={`Só ICP: ${formatBrl(trajSoIcp?.custo_total_cv_12m_media_brl)} · Só Clopi: ${formatBrl(trajSoClopi?.custo_total_cv_12m_media_brl)}`}
+            badgeTone="crimson"
+            subtext="Apesar do custo inicial maior do procedimento, combinar ICP + Clopidogrel termina o ano mais barato para o SUS por evitar reinternações."
+            footnote={`Sem ICP e sem Clopidogrel: ${formatPercent(trajNone?.death_91_365_pct, 2)} óbito hospitalar (2,9× maior)`}
+            icon={<Activity className="h-4 w-4" />}
+          />
+        </div>
       </div>
 
       {/* Main Split: 12-Month SUS Costs + Pre-Hospital Determinants Forest */}
@@ -225,17 +246,17 @@ export function UrgencyCostsTab({
           className="xl:col-span-6"
           kicker="Economia da Saúde & Valor Público SUS · Coorte Landmark 12 Meses"
           title="Diferença de Custo Hospitalar (0–365d) e Desfechos por Trajetória"
-          subtitle="Na internação inicial, Só Clopidogrel tem mediana 2,5× menor — mas em 12 meses iguala o custo total da ICP, enquanto ICP + Clopidogrel corta pela metade o gasto de reinternação."
+          subtitle="Na internação inicial, Só Clopidogrel tem mediana 2,5× menor — mas em 12 meses iguala o custo total da ICP, enquanto ICP + Clopidogrel associa-se a gasto de reinternação 52% menor."
           action={
-            <div className="flex rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-[11px]">
+            <div className="flex rounded-[30px] border border-white/10 bg-[#0e0e0e] p-1 text-[11px]">
               <button
                 type="button"
                 onClick={() => setCostMode('stacked_12m')}
                 className={cn(
-                  'rounded-md px-2.5 py-1 font-semibold transition-all',
+                  'rounded-[30px] px-3 py-1 font-medium transition-all',
                   costMode === 'stacked_12m'
-                    ? 'bg-[#0B2545] text-white'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-[#405bff] text-white shadow-[0_0_12px_rgba(64,91,255,0.45)]'
+                    : 'text-[#c4c7ce] hover:text-white'
                 )}
               >
                 Custo 12m (R$)
@@ -244,10 +265,10 @@ export function UrgencyCostsTab({
                 type="button"
                 onClick={() => setCostMode('outcomes')}
                 className={cn(
-                  'rounded-md px-2.5 py-1 font-semibold transition-all',
+                  'rounded-[30px] px-3 py-1 font-medium transition-all',
                   costMode === 'outcomes'
-                    ? 'bg-[#0B2545] text-white'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-[#405bff] text-white shadow-[0_0_12px_rgba(64,91,255,0.45)]'
+                    : 'text-[#c4c7ce] hover:text-white'
                 )}
               >
                 Desfechos (%)
@@ -262,16 +283,16 @@ export function UrgencyCostsTab({
                   data={costChartData}
                   margin={{ top: 12, right: 16, left: 6, bottom: 8 }}
                 >
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#2c2c2c" vertical={false} />
                   <XAxis
                     dataKey="name"
-                    tick={{ fill: '#0F172A', fontSize: 11, fontWeight: 600 }}
-                    axisLine={{ stroke: '#CBD5E1' }}
+                    tick={{ fill: '#e2e4e9', fontSize: 12, fontWeight: 600 }}
+                    axisLine={{ stroke: '#414042' }}
                     tickLine={false}
                   />
                   <YAxis
                     tickFormatter={(v: number) => `R$ ${(v / 1000).toFixed(0)}k`}
-                    tick={{ fill: '#64748B', fontSize: 11 }}
+                    tick={{ fill: '#c4c7ce', fontSize: 12 }}
                     axisLine={false}
                     tickLine={false}
                   />
@@ -281,33 +302,37 @@ export function UrgencyCostsTab({
                       name,
                     ]}
                     contentStyle={{
-                      backgroundColor: '#FFFFFF',
-                      borderColor: '#CBD5E1',
-                      borderRadius: '10px',
+                      backgroundColor: '#141418',
+                      borderColor: '#414042',
+                      borderRadius: '16px',
+                      color: '#ffffff',
+                      boxShadow: '0 8px 30px rgba(0,0,0,0.7), 0 0 20px rgba(64,91,255,0.22)',
                       fontSize: '12px',
                     }}
+                    itemStyle={{ color: '#e4e4e7' }}
+                    labelStyle={{ color: '#ffffff', fontWeight: 600 }}
                   />
-                  <Legend wrapperStyle={{ fontSize: '11.5px' }} />
+                  <Legend wrapperStyle={{ fontSize: '12.5px', color: '#e2e4e9' }} />
                   <Bar
                     dataKey="agudo"
                     stackId="cost"
                     name="Episódio Agudo (0–7d)"
-                    fill="#0B2545"
+                    fill="#405bff"
                     maxBarSize={54}
                   />
                   <Bar
                     dataKey="reint8_90"
                     stackId="cost"
                     name="Reinternação Precoce (8–90d)"
-                    fill="#D97706"
+                    fill="#fbbf24"
                     maxBarSize={54}
                   />
                   <Bar
                     dataKey="reint91_365"
                     stackId="cost"
                     name="Reinternação CV (91–365d)"
-                    fill="#B91C1C"
-                    radius={[4, 4, 0, 0]}
+                    fill="#fb7185"
+                    radius={[6, 6, 0, 0]}
                     maxBarSize={54}
                   />
                 </BarChart>
@@ -317,16 +342,16 @@ export function UrgencyCostsTab({
                   margin={{ top: 12, right: 16, left: 0, bottom: 8 }}
                   barGap={4}
                 >
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#2c2c2c" vertical={false} />
                   <XAxis
                     dataKey="name"
-                    tick={{ fill: '#0F172A', fontSize: 11, fontWeight: 600 }}
-                    axisLine={{ stroke: '#CBD5E1' }}
+                    tick={{ fill: '#e2e4e9', fontSize: 12, fontWeight: 600 }}
+                    axisLine={{ stroke: '#414042' }}
                     tickLine={false}
                   />
                   <YAxis
                     tickFormatter={(v: number) => `${v}%`}
-                    tick={{ fill: '#64748B', fontSize: 11 }}
+                    tick={{ fill: '#c4c7ce', fontSize: 12 }}
                     axisLine={false}
                     tickLine={false}
                   />
@@ -336,36 +361,40 @@ export function UrgencyCostsTab({
                       name,
                     ]}
                     contentStyle={{
-                      backgroundColor: '#FFFFFF',
-                      borderColor: '#CBD5E1',
-                      borderRadius: '10px',
+                      backgroundColor: '#141418',
+                      borderColor: '#414042',
+                      borderRadius: '16px',
+                      color: '#ffffff',
+                      boxShadow: '0 8px 30px rgba(0,0,0,0.7), 0 0 20px rgba(64,91,255,0.22)',
                       fontSize: '12px',
                     }}
+                    itemStyle={{ color: '#e4e4e7' }}
+                    labelStyle={{ color: '#ffffff', fontWeight: 600 }}
                   />
-                  <Legend wrapperStyle={{ fontSize: '11.5px' }} />
+                  <Legend wrapperStyle={{ fontSize: '12.5px', color: '#e2e4e9' }} />
                   <Bar
                     dataKey="cvReadm"
                     name="Reinternação CV (91–365d)"
-                    fill="#0B2545"
-                    radius={[3, 3, 0, 0]}
+                    fill="#7084ff"
+                    radius={[4, 4, 0, 0]}
                   />
                   <Bar
                     dataKey="reinfarto"
                     name="Reinfarto I21"
-                    fill="#D97706"
-                    radius={[3, 3, 0, 0]}
+                    fill="#fbbf24"
+                    radius={[4, 4, 0, 0]}
                   />
                   <Bar
                     dataKey="icInc"
                     name="IC Incidente I50"
-                    fill="#1D4ED8"
-                    radius={[3, 3, 0, 0]}
+                    fill="#3dd6f5"
+                    radius={[4, 4, 0, 0]}
                   />
                   <Bar
                     dataKey="obito"
                     name="Óbito Intra-Hosp."
-                    fill="#B91C1C"
-                    radius={[3, 3, 0, 0]}
+                    fill="#fb7185"
+                    radius={[4, 4, 0, 0]}
                   />
                 </BarChart>
               )}
@@ -377,24 +406,24 @@ export function UrgencyCostsTab({
             {mod.trajectories_4g.map((r) => (
               <div
                 key={r.trajetoria}
-                className="rounded-lg border border-slate-200/90 bg-slate-50/70 p-2.5"
+                className="rounded-2xl border border-white/[0.08] bg-[#131316] p-3"
               >
-                <p className="truncate text-[10.5px] font-bold text-[#0B2545]">
+                <p className="truncate text-[11.5px] font-semibold text-[#9aa8ff]">
                   {SHORT_TRAJ_LABELS[r.trajetoria] ?? r.trajetoria}
                 </p>
-                <p className="mt-1 font-mono text-xs font-bold text-slate-900">
+                <p className="mt-1 font-mono text-xs font-bold text-white">
                   Med. Ep: {formatBrl(r.custo_ep_mediana_brl)}
                 </p>
-                <p className="font-mono text-[10.5px] text-slate-600">
-                  Pós-90d: <span className="font-semibold text-[#B91C1C]">{formatBrl(r.custo_reint_cv_91_365_media_brl)}</span>
+                <p className="font-mono text-[11.5px] text-[#c4c7ce]">
+                  Pós-90d: <span className="font-semibold text-[#fb7185]">{formatBrl(r.custo_reint_cv_91_365_media_brl)}</span>
                 </p>
-                <p className="font-mono text-[10.5px] text-slate-500">
+                <p className="font-mono text-[11.5px] text-[#c4c7ce]">
                   Total 12m: {formatBrl(r.custo_total_cv_12m_media_brl)}
                 </p>
               </div>
             ))}
           </div>
-          <p className="mt-2 text-[11px] text-slate-500">
+          <p className="mt-2.5 text-[11px] text-[#c4c7ce]">
             Testes não-paramétricos (Kruskal-Wallis): custo agudo p {formatPValue(urg.kw_p_ep_cost)} ·
             custo pós-alta CV 91–365d p {formatPValue(urg.kw_p_post_cv_cost)} · custo total 12m p{' '}
             {formatPValue(urg.kw_p_tot12_cost)}.
@@ -408,17 +437,23 @@ export function UrgencyCostsTab({
           kicker="Regressão Logística Multivariável HC1 · Escala Logarítmica (aOR, IC 95%)"
           title="Quais Fatores Pré-Hospitalares Determinam ICP vs. Clopidogrel?"
           subtitle="Alterne entre os determinantes de Angioplastia, Clopidogrel CEAF e a comparação direta cabeça-a-cabeça (Só Angioplastia vs. Só Clopidogrel Clínico)."
+          action={
+            <div className="flex items-center gap-2.5 text-xs text-[#c4c7ce]">
+              <TermTooltip term="aOR" />
+              <TermTooltip term="CEAF" align="right" />
+            </div>
+          }
         >
           {/* Model Switcher */}
-          <div className="mb-4 grid grid-cols-3 gap-1.5 rounded-lg border border-slate-200 bg-slate-50 p-1 text-[11px]">
+          <div className="mb-4 grid grid-cols-3 gap-1.5 rounded-[30px] border border-white/10 bg-[#0e0e0e] p-1 text-[11px]">
             <button
               type="button"
               onClick={() => setDetModel('pci')}
               className={cn(
-                'rounded-md px-2 py-1.5 font-semibold transition-all',
+                'rounded-[30px] px-2 py-1.5 font-medium transition-all',
                 detModel === 'pci'
-                  ? 'bg-[#0B2545] text-white shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-[#405bff] text-white shadow-[0_0_12px_rgba(64,91,255,0.45)]'
+                  : 'text-[#c4c7ce] hover:text-white'
               )}
             >
               Angioplastia (ICP)
@@ -427,10 +462,10 @@ export function UrgencyCostsTab({
               type="button"
               onClick={() => setDetModel('clopi')}
               className={cn(
-                'rounded-md px-2 py-1.5 font-semibold transition-all',
+                'rounded-[30px] px-2 py-1.5 font-medium transition-all',
                 detModel === 'clopi'
-                  ? 'bg-[#0F766E] text-white shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-[#3dd6f5] font-semibold text-[#0e0e0e] shadow-[0_0_12px_rgba(61,214,245,0.45)]'
+                  : 'text-[#c4c7ce] hover:text-white'
               )}
             >
               Clopidogrel CEAF
@@ -439,10 +474,10 @@ export function UrgencyCostsTab({
               type="button"
               onClick={() => setDetModel('h2h')}
               className={cn(
-                'rounded-md px-2 py-1.5 font-semibold transition-all',
+                'rounded-[30px] px-2 py-1.5 font-medium transition-all',
                 detModel === 'h2h'
-                  ? 'bg-[#1D4ED8] text-white shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-[#7084ff] text-white shadow-[0_0_12px_rgba(112,132,255,0.45)]'
+                  : 'text-[#c4c7ce] hover:text-white'
               )}
             >
               Só ICP vs Só Clopi
@@ -456,33 +491,33 @@ export function UrgencyCostsTab({
               const rightPct = logPos(row.ci_high);
               const ptPct = logPos(row.aor);
               const colorClass = !row.significant
-                ? 'bg-slate-400'
+                ? 'bg-[#6d6e71]'
                 : row.aor > 1
-                  ? 'bg-[#0F766E]'
-                  : 'bg-[#B91C1C]';
+                  ? 'bg-[#3dd6f5]'
+                  : 'bg-[#fb7185]';
               const textTone = !row.significant
-                ? 'text-slate-500'
+                ? 'text-[#c4c7ce]'
                 : row.aor > 1
-                  ? 'text-[#0F766E]'
-                  : 'text-[#B91C1C]';
+                  ? 'text-[#3dd6f5]'
+                  : 'text-[#fb7185]';
 
               return (
                 <div
                   key={`${row.model_id}-${row.predictor}`}
-                  className="grid grid-cols-12 items-center gap-2 rounded-md border border-slate-100 bg-white px-2.5 py-1.5 text-[11px] hover:bg-slate-50"
+                  className="grid grid-cols-12 items-center gap-2 rounded-xl border border-white/[0.06] bg-[#131316] px-2.5 py-1.5 text-[11px] transition-colors hover:border-[#7084ff]/30 hover:bg-white/[0.04]"
                 >
-                  <div className="col-span-5 truncate font-medium text-slate-800" title={row.predictor_label}>
+                  <div className="col-span-5 truncate font-medium text-[#d1d3d4]" title={row.predictor_label}>
                     {row.predictor_label}
                   </div>
                   <div className="relative col-span-4 h-4">
                     {/* Reference line at aOR = 1.0 */}
                     <div
-                      className="absolute bottom-0 top-0 w-px bg-slate-400/80"
+                      className="absolute bottom-0 top-0 w-px bg-[#58595b]"
                       style={{ left: `${oneLinePct}%` }}
                     />
                     {/* CI Whisker */}
                     <div
-                      className={cn('absolute top-1/2 h-[2px] -translate-y-1/2 opacity-80', colorClass)}
+                      className={cn('absolute top-1/2 h-[2px] -translate-y-1/2 opacity-85', colorClass)}
                       style={{
                         left: `${Math.min(leftPct, rightPct)}%`,
                         width: `${Math.max(1.2, Math.abs(rightPct - leftPct))}%`,
@@ -491,25 +526,25 @@ export function UrgencyCostsTab({
                     {/* Point estimate */}
                     <div
                       className={cn(
-                        'absolute top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-white',
+                        'absolute top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-[#131316]',
                         colorClass
                       )}
                       style={{ left: `${ptPct}%` }}
                     />
                   </div>
-                  <div className={cn('col-span-3 text-right font-mono text-[10.5px] font-bold tabular-nums', textTone)}>
+                  <div className={cn('col-span-3 text-right font-mono text-[11.5px] font-bold tabular-nums', textTone)}>
                     {formatDecimal(row.aor, 2)}{' '}
-                    <span className="font-normal text-slate-400">({formatPValue(row.p_value)})</span>
+                    <span className="font-normal text-[#c4c7ce]">({formatPValue(row.p_value)})</span>
                   </div>
                 </div>
               );
             })}
           </div>
-          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2 text-[10.5px] text-slate-500">
+          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.08] pt-2 text-[11.5px] text-[#c4c7ce]">
             <span>
-              <span className="inline-block h-2 w-2 rounded-full bg-[#0F766E]" /> Aumenta chance (aOR &gt; 1) ·{' '}
-              <span className="inline-block h-2 w-2 rounded-full bg-[#B91C1C]" /> Reduz chance (aOR &lt; 1) ·{' '}
-              <span className="inline-block h-2 w-2 rounded-full bg-slate-400" /> NS (p ≥ 0,05)
+              <span className="inline-block h-2 w-2 rounded-full bg-[#3dd6f5]" /> Aumenta chance (aOR &gt; 1) ·{' '}
+              <span className="inline-block h-2 w-2 rounded-full bg-[#fb7185]" /> Reduz chance (aOR &lt; 1) ·{' '}
+              <span className="inline-block h-2 w-2 rounded-full bg-[#6d6e71]" /> NS (p ≥ 0,05)
             </span>
             <span className="font-mono">
               Ref. regional: Sudeste · N = {formatInteger(detRows[0]?.n)}
@@ -530,7 +565,7 @@ export function UrgencyCostsTab({
         <div className="overflow-x-auto">
           <table className="w-full min-w-[920px] border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b-2 border-slate-200 bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-600">
+              <tr className="border-b border-white/10 bg-[#0e0e0e]/60 font-mono text-[11.5px] uppercase tracking-wider text-[#c4c7ce]">
                 <th className="px-3 py-2.5">Trajetória Real (0–90d)</th>
                 <th className="px-2.5 py-2.5 text-right">N (% Coorte)</th>
                 <th className="px-2.5 py-2.5 text-right">Idade Med.</th>
@@ -545,39 +580,39 @@ export function UrgencyCostsTab({
                 <th className="px-2.5 py-2.5 text-right">UTI</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[#2c2c2c]">
               {mod.trajectories_4g.map((r, idx) => (
                 <tr
                   key={r.trajetoria}
                   className={cn(
-                    'transition-colors hover:bg-slate-50',
-                    idx === 0 && 'bg-teal-50/35'
+                    'transition-colors hover:bg-white/[0.04]',
+                    idx === 0 && 'bg-[#3dd6f5]/10'
                   )}
                 >
-                  <td className="px-3 py-2.5 font-bold text-[#0B2545]">{r.trajetoria}</td>
-                  <td className="px-2.5 py-2.5 text-right font-mono tabular-nums">
+                  <td className="px-3 py-2.5 font-semibold text-white">{r.trajetoria}</td>
+                  <td className="px-2.5 py-2.5 text-right font-mono tabular-nums text-[#d1d3d4]">
                     {formatInteger(r.n_90d)}{' '}
-                    <span className="text-slate-500">({formatPercent(r.pct_coorte_90d, 1)})</span>
+                    <span className="text-[#c4c7ce]">({formatPercent(r.pct_coorte_90d, 1)})</span>
                   </td>
-                  <td className="px-2.5 py-2.5 text-right font-mono">{r.idade_iqr}</td>
-                  <td className="px-2.5 py-2.5 text-right font-mono">{formatPercent(r.pct_lt55, 1)}</td>
-                  <td className="px-2.5 py-2.5 text-right font-mono">{formatPercent(r.pct_feminino, 1)}</td>
-                  <td className="px-2.5 py-2.5 text-right font-mono">{formatPercent(r.pct_preta_parda, 1)}</td>
-                  <td className="px-2.5 py-2.5 text-right font-mono">{formatPercent(r.pct_obesidade_30, 1)}</td>
-                  <td className="px-2.5 py-2.5 text-right font-mono font-semibold text-slate-900">
+                  <td className="px-2.5 py-2.5 text-right font-mono text-[#d1d3d4]">{r.idade_iqr}</td>
+                  <td className="px-2.5 py-2.5 text-right font-mono text-[#d1d3d4]">{formatPercent(r.pct_lt55, 1)}</td>
+                  <td className="px-2.5 py-2.5 text-right font-mono text-[#d1d3d4]">{formatPercent(r.pct_feminino, 1)}</td>
+                  <td className="px-2.5 py-2.5 text-right font-mono text-[#d1d3d4]">{formatPercent(r.pct_preta_parda, 1)}</td>
+                  <td className="px-2.5 py-2.5 text-right font-mono text-[#d1d3d4]">{formatPercent(r.pct_obesidade_30, 1)}</td>
+                  <td className="px-2.5 py-2.5 text-right font-mono font-semibold text-white">
                     {formatPercent(r.pct_comorb_any, 1)}
                   </td>
-                  <td className="px-2.5 py-2.5 text-right font-mono text-[11px] text-slate-600">
+                  <td className="px-2.5 py-2.5 text-right font-mono text-[11px] text-[#c4c7ce]">
                     {formatPercent(r.pct_pre_dm, 1)} / {formatPercent(r.pct_pre_ic, 1)} /{' '}
                     {formatPercent(r.pct_pre_drc, 1)}
                   </td>
-                  <td className="px-2.5 py-2.5 text-right font-mono font-semibold text-[#1D4ED8]">
+                  <td className="px-2.5 py-2.5 text-right font-mono font-semibold text-[#8ea0ff]">
                     {formatPercent(r.pct_urg_same_month, 1)}
                   </td>
-                  <td className="px-2.5 py-2.5 text-right font-mono font-semibold text-[#B45309]">
+                  <td className="px-2.5 py-2.5 text-right font-mono font-semibold text-[#fbbf24]">
                     {formatPercent(r.pct_transfer_0_7d, 1)}
                   </td>
-                  <td className="px-2.5 py-2.5 text-right font-mono">{formatPercent(r.pct_uti, 1)}</td>
+                  <td className="px-2.5 py-2.5 text-right font-mono text-[#d1d3d4]">{formatPercent(r.pct_uti, 1)}</td>
                 </tr>
               ))}
             </tbody>
@@ -601,18 +636,21 @@ export function UrgencyCostsTab({
                 layout="vertical"
                 margin={{ top: 6, right: 16, left: 14, bottom: 6 }}
               >
-                <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" horizontal={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#2c2c2c" horizontal={false} />
                 <XAxis
                   type="number"
                   domain={[0, 100]}
                   tickFormatter={(v: number) => `${v}%`}
-                  tick={{ fill: '#64748B', fontSize: 11 }}
+                  tick={{ fill: '#c4c7ce', fontSize: 12 }}
+                  axisLine={{ stroke: '#414042' }}
                 />
                 <YAxis
                   type="category"
                   dataKey="regiao"
                   width={92}
-                  tick={{ fill: '#0F172A', fontSize: 11.5, fontWeight: 600 }}
+                  tick={{ fill: '#ffffff', fontSize: 11.5, fontWeight: 600 }}
+                  axisLine={false}
+                  tickLine={false}
                 />
                 <Tooltip
                   formatter={(val: unknown, name: string) => [
@@ -620,22 +658,26 @@ export function UrgencyCostsTab({
                     name,
                   ]}
                   contentStyle={{
-                    backgroundColor: '#FFFFFF',
-                    borderColor: '#CBD5E1',
-                    borderRadius: '10px',
+                    backgroundColor: '#141418',
+                    borderColor: '#414042',
+                    borderRadius: '16px',
+                    color: '#ffffff',
+                    boxShadow: '0 8px 30px rgba(0,0,0,0.7), 0 0 20px rgba(64,91,255,0.22)',
                     fontSize: '12px',
                   }}
+                  itemStyle={{ color: '#e4e4e7' }}
+                  labelStyle={{ color: '#ffffff', fontWeight: 600 }}
                 />
-                <Legend wrapperStyle={{ fontSize: '11px' }} />
-                <Bar dataKey="icpClopi" stackId="r" name="ICP + Clopi" fill="#0F766E" />
-                <Bar dataKey="soIcp" stackId="r" name="Só ICP" fill="#1D4ED8" />
-                <Bar dataKey="soClopi" stackId="r" name="Só Clopi" fill="#D97706" />
-                <Bar dataKey="nenhum" stackId="r" name="Sem ICP/Clopi" fill="#B91C1C" />
+                <Legend wrapperStyle={{ fontSize: '12.5px', color: '#e2e4e9' }} />
+                <Bar dataKey="icpClopi" stackId="r" name="ICP + Clopi" fill="#3dd6f5" />
+                <Bar dataKey="soIcp" stackId="r" name="Só ICP" fill="#7084ff" />
+                <Bar dataKey="soClopi" stackId="r" name="Só Clopi" fill="#fbbf24" />
+                <Bar dataKey="nenhum" stackId="r" name="Sem ICP/Clopi" fill="#fb7185" />
               </BarChart>
             </ResponsiveContainer>
           </div>
-          <p className="mt-2 flex items-center gap-1.5 text-[11px] text-slate-500">
-            <ShieldAlert className="h-3.5 w-3.5 shrink-0 text-amber-600" />
+          <p className="mt-2 flex items-center gap-1.5 text-[11px] text-[#c4c7ce]">
+            <ShieldAlert className="h-3.5 w-3.5 shrink-0 text-[#fbbf24]" />
             Região Norte possui células de Clopidogrel com n &lt; 10 suprimidas na fonte (plotadas como 0% residual na barra empilhada).
           </p>
         </EditorialCard>
@@ -651,7 +693,7 @@ export function UrgencyCostsTab({
               aria-label="Filtrar UFs por região"
               value={selectedRegFilter}
               onChange={(e) => setSelectedRegFilter(e.target.value)}
-              className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-800"
+              className="rounded-xl border border-white/15 bg-[#141418] px-3 py-1.5 text-xs font-medium text-white focus:border-[#7084ff] focus:outline-none"
             >
               <option value="Todas">Todas as 5 Regiões (27 UFs)</option>
               <option value="Sudeste">Sudeste</option>
@@ -663,9 +705,9 @@ export function UrgencyCostsTab({
           }
         >
           <div className="max-h-[310px] overflow-auto">
-            <table className="w-full min-w-[640px] border-collapse text-left text-[11.5px]">
-              <thead className="sticky top-0 bg-slate-50">
-                <tr className="border-b border-slate-200 text-[10.5px] font-bold uppercase tracking-wider text-slate-600">
+            <table className="w-full min-w-[640px] border-collapse text-left text-[12.5px]">
+              <thead className="sticky top-0 bg-[#141418]">
+                <tr className="border-b border-white/10 font-mono text-[11.5px] uppercase tracking-wider text-[#c4c7ce]">
                   <th className="px-2.5 py-2">UF / Região</th>
                   <th className="px-2 py-2 text-right">N (90d)</th>
                   <th className="px-2 py-2 text-right">ICP+Clopi</th>
@@ -676,37 +718,37 @@ export function UrgencyCostsTab({
                   <th className="px-2 py-2 text-right">Med. Clínico</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#2c2c2c]">
                 {filteredUfs.map((u) => (
-                  <tr key={u.code} className="hover:bg-slate-50">
-                    <td className="px-2.5 py-1.5 font-semibold text-[#0B2545]">
+                  <tr key={u.code} className="hover:bg-white/[0.04]">
+                    <td className="px-2.5 py-1.5 font-semibold text-white">
                       <span className="inline-flex items-center gap-1.5">
-                        <Building2 className="h-3 w-3 text-slate-400" />
+                        <Building2 className="h-3 w-3 text-[#7084ff]" />
                         {u.code} · {u.name}
                       </span>
-                      <span className="ml-1.5 text-[10px] font-normal text-slate-400">
+                      <span className="ml-1.5 text-[11px] font-normal text-[#c4c7ce]">
                         ({u.regiao})
                       </span>
                     </td>
-                    <td className="px-2 py-1.5 text-right font-mono">
+                    <td className="px-2 py-1.5 text-right font-mono text-[#d1d3d4]">
                       {u.n_90d === null ? SUPPRESSED_LABEL : formatInteger(u.n_90d)}
                     </td>
-                    <td className="px-2 py-1.5 text-right font-mono font-semibold text-[#0F766E]">
+                    <td className="px-2 py-1.5 text-right font-mono font-semibold text-[#3dd6f5]">
                       {u.pct_icp_clopi === null ? '<10 (sup.)' : formatPercent(u.pct_icp_clopi, 1)}
                     </td>
-                    <td className="px-2 py-1.5 text-right font-mono text-[#1D4ED8]">
+                    <td className="px-2 py-1.5 text-right font-mono text-[#8ea0ff]">
                       {u.pct_so_icp === null ? '<10 (sup.)' : formatPercent(u.pct_so_icp, 1)}
                     </td>
-                    <td className="px-2 py-1.5 text-right font-mono text-[#B45309]">
+                    <td className="px-2 py-1.5 text-right font-mono text-[#fbbf24]">
                       {u.pct_so_clopi === null ? '<10 (sup.)' : formatPercent(u.pct_so_clopi, 1)}
                     </td>
-                    <td className="px-2 py-1.5 text-right font-mono text-[#B91C1C]">
+                    <td className="px-2 py-1.5 text-right font-mono text-[#fb7185]">
                       {u.pct_nenhum === null ? '<10 (sup.)' : formatPercent(u.pct_nenhum, 1)}
                     </td>
-                    <td className="px-2 py-1.5 text-right font-mono text-slate-700">
+                    <td className="px-2 py-1.5 text-right font-mono text-[#d1d3d4]">
                       {u.custo_ep_icp_brl === null ? '<10 (sup.)' : formatBrl(u.custo_ep_icp_brl)}
                     </td>
-                    <td className="px-2 py-1.5 text-right font-mono text-slate-600">
+                    <td className="px-2 py-1.5 text-right font-mono text-[#c4c7ce]">
                       {u.custo_ep_clinico_brl === null ? '<10 (sup.)' : formatBrl(u.custo_ep_clinico_brl)}
                     </td>
                   </tr>
