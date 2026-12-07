@@ -43,6 +43,9 @@ export function ConclusionsTab({
   const dualPostCost = dualTrajectory?.custo_reint_cv_91_365_media_brl ?? 595;
   const icpOnlyPostCost = icpOnlyTrajectory?.custo_reint_cv_91_365_media_brl ?? 1232;
   const dualTotalCost = dualTrajectory?.custo_total_cv_12m_media_brl ?? 10863;
+  const primaryIptwModel = data.models_forest.find((m) => m.id === 'iptw_cox_stent_dual');
+  const iptwNnt = primaryIptwModel?.nnt ?? 12.1;
+  const iptwEvalue = primaryIptwModel?.e_value_point ?? 2.61;
 
   const keyFindings = [
     {
@@ -145,8 +148,9 @@ export function ConclusionsTab({
           <strong className="text-[#3dd6f5]">
             {formatDecimal(kpis.iptw_post_stent_ahr, 2)}
           </strong>{' '}
-          (<TermTooltip term="NNT" /> <span className="font-mono">12,1</span>;{' '}
-          <TermTooltip term="E-value" /> <span className="font-mono">2,61</span>) e controle negativo
+          (<TermTooltip term="NNT" /> <span className="font-mono">{formatDecimal(iptwNnt, 1)}</span>;{' '}
+          <TermTooltip term="E-value" />{' '}
+          <span className="font-mono">{formatDecimal(iptwEvalue, 2)}</span>) e controle negativo
           de trauma nulo (<span className="font-mono">p = 0,902</span>).
         </>
       ),
@@ -216,7 +220,7 @@ export function ConclusionsTab({
           },
           {
             label: 'Associação em 1 Ano',
-            value: `aHR ${formatDecimal(kpis.iptw_post_stent_ahr, 2)} · NNT ${formatDecimal(kpis.prequal_dual_nnt, 1)}`,
+            value: `aHR ${formatDecimal(kpis.iptw_post_stent_ahr, 2)} · NNT ${formatDecimal(iptwNnt, 1)}`,
           },
           {
             label: 'Custo Pós-90d (ICP+Clopi)',

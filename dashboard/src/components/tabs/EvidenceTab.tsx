@@ -158,6 +158,11 @@ export function EvidenceTab({
   onToggleMode,
 }: EvidenceTabProps) {
   const { survival_km, care_cascade, models_forest, iptw_balance } = data;
+  const landmarkPostStentN = useMemo(
+    () => care_cascade.post_stent_pillars.reduce((acc, r) => acc + r.n, 0),
+    [care_cascade.post_stent_pillars]
+  );
+  const landmarkZeroPillarPct = care_cascade.post_stent_pillars[0]?.pct_cohort ?? 61.3;
 
   const [kmCohort, setKmCohort] = useState<SurvivalCohortKey>('post_stent_iptw');
   const [cascadeMode, setCascadeMode] = useState<CascadeViewMode>('pillars');
@@ -587,8 +592,13 @@ export function EvidenceTab({
                 </table>
               </div>
               <p className="text-[11.5px] text-[#c4c7ce]">
-                Nota: em &ldquo;3 pilares (Completo)&rdquo; (n=180), desfechos raros com &lt;10
-                eventos (reinfarto, IC, óbito) são suprimidos na fonte ({SUPPRESSED_LABEL}).
+                Denominador: subcoorte pós-stent com 1 ano completo de seguimento (Landmark
+                91–365d, n = {formatInteger(landmarkPostStentN)};{' '}
+                {formatPercent(landmarkZeroPillarPct, 1)} em 0 pilares vs.{' '}
+                {formatPercent(data.kpis_hero.post_stent_zero_pillar_pct, 1)} na coorte pós-stent
+                geral de 90d, n = {formatInteger(data.kpis_hero.n_post_stent_90d)}). Em &ldquo;3
+                pilares (Completo)&rdquo; (n=180), desfechos raros com &lt;10 eventos (reinfarto,
+                IC, óbito) são suprimidos na fonte ({SUPPRESSED_LABEL}).
               </p>
             </div>
           )}

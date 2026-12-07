@@ -219,7 +219,7 @@ export function UrgencyCostsTab({
             footnote={
               presentationMode
                 ? 'Comparação entre 91 e 365 dias pós-alta (diferença estatisticamente significativa)'
-                : `Mann-Whitney custo pós-alta p ${formatPValue(urg.mw_p_comb_vs_so_icp_post_cost)}`
+                : `Mann-Whitney custo pós-alta ${formatPValue(urg.mw_p_comb_vs_so_icp_post_cost)}`
             }
             icon={<CircleDollarSign className="h-4 w-4" />}
           />
@@ -424,8 +424,8 @@ export function UrgencyCostsTab({
             ))}
           </div>
           <p className="mt-2.5 text-[11px] text-[#c4c7ce]">
-            Testes não-paramétricos (Kruskal-Wallis): custo agudo p {formatPValue(urg.kw_p_ep_cost)} ·
-            custo pós-alta CV 91–365d p {formatPValue(urg.kw_p_post_cv_cost)} · custo total 12m p{' '}
+            Testes não-paramétricos (Kruskal-Wallis): custo agudo {formatPValue(urg.kw_p_ep_cost)} ·
+            custo pós-alta CV 91–365d {formatPValue(urg.kw_p_post_cv_cost)} · custo total 12m{' '}
             {formatPValue(urg.kw_p_tot12_cost)}.
           </p>
         </EditorialCard>

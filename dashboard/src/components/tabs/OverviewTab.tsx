@@ -179,6 +179,9 @@ export function OverviewTab({
   onToggleMode,
 }: OverviewTabProps) {
   const { kpis_hero: kpi, age_sex_profile, race_equity, sim_mortality_module } = data;
+  const primaryIptwModel = data.models_forest.find((m) => m.id === 'iptw_cox_stent_dual');
+  const iptwNnt = primaryIptwModel?.nnt ?? 12.1;
+  const iptwEvalue = primaryIptwModel?.e_value_point ?? 2.61;
 
   const [sexFilter, setSexFilter] = useState<SexFilter>('Geral');
   const [metricMode, setMetricMode] = useState<AgeMetricMode>('obesity');
@@ -420,7 +423,7 @@ export function OverviewTab({
                 kicker="04 · Associação em 1 Ano (Dupla Terapia)"
                 value={`−${Math.round((1 - kpi.iptw_post_stent_ahr) * 100)}%`}
                 unit="menor taxa observada"
-                badge={`≈ 1 evento a menos a cada ${formatDecimal(kpi.prequal_dual_nnt, 0)} tratados`}
+                badge={`≈ 1 evento a menos a cada ${formatDecimal(iptwNnt, 0)} tratados`}
                 badgeTone="teal"
                 subtext="Pacientes que retiraram Atorvastatina + Clopidogrel nos primeiros 90 dias tiveram metade da taxa observada de reinternação CV ou óbito em 1 ano, entre perfis equivalentes."
                 footnote="Associação observacional ajustada · Consistente no controle negativo de trauma"
@@ -431,9 +434,9 @@ export function OverviewTab({
                 accent="teal"
                 kicker="04 · Associação Ajustada · Dupla Terapia CEAF"
                 value={`aHR ${formatRatio(kpi.iptw_post_stent_ahr)}`}
-                badge={`aOR ${formatRatio(kpi.prequal_dual_aor)} · NNT ${formatDecimal(kpi.prequal_dual_nnt, 1)} · E-value ${formatDecimal(kpi.prequal_dual_evalue, 2)}`}
+                badge={`NNT ${formatDecimal(iptwNnt, 1)} · E-value ${formatDecimal(iptwEvalue, 2)} · max |SMD| = 0,007`}
                 badgeTone="teal"
-                subtext={`IPTW Overlap ATO (IC 95% ${formatCI(kpi.iptw_post_stent_ahr_ci?.[0], kpi.iptw_post_stent_ahr_ci?.[1])}; max |SMD| = 0,007) e coorte crônica pré-2022 (n=${formatInteger(kpi.n_prequal_post_stent)}; IC 95% ${formatCI(kpi.prequal_dual_aor_ci?.[0], kpi.prequal_dual_aor_ci?.[1])}).`}
+                subtext={`IPTW Overlap ATO (IC 95% ${formatCI(kpi.iptw_post_stent_ahr_ci?.[0], kpi.iptw_post_stent_ahr_ci?.[1])}). Sensib. pré-2022 (n=${formatInteger(kpi.n_prequal_post_stent)}): aOR ${formatRatio(kpi.prequal_dual_aor)} (IC 95% ${formatCI(kpi.prequal_dual_aor_ci?.[0], kpi.prequal_dual_aor_ci?.[1])}; NNT ${formatDecimal(kpi.prequal_dual_nnt, 1)}; E-value ${formatDecimal(kpi.prequal_dual_evalue, 2)}).`}
                 footnote="Consistente em análises de sensibilidade e controle negativo S00–T98"
                 icon={<ShieldCheck className="h-4 w-4" />}
               />
